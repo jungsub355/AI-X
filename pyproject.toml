@@ -11,7 +11,9 @@ dependencies = [
     "keras>=3.15.1",
     "matplotlib>=3.11.2",
     "pandas>=3.0.6",
+    "pingouin>=0.7.0",
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
     "seaborn>=0.13.2",
+    "statannotations>=0.7.2",
 ]
