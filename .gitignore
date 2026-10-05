@@ -9,3 +9,6 @@ wheels/
 # Virtual environments
 .venv
 .env
+
+# origin datas
+소상공인시장진흥공단_상가(상권)정보_서울_201903.csv
