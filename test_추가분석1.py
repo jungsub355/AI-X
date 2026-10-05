@@ -198,6 +198,42 @@ bar_stars(axes[1], ['이용량\n(Spearman)', '1인당 이용량\n(Spearman)', 'l
 plt.tight_layout()
 plt.show()
 
+# %% [1-1] 비교 : log를 취하지 않은 원래 이용량으로 Pearson 상관
+raw_rows = []
+for label, y in [('이용량 (Pearson)', dong['이용량']), ('1인당 이용량 (Pearson)', dong['1인당이용량'])]:
+    r = stats.pearsonr(dong['20대비중'], y)
+    raw_rows.append({'분석': label, '상관계수': r.statistic, 'p': r.pvalue})
+# 극단값 영향 확인 : 이용량 상위 5개 동을 뺐을 때
+top5 = dong.nlargest(5, '이용량')
+rest = dong.drop(top5.index)
+r = stats.pearsonr(rest['20대비중'], rest['이용량'])
+raw_rows.append({'분석': '이용량 (Pearson, 상위 5개 동 제외)', '상관계수': r.statistic, 'p': r.pvalue})
+corr1_raw = pd.DataFrame(raw_rows).set_index('분석')
+corr1_raw['Holm p'] = holm(corr1_raw['p'])
+print('이용량 상위 5개 동 :', top5['동'].tolist())
+print(f"이용량 분포 : 최소 {dong['이용량'].min():,.0f} / 중앙값 {dong['이용량'].median():,.0f} / 평균 {dong['이용량'].mean():,.0f} / 최대 {dong['이용량'].max():,.0f}명")
+print(f"왜도 : 원래 값 {stats.skew(dong['이용량']):.2f} / log10 {stats.skew(np.log10(dong['이용량'])):.2f} (0이면 좌우 대칭)")
+print(corr1_raw.round(4))
+
+# 원래 값 Pearson과 앞의 log10 Pearson·Spearman 비교 (앞 셀의 corr1 사용)
+cmp1 = pd.concat([corr1_raw[['상관계수', 'Holm p']],
+                  corr1.loc[['log10(이용량) (Pearson)', '이용량 (Spearman)'], ['상관계수', 'Holm p']]])
+print(cmp1.round(4))
+
+fig, axes = plt.subplots(1, 2, figsize=(15, 5), gridspec_kw={'width_ratios': [3, 2]})
+ax = axes[0]
+sns.regplot(data=dong, x='20대비중', y='이용량', ax=ax, scatter_kws={'alpha': 0.6}, line_kws={'color': 'red'})
+for _, row in top5.iterrows():
+    ax.annotate(row['동'], (row['20대비중'], row['이용량']), fontsize=8, xytext=(3, 3), textcoords='offset points')
+ax.set_ylabel('하루 평균 승하차 (명, log 변환 없음)')
+ax.set_title('동별 20대 비중 vs 지하철 이용량 (원래 값)')
+ax.grid(alpha=0.3)
+bar_stars(axes[1], ['원래 값\n(Pearson)', '1인당 원래 값\n(Pearson)', '원래 값\n상위 5개 동 제외', 'log10\n(Pearson)', '순위\n(Spearman)'],
+          cmp1['상관계수'], cmp1['Holm p'], '상관계수', 'log 변환 유무에 따른 상관계수와 유의성',
+          colors=['gray', 'gray', 'gray', 'steelblue', 'steelblue'])
+plt.tight_layout()
+plt.show()
+
 # %% [2-1] 총인구 분포를 정규분포로 근사하고, 중심(평균) ±20% 구간의 동 선택
 mu, sd = dong['총인구'].mean(), dong['총인구'].std()
 lo, hi = mu * 0.8, mu * 1.2
@@ -268,52 +304,38 @@ bar_stars(ax, [f"{r['구간']} / {r['그룹 크기']}개" for _, r in sens.iterr
           '상위 평균 / 하위 평균 - 1 (%)', '민감도 : 20대 비중 상위 그룹의 이용량 차이(%)와 유의성')
 plt.show()
 
-# %% [3] 한계 : 상가(상업 중심지) 데이터와 20대 비중, 지하철 이용량
+# %% [3] 한계 : 동 내 상가 수와 20대 비중, 지하철 이용량의 상관
 # 상가 좌표를 2019년 동 경계에 넣어 동별 상가 수를 셈 (2025년 동 이름 대신 위치 사용)
 store = pd.read_csv(dirpath + '소상공인시장진흥공단_상가(상권)정보_서울_201903.csv', usecols=['위도', '경도'])
 s_loc = locate(to_km(store['경도'], store['위도']))
 print(f'상가 {len(store):,}개 중 서울 동 경계 안 {(s_loc >= 0).sum():,}개')
 cnt = pd.Series(s_loc[s_loc >= 0]).value_counts()
 bound['상가수'] = bound.index.map(cnt).fillna(0).astype(int)
-pop = pop.drop(columns=['상가수'], errors='ignore').merge(bound[['구', '동키', '상가수']], on=['구', '동키'], how='left')
-pop['상가밀도'] = pop['상가수'] / pop['면적km2']            # 1km²당 상가 수
-dong = dong.drop(columns=['상가수', '상가밀도'], errors='ignore').merge(pop[['구', '동키', '상가수', '상가밀도']], on=['구', '동키'])
-
-
-def partial_spearman(x, y, z):
-    """z(통제변수)의 영향을 뺀 x-y 순위 상관 : 순위로 바꾼 뒤 z 순위로 회귀한 잔차끼리 상관"""
-    rx, ry, rz = (pd.Series(v).rank().to_numpy() for v in (x, y, z))
-    res = lambda a: a - np.polyval(np.polyfit(rz, a, 1), rz)
-    return stats.pearsonr(res(rx), res(ry))
-
+dong = dong.drop(columns=['상가수'], errors='ignore').merge(bound[['구', '동키', '상가수']], on=['구', '동키'])
+print(f"역이 있는 동 {len(dong)}개의 상가 수 : 최소 {dong['상가수'].min():,} / 중앙값 {dong['상가수'].median():,.0f} / 최대 {dong['상가수'].max():,}개")
+print(dong.nlargest(5, '상가수')[['구', '동', '상가수', '20대비중', '이용량']].round(1).to_string(index=False))
 
 rows = []
-for label, x, y in [('20대 비중 ↔ 상가밀도 (전체 동)', pop['20대비중'], pop['상가밀도']),
-                    ('20대 비중 ↔ 상가밀도 (역 있는 동)', dong['20대비중'], dong['상가밀도']),
-                    ('상가밀도 ↔ 지하철 이용량', dong['상가밀도'], dong['이용량']),
-                    ('상가수 ↔ 지하철 이용량', dong['상가수'], dong['이용량']),
-                    ('20대 비중 ↔ 지하철 이용량', dong['20대비중'], dong['이용량'])]:
-    r = stats.spearmanr(x, y)
+for label, y in [('상가 수 ↔ 20대 비중', dong['20대비중']), ('상가 수 ↔ 지하철 이용량', dong['이용량'])]:
+    r = stats.spearmanr(dong['상가수'], y)
     rows.append({'분석': label, '상관계수': r.statistic, 'p': r.pvalue})
-for z in ['상가밀도', '상가수']:
-    r, p = partial_spearman(dong['20대비중'], dong['이용량'], dong[z])
-    rows.append({'분석': f'20대 비중 ↔ 지하철 이용량 | {z} 통제', '상관계수': r, 'p': p})
 corr3 = pd.DataFrame(rows).set_index('분석')
 corr3['Holm p'] = holm(corr3['p'])
 print(corr3.round(4))
 
-fig, axes = plt.subplots(1, 2, figsize=(17, 5.5), gridspec_kw={'width_ratios': [1, 1.5]})
-ax = axes[0]
-sc = ax.scatter(dong['20대비중'], np.log10(dong['이용량']), c=np.log10(dong['상가밀도']), cmap='viridis', alpha=0.8)
-fig.colorbar(sc, ax=ax, label='log10(상가밀도, 개/km²)')
-ax.set_xlabel('20대비중 (%)')
-ax.set_ylabel('log10(하루 평균 승하차)')
-ax.set_title('20대 비중 vs 이용량 (색 = 동의 상가밀도)')
-ax.grid(alpha=0.3)
-bar_stars(axes[1], [s.replace(' ↔ ', '\n↔ ').replace(' | ', '\n| ') for s in corr3.index], corr3['상관계수'], corr3['Holm p'],
-          'Spearman 상관계수', '상업 중심지(상가) 지표를 넣었을 때의 상관 (Holm 보정 p)',
-          colors=['gray', 'gray', 'darkorange', 'darkorange', 'steelblue', 'tomato', 'tomato'])
-axes[1].tick_params(axis='x', labelsize=8)
+fig, axes = plt.subplots(1, 3, figsize=(18, 5), gridspec_kw={'width_ratios': [2, 2, 1.3]})
+for ax, col, ylabel in [(axes[0], '20대비중', '20대 비중 (%)'), (axes[1], '이용량', '하루 평균 승하차 (명, log 축)')]:
+    sns.regplot(x=np.log10(dong['상가수']), y=dong[col] if col == '20대비중' else np.log10(dong[col]), ax=ax,
+                scatter_kws={'alpha': 0.6}, line_kws={'color': 'red'})
+    for _, row in dong.nlargest(5, '상가수').iterrows():
+        yv = row[col] if col == '20대비중' else np.log10(row[col])
+        ax.annotate(row['동'], (np.log10(row['상가수']), yv), fontsize=8, xytext=(3, 3), textcoords='offset points')
+    ax.set_xlabel('log10(동 내 상가 수)')
+    ax.set_ylabel(ylabel if col == '20대비중' else 'log10(하루 평균 승하차)')
+    ax.set_title(f"상가 수 vs {'20대 비중' if col == '20대비중' else '지하철 이용량'} (ρ = {corr3.iloc[0 if col == '20대비중' else 1]['상관계수']:.3f})")
+    ax.grid(alpha=0.3)
+bar_stars(axes[2], ['상가 수\n↔ 20대 비중', '상가 수\n↔ 지하철 이용량'], corr3['상관계수'], corr3['Holm p'],
+          'Spearman 상관계수', '상관계수와 유의성 (Holm 보정 p)', colors=['tomato', 'darkorange'])
 plt.tight_layout()
 plt.show()
 
