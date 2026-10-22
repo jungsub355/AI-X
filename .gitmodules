@@ -1,0 +1,9 @@
+[submodule "p1/aix_beginner_p1eda"]
+	path = p1/aix_beginner_p1eda
+	url = https://github.com/jungsub355/aix_beginner_p1eda.git
+[submodule "p1/aix_beginner_p1eda_vibe"]
+	path = p1/aix_beginner_p1eda_vibe
+	url = https://github.com/jungsub355/aix_beginner_p1eda_vibe.git
+[submodule "p1/aix_beginner_p1eda_vibe_no_tendency"]
+	path = p1/aix_beginner_p1eda_vibe_no_tendency
+	url = https://github.com/jungsub355/aix_beginner_p1eda_vibe_no_tendency.git
