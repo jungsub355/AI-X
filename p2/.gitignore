@@ -2,3 +2,15 @@
 __pycache__/
 .ipynb_checkpoints/
 .env
+
+# 원본 데이터 CSV(교재 제공, 서울 열린데이터광장). gram에도 있으므로 리포에 올리지 않는다.
+*.csv
+
+# 원본 데이터 압축 파일(시간대별 승하차 연간 zip, 도로현황조서 등). 리포에 올리지 않는다.
+**/rawfiles/*.zip
+
+# tools의 실행 산출물(로그, 테스트 지도, 생활이동 집계 캐시)
+tools/_work/
+
+# 노트북이 outputs/에 저장하는 지도 HTML
+**/outputs/*.html
