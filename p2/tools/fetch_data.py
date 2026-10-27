@@ -3,6 +3,7 @@
 사용 : python fetch_data.py <작업> <저장 경로>
   subway2022 : 서울 열린데이터광장 OA-12914 CARD_SUBWAY_MONTH_2022.csv (seq 113)
   road2022   : 국토교통 통계누리 2022년말 기준 도로현황조서(원본)_최종.zip
+  people2022h1 : 서울 열린데이터광장 OA-14991 행정동 단위 서울 생활인구(내국인) LOCAL_PEOPLE_DONG_2022_상반기.zip (seq 2223, 310MB)
   page <url> : 페이지 원문 저장(다운로드 링크 확인용)
 """
 import ssl
@@ -41,6 +42,10 @@ if task == 'subway2022':
     fetch('https://datafile.seoul.go.kr/bigfile/iot/inf/nio_download.do?&useCache=false', sys.argv[2],
           data={'infId': 'OA-12914', 'seqNo': '', 'seq': '113', 'infSeq': '3'},
           referer='https://data.seoul.go.kr/dataList/OA-12914/S/1/datasetView.do')
+elif task == 'people2022h1':
+    fetch('https://datafile.seoul.go.kr/bigfile/iot/inf/nio_download.do?&useCache=false', sys.argv[2],
+          data={'infId': 'OA-14991', 'seqNo': '', 'seq': '2223', 'infSeq': '3'},
+          referer='https://data.seoul.go.kr/dataList/OA-14991/S/1/datasetView.do')
 elif task == 'road2022':
     name = '2022년말 기준 도로현황조서(원본)_최종.zip'
     q = urllib.parse.urlencode({'oFileName': name, 'rFileName': name, 'midpath': '/stat_file/'})

@@ -1,0 +1,17 @@
+# p2/tools/_work : 도구 실행 산출물
+
+- 이 폴더의 내용물은 git에 올라가지 않는다(`p2/.gitignore`의 `tools/_work/*`). 폴더가 있다는 흔적을 남기려고 이 README만 올린다.
+- 지워도 노트북과 보고서에는 영향이 없다. 지우면 일부 확인 스크립트가 생활이동 집계 캐시를 다시 만든다(1.44GB 다시 읽음).
+- 무엇이 생기는지는 `p2/tools/README.md`의 "`_work\`" 항목과 handoff의 "git이 추적하지 않는 파일" 기록을 본다.
+
+## 들어 있는 것 (2026-10-28 OMEN 16 기준)
+
+| 이름 | 만드는 도구 | 내용 |
+|---|---|---|
+| `nb_run.log`, `nb_out/` | `tools/nb_runner.py` | 노트북 셀별 실행 로그, 테스트 실행 지도(실제 `outputs/`는 건드리지 않음) |
+| `cache_10-3a.pkl`, `mv_all_cache.pkl`, `cache_mv_agg.pkl` | `nb_runner.py`, `checks/*` | 생활이동 집계 캐시(약 44MB) |
+| `pdf_*/` | `tools/md_to_pdf.py` | 보고서 PDF 변환 중간 파일(html, pdf, 임시 Edge 프로필 `edge_profile/`) |
+| `kernels/aixp2/kernel.json` | `p2_bus_prot2/tools/build_nb02.py` | 02 노트북 실행용 커널 설정(p2 `.venv` 파이썬) |
+| `page_OA-14991.html` | `tools/fetch_data.py page` | 다운로드 링크 확인용 페이지 원문 |
+| `mplconfig/` | `nb_runner.py` | matplotlib 설정·글꼴 캐시 |
+| `project_tree_<날짜>.md` | `tools/project_tree.py` | handoff에 붙인 프로젝트 구조도의 사본 |

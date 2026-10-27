@@ -8,9 +8,14 @@ __pycache__/
 
 # 원본 데이터 압축 파일(시간대별 승하차 연간 zip, 도로현황조서 등). 리포에 올리지 않는다.
 **/rawfiles/*.zip
+# 공개DEM 도엽 zip(rawfiles/dem/, 2026-10-28). 국토정보플랫폼 로그인이 필요해 PC마다 직접 받거나 복사한다.
+**/rawfiles/dem/*.zip
 
 # tools의 실행 산출물(로그, 테스트 지도, 생활이동 집계 캐시)
-tools/_work/
+# (2026-10-28) 폴더 흔적용 README.md만 올린다. 폴더 규칙(tools/_work/)으로는 README를 다시 넣을 수 없어
+# 내용물 규칙(tools/_work/*)으로 바꿨다. 무시되는 파일은 같다.
+tools/_work/*
+!tools/_work/README.md
 
 # 노트북이 outputs/에 저장하는 지도 HTML
 **/outputs/*.html

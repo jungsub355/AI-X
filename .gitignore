@@ -8,4 +8,7 @@
 p1/**/*.png
 
 # p1 공용 원본 데이터 폴더. 각 PC에 따로 두고 리포에 올리지 않는다.
-p1/rawfiles/
+# (2026-10-28) 폴더가 있다는 흔적은 남기려고 README.md만 올린다. 폴더 규칙(p1/rawfiles/)으로는 README를 다시 넣을 수 없어
+# 내용물 규칙(p1/rawfiles/*)으로 바꿨다. 무시되는 파일은 같다.
+p1/rawfiles/*
+!p1/rawfiles/README.md
