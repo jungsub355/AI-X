@@ -7,7 +7,7 @@ import pandas as pd
 
 sys.stdout.reconfigure(encoding='utf-8')
 pd.set_option('display.width', 200)
-P1 = r'D:\1_workspace\0.python\AI-X\p1\aix_beginner_p1_eda_vibe_final\rawfiles\지하철노선위경도정보2.csv'
+P1 = r'D:\1_workspace\0.python\AI-X\p1\rawfiles\지하철노선위경도정보2.csv'
 CARD = r'D:\1_workspace\0.python\AI-X\p2\rawfiles\CARD_SUBWAY_MONTH_2022.csv'
 norm = lambda s: re.sub(r'\(.*?\)', '', str(s)).strip()
 

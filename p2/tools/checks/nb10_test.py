@@ -215,7 +215,7 @@ print(gu_tbl.sort_values('인구 1인당 월 승차', ascending=False).round(3).
 
 print('=' * 30, '13-1 덧붙일 부분')
 # ==== 13-1 덧붙임 테스트 (13-1의 경계 판정 함수를 그대로 옮김) ====
-GEO_PATH = BASE.parents[1] / 'p1' / 'aix_beginner_p1_eda_vibe_final' / 'rawfiles' / 'seoul_hangjeongdong_20190403.geojson'
+GEO_PATH = BASE.parents[1] / 'p1' / 'rawfiles' / 'seoul_hangjeongdong_20190403.geojson'
 seoul_geo = json.loads(GEO_PATH.read_text(encoding='utf-8'))
 gu_polys = []
 for f in seoul_geo['features']:

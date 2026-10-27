@@ -52,7 +52,7 @@ import json
 from scipy import stats
 
 # 구 경계 : p1에서 쓴 서울 행정동 경계(2019-04-03). 행정동 이름의 두 번째 단어가 자치구다.
-GEO_PATH = BASE.parents[1] / 'p1' / 'aix_beginner_p1_eda_vibe_final' / 'rawfiles' / 'seoul_hangjeongdong_20190403.geojson'
+GEO_PATH = BASE.parents[1] / 'p1' / 'rawfiles' / 'seoul_hangjeongdong_20190403.geojson'
 seoul_geo = json.loads(GEO_PATH.read_text(encoding='utf-8'))
 gu_polys = []   # (자치구, 고리 좌표 목록, 경계 상자)
 for f in seoul_geo['features']:

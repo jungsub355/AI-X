@@ -10,7 +10,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 pd.set_option('display.width', 200)
 pd.set_option('display.unicode.east_asian_width', True)
 RAW = Path(r'D:\1_workspace\0.python\AI-X\p2\rawfiles')
-P1 = r'D:\1_workspace\0.python\AI-X\p1\aix_beginner_p1_eda_vibe_final\rawfiles\지하철노선위경도정보2.csv'
+P1 = r'D:\1_workspace\0.python\AI-X\p1\rawfiles\지하철노선위경도정보2.csv'
 norm = lambda s: re.sub(r'\(.*?\)', '', str(s)).strip()
 
 path = RAW / '서울시 역사마스터 정보.csv'

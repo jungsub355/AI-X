@@ -29,7 +29,7 @@ FILES = {
     'people': SCHEME / '1.3 seoul_people.csv',
     'loc': RAW / '2022년각월1일기준_서울시버스정류소위치정보.csv',
     'route': RAW / '2022년각월1일기준_서울시노선별정류소정보.csv',
-    'geo': BASE.parents[1] / 'p1' / 'aix_beginner_p1_eda_vibe_final' / 'rawfiles' / 'seoul_hangjeongdong_20190403.geojson',
+    'geo': BASE.parents[1] / 'p1' / 'rawfiles' / 'seoul_hangjeongdong_20190403.geojson',
 }
 missing = [f'{k}: {p}' for k, p in FILES.items() if not p.exists()]
 if missing:
