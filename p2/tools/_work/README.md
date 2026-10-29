@@ -17,4 +17,4 @@
 | `mplconfig/` | `nb_runner.py` | matplotlib 설정·글꼴 캐시 |
 | `project_tree_<날짜>.md` | `tools/project_tree.py` | handoff에 붙인 프로젝트 구조도의 사본 |
 
-- 2026-10-29 gram(JSGOLD)에 있는 것 : `nb_run.log`, `nb_out/`(지도 9개), `mplconfig/`, `kernels/aixp2/`, `prot2_mv_cache.pkl`. 나머지(캐시 3개, `pdf_*/`, `page_OA-14991.html`)는 gram에서 아직 만들지 않았다.
+- 2026-10-29 gram(JSGOLD)에 있는 것 : `nb_run.log`, `nb_out/`(지도 9개), `mplconfig/`, `kernels/aixp2/`, `prot2_mv_cache.pkl`, `pdf_present_v1/`·`pdf_present_v2/`(발표용 보고서 v1·v2의 html·pdf·임시 Edge 프로필, 완성 PDF는 `p2_bus_prot2/reports/pdf/`). 나머지(캐시 3개, `pdf_*/`, `page_OA-14991.html`)는 gram에서 아직 만들지 않았다.

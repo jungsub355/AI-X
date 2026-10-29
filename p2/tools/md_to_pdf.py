@@ -1,13 +1,20 @@
 """보고서 md → HTML → PDF (Edge headless 인쇄). 표준 라이브러리만 쓴다.
 
 사용 : python md_to_pdf.py <입력 md> <출력 폴더>
-이 보고서에 쓰인 문법(제목, 문단, 중첩 목록, 표, 인용 상자, 굵게, 인라인 코드, 링크)만 처리한다.
+이 보고서에 쓰인 문법(제목, 문단, 중첩 목록, 표, 인용 상자, 굵게, 인라인 코드, 링크, 한 줄짜리 그림 `![캡션](경로)`)만 처리한다.
+그림 경로는 md 파일 위치 기준 상대 경로다(2026-10-29 gram에서 그림과 PDF 생성 대기를 더함).
 """
 import html
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+MD_DIR = Path('.')       # 그림 경로의 기준(main에서 입력 md의 폴더로 바꾼다)
+IMG_RE = re.compile(r'^!\[(.*)\]\((.+)\)\s*$')
 
 EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 
@@ -40,6 +47,9 @@ blockquote p:first-child { margin-top: 0; }
 ol.toc { columns: 2; column-gap: 28px; }
 .source { font-size: 8pt; color: #6b7280; margin-top: 10px; }
 .pb { break-after: page; height: 0; }
+figure { margin: 8px 0 12px; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; max-height: 225mm; }
+figcaption { font-size: 8pt; color: #6b7280; margin-top: 3px; }
 """
 
 
@@ -117,6 +127,15 @@ def convert(lines, top=True):
             flush(); i += 1; continue
         if line.strip() == '<!-- pagebreak -->':
             flush(); out.append('<div class="pb"></div>'); i += 1; continue
+        im = IMG_RE.match(line.strip())
+        if im:
+            flush()
+            src = (MD_DIR / im.group(2)).resolve()
+            if not src.exists():
+                sys.exit(f'그림 파일이 없다 : {src}')
+            out.append(f'<figure><img src="{src.as_uri()}" alt="{html.escape(im.group(1))}">'
+                       f'<figcaption>{inline(im.group(1))}</figcaption></figure>')
+            i += 1; continue
         m = re.match(r'^(#{1,3})\s+(.*)$', line)
         if m:
             flush()
@@ -168,7 +187,9 @@ def convert(lines, top=True):
 
 
 def main():
-    md, out_dir = Path(sys.argv[1]), Path(sys.argv[2])
+    global MD_DIR
+    md, out_dir = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()   # 상대 경로도 받는다(as_uri는 절대 경로만)
+    MD_DIR = md.parent
     out_dir.mkdir(parents=True, exist_ok=True)
     lines = md.read_text(encoding='utf-8').splitlines()
     title = lines[0].lstrip('# ').strip()
@@ -177,11 +198,18 @@ def main():
     html_path, pdf_path = out_dir / f'{md.stem}.html', out_dir / f'{md.stem}.pdf'
     html_path.write_text(page, encoding='utf-8')
     print('HTML :', html_path)
+    pdf_path.unlink(missing_ok=True)          # 이전에 만든 PDF가 있으면 아래 대기 확인을 바로 통과하므로 지운다(출력 폴더 안의 사본)
 
     # 사용자의 Edge 프로필과 섞이지 않도록 임시 프로필 폴더를 따로 쓴다.
     subprocess.run([EDGE, '--headless=new', '--disable-gpu', '--no-first-run', '--no-pdf-header-footer',
                     f'--user-data-dir={out_dir / "edge_profile"}', f'--print-to-pdf={pdf_path}',
                     html_path.as_uri()], check=True, timeout=180)
+    for _ in range(120):          # Edge가 끝난 뒤에 PDF를 쓰는 PC가 있다(gram) : 최대 60초 기다린다
+        if pdf_path.exists() and pdf_path.stat().st_size > 0:
+            break
+        time.sleep(0.5)
+    else:
+        sys.exit(f'PDF가 만들어지지 않았다 : {pdf_path}')
     print('PDF  :', pdf_path, f'({pdf_path.stat().st_size / 1024:.0f}KB)')
 
 

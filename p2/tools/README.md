@@ -32,6 +32,8 @@
 
 `p2_bus_prot2\01_교재데이터_필요구_선별.ipynb`(2026-10-27 gram)는 `p2_bus_prot2\tools\`의 `cells_code.py`(코드 셀)·`cells_md.py`(마크다운 셀)로 정의하고 `build_nb.py <노트북 경로>`로 만든다(커널로 실행해 출력 저장). 셀 테스트는 `mv_cache.py`로 생활이동 집계 캐시(`_work\prot2_mv_cache.pkl`)를 한 번 만든 뒤 `dev_run.py [셀 이름 ...]`로 한다(셀 순서는 `build_nb.py`의 ORDER와 같게 유지한다).
 - `build_nb.py`·`build_nb02.py --build`는 실행한 파이썬(p2 `.venv`)으로 커널을 띄우고(`_work\kernels\aixp2`), 셀 오류가 나면 노트북을 저장하지 않고(기존 파일 유지) 종료 코드 1로 끝난다. `build_nb02.py --test`도 오류면 종료 코드 1이다(`build_nb02.py --build`는 2026-10-29에 바꿈).
+- 보고서 그림·수치 : `p2_bus_prot2\tools\report_figs.py <그림 폴더>` (01·02 셀을 실행해 그림 130dpi와 표 `facts.txt`를 뽑는다. 보고서 그림 폴더 `reports\images\<보고서 이름>\`에는 필요한 것만 골라 복사한다)
+- `md_to_pdf.py`는 2026-10-29부터 한 줄짜리 그림 `![캡션](md 기준 상대 경로)`을 넣고, PDF가 생길 때까지 최대 60초 기다리며, 상대 경로 입력도 받는다.
 - 빌드 뒤 확인 : `p2_bus_prot2\tools\verify_nb.py` (두 노트북이 셀 정의와 같은지, 오류·그림·검정 셀 위치, `~` 문단), `p2_bus_prot2\tools\render_figs.py <01|02> <출력 폴더>` (셀을 실행하며 그림을 PNG로 저장해 눈으로 확인. 노트북 파일은 만들지 않음)
 - 통계 검정·그림 도구(`supply_test`, `group_test`, `plot_test`, `plot_test_summary`, Holm 보정)는 `cells_code.py`의 `'stat_helpers'` 셀 하나에 있다. `build_nb02.py`도 이 셀을 그대로 불러 02 노트북에 넣으므로, 고칠 때는 이곳만 고치고 두 노트북을 모두 다시 빌드한다(2026-10-29).
 - 주제 4 업무지구는 두 버전(A : 업무 지수 > 서울 전체, B : prototype Q5 출퇴근 지수 > 0)을 모두 계산한다. 종합에 넣는 버전은 셀 `t4`의 `WORK_VERSION`.
