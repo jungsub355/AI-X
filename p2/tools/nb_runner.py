@@ -24,7 +24,7 @@ os.environ['MPLCONFIGDIR'] = str(SCRATCH / 'mplconfig')
 sys.path.insert(0, str(TOOLS / 'notebook_patches'))
 import nb_cells  # noqa: E402
 
-NB_REAL = Path(r'D:\1_workspace\0.python\AI-X\p2\p2_bus_prototype\01_정류장_유동량_지도.ipynb')
+NB_REAL = TOOLS.parent / 'p2_bus_prototype' / '01_정류장_유동량_지도.ipynb'
 NB = Path(sys.argv[sys.argv.index('--nb') + 1]) if '--nb' in sys.argv else NB_REAL
 OUT = SCRATCH / 'nb_out'
 OUT.mkdir(exist_ok=True)

@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
-NB = Path(r'D:\1_workspace\0.python\AI-X\p2\p2_bus_prototype\01_정류장_유동량_지도.ipynb')
+NB = Path(__file__).resolve().parents[2] / 'p2_bus_prototype' / '01_정류장_유동량_지도.ipynb'
 REPL = [
     ('구별 승차와 유동인구의 상관이 0.57에서 0.88로 오르고', '구별 승차와 유동인구의 상관이 0.57에서 0.89로 오르고'),
     ('지하철 몫이 큰 구일수록 버스 잔차가 낮다(ρ = -0.58, p = 0.003). '

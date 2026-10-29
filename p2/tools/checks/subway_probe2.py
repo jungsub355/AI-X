@@ -1,14 +1,15 @@
 """역 이름이 같은데 위치가 다른 역(동명이역) 확인 : p1 좌표에서 이름 하나에 1km 넘게 떨어진 좌표가 있는 경우."""
 import re
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 sys.stdout.reconfigure(encoding='utf-8')
 pd.set_option('display.width', 200)
-P1 = r'D:\1_workspace\0.python\AI-X\p1\rawfiles\지하철노선위경도정보2.csv'
-CARD = r'D:\1_workspace\0.python\AI-X\p2\rawfiles\CARD_SUBWAY_MONTH_2022.csv'
+P1 = Path(__file__).resolve().parents[3] / 'p1' / 'rawfiles' / '지하철노선위경도정보2.csv'
+CARD = Path(__file__).resolve().parents[2] / 'rawfiles' / 'CARD_SUBWAY_MONTH_2022.csv'
 norm = lambda s: re.sub(r'\(.*?\)', '', str(s)).strip()
 
 p1 = pd.read_csv(P1, encoding='utf-8').assign(키=lambda d: d['역이름'].map(norm))

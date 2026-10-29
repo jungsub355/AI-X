@@ -3,6 +3,7 @@
 사용 (p2 가상환경) :
   python build_nb02.py --test    셀 코드를 이 프로세스에서 차례로 실행해 출력을 본다(노트북 파일은 만들지 않음)
   python build_nb02.py --build   노트북을 만들고 커널로 처음부터 실행해 출력까지 저장한다
+두 방식 모두 셀에서 오류가 나면 종료 코드 1로 끝난다. --build는 그때 노트북을 저장하지 않는다(기존 파일 유지).
 """
 import ast
 import contextlib
@@ -16,10 +17,13 @@ import uuid
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')      # sys.exit(문구)는 stderr로 나간다
 TOOLS = Path(__file__).resolve().parent
 NB_DIR = TOOLS.parent                                   # p2/p2_bus_prot2
 NB_PATH = NB_DIR / '02_외부데이터_보완_선별.ipynb'
 WORK = NB_DIR.parent / 'tools' / '_work'                # p2/tools/_work (gitignore 대상)
+sys.path.insert(0, str(TOOLS))
+from cells_code import C as C01                         # noqa: E402  01 노트북의 통계 검정 도구('stat_helpers')를 그대로 쓴다
 
 CELLS = []
 
@@ -184,6 +188,22 @@ flow = arrivals()
 print(f'생활이동 {n_rows:,}행 → 서울 도착 하루 평균 {flow.sum():,.0f}명')
 print(f"주민등록 {ppl['기간'].iloc[0]} : 거주인구 {people['거주인구'].sum():,}명, 65세 이상 {people['65세 이상'].sum():,}명")
 ''')
+
+md(r'''
+### A-4. 통계 검정 방법
+
+각 선별 아래에 **검정** 절을 둔다. 01 노트북 A-7절과 같은 도구(같은 코드)를 쓴다.
+
+| 검정 | 쓰는 곳 | 전체 검정 | 구별 검정 |
+|---|---|---|---|
+| **회귀 잔차 검정** (`supply_test`) | C-4 마을 정류장, D-4 (2-1), D-5 (2-2) | log(공급) = a + b·log(수요)의 기울기 b t검정, Spearman 순위 상관 | 외부 스튜던트화 잔차의 한쪽 t검정 (자유도 n − 3) |
+| **집단 비교 검정** (`group_test`) | C-4 동별 마을버스 300m 밖 비율, D-2 동별 고지대 비율 | Kruskal-Wallis (구마다 분포가 다른가) | 그 구의 동 vs 나머지 동 Mann-Whitney U 한쪽 검정 |
+
+- 회귀는 25개 구로 맞추고, 검정과 **Holm 보정**은 그 선별의 대상 구(예 : 낮 65세 이상 생활인구가 많은 13개 구, 고지대·유동 많음 5개 구)에만 한다.
+- 그림 : 왼쪽 = 근거 자료(회귀선과 95% 예측구간 / 구별 동 분포), 오른쪽 = 구별 검정 결과. 빨강 = 선별된 구, 파랑 = 선별되지 않은 구, 회색 = 검정 대상 아님, 검은 테두리 = Holm 보정 뒤에도 유의.
+- 구가 25개뿐이라 검정력이 낮다. "유의하지 않다"는 "이 자료로는 우연과 구별할 수 없다"는 뜻이다. 동 단위 검정은 이웃한 동끼리 비슷한 값을 가지기 쉬워(공간 자기상관) p값이 실제보다 작게 나올 수 있다.
+''')
+code(C01['stat_helpers'])
 
 # ---------------------------------------------------------------- B. 외부 데이터
 md(r'''
@@ -425,6 +445,24 @@ senior.loc[busy].sort_values('보완 점수', ascending=False)[
 ''')
 
 md(r'''
+#### C-4 검정
+
+- 보완 점수는 두 지표의 백분위 평균이므로, 두 지표를 각각 검정한다. 검정 대상은 낮 65세 이상 생활인구가 중앙값 이상인 13개 구다.
+- (1) **마을 정류장 수** : 전체 가설 "낮 65세 이상 생활인구가 많은 구에 마을 정류장도 많은가", 구별 가설 H0 "회귀선 예상과 같다" / H1 "예상보다 적다"
+- (2) **마을버스 300m 밖 비율(동 단위)** : 전체 가설 "구마다 동의 300m 밖 비율 분포가 다른가", 구별 가설 H0 "그 구 동들과 나머지 동들이 같다" / H1 "그 구 동들이 더 높다"
+''')
+code(r'''
+eval3 = senior.index[busy]
+supply_test('C 보완 주제 3 : 마을 정류장', senior['65세+ 낮 생활인구'], senior['마을 정류장 수'], chosen3, eval_gu=eval3,
+            xlabel='낮 65세 이상 생활인구', ylabel='마을 정류장 수')
+plot_test('C 보완 주제 3 : 마을 정류장', 'C-4 검정 (1) : 낮 65세 이상 생활인구에 비해 마을버스 정류장이 적은 구 (검정 대상 13개 구)')
+cov_dong = dong.dropna(subset=['마을300밖'])
+group_test('C 보완 주제 3 : 마을버스 300m 밖(동)', cov_dong['마을300밖'], cov_dong['자치구'], chosen3, eval_gu=eval3,
+           side='greater', what='마을버스 300m 밖 비율', unit='동')
+plot_test('C 보완 주제 3 : 마을버스 300m 밖(동)', 'C-4 검정 (2) : 생활권이 마을버스 정류장에서 300m 넘게 떨어진 비율이 높은 구 (동 단위)')
+''')
+
+md(r'''
 ### C-5. 동 단위 후보
 
 - 마을버스 정류장 300m 밖에 있는 낮 65세 이상(추정)이 많은 동. 다른 버스 정류장도 300m 밖인 비율을 함께 보면, 마을버스 신설이 가장 필요한 곳(둘 다 높음)과 다른 버스로 갈음되는 곳(마을만 높음)을 나눌 수 있다.
@@ -587,6 +625,20 @@ terrain.round({'생활권 높이 중앙값(m)': 1, '고지대 비율': 3, '고�
 ''')
 
 md(r'''
+#### D-2 검정
+
+- 고지대 구는 "구 생활권의 고지대 격자 비율 > 25%"로 정했다. 격자는 수만 개이고 이웃끼리 높이가 비슷해, 격자 단위로 검정하면 거의 모든 차이가 유의하게 나온다. 그래서 **동 단위**(동마다 생활권 격자의 고지대 비율)로 검정한다.
+- 전체 가설 : 구마다 동의 고지대 비율 분포가 다른가 (Kruskal-Wallis)
+- 구별 가설 : H0 "그 구 동들의 고지대 비율이 나머지 동들과 같다" / H1 "더 높다" (Mann-Whitney U, 한쪽, 25개 구 Holm 보정)
+''')
+code(r'''
+high_dong = live.assign(h=live['고도'] >= cut).groupby('행정동')['h'].mean()
+group_test('D 고지대 구(동별 고지대 비율)', high_dong.values, high_dong.index.str.split().str[1], high_gu,
+           side='greater', what='고지대 비율', unit='동')
+plot_test('D 고지대 구(동별 고지대 비율)', 'D-2 검정 : 동의 고지대 비율이 다른 구보다 높은 구 (빨강 = 고지대 구)')
+''')
+
+md(r'''
 ### D-3. 고지대 구 가운데 유동인구가 많은 구
 
 - 유동인구 = 교재 생활이동의 구별 하루 평균 도착(A-3절, 01 노트북과 같은 값)
@@ -624,6 +676,21 @@ t21[['하루 유동(도착)', '정류장 수', '노선 수', '유동 대비 정�
 ''')
 
 md(r'''
+#### D-4 검정
+
+- 검정 대상 : 고지대 · 유동인구 많음 구(D-3). 정류장 수와 노선 수를 각각 검정한다.
+- 전체 가설 : 유동인구가 많은 구에 정류장(노선)도 많은가 (log(공급) ~ log(하루 유동))
+- 구별 가설 : H0 "그 구의 정류장(노선) 수는 회귀선 예상과 같다" / H1 "예상보다 적다"
+''')
+code(r'''
+for what in ['정류장 수', '노선 수']:
+    supply_test(f'D (2-1) 유동 대비 {what}', gu_tbl['하루 유동(도착)'], gu_tbl[what], chosen21, eval_gu=target,
+                xlabel='하루 유동(도착)', ylabel=what)
+for what in ['정류장 수', '노선 수']:
+    plot_test(f'D (2-1) 유동 대비 {what}', f'D-4 검정 : 유동인구에 비해 {what}가 적은 고지대 구 (검정 대상 = 고지대·유동 많음 {len(target)}개 구)')
+''')
+
+md(r'''
 ### D-5. (2-2) 거주인구 대비 정류장 수·노선 수가 부족한 구
 
 - **거주 대비 정류장 지수** = (정류장 수 ÷ 거주인구) ÷ 25개 구의 중앙값, **거주 대비 노선 지수**도 같은 방식
@@ -639,6 +706,19 @@ chosen22 = t22.index[t22['거주 대비 평균'] < 1].tolist()
 print('(2-2) 고지대 · 유동인구 많음 · 거주인구 대비 정류장·노선 부족 :', ', '.join(chosen22) or '없음')
 print('(2-1)과 (2-2)에 모두 뽑힌 구 :', ', '.join(g for g in chosen21 if g in chosen22) or '없음')
 t22[['거주인구', '정류장 수', '노선 수', '거주 대비 정류장 지수', '거주 대비 노선 지수', '거주 대비 평균']].round(3)
+''')
+
+md(r'''
+#### D-5 검정
+
+- 검정 대상과 방법은 D-4 검정과 같고, 수요를 **거주인구**로 바꾼다.
+''')
+code(r'''
+for what in ['정류장 수', '노선 수']:
+    supply_test(f'D (2-2) 거주 대비 {what}', gu_tbl['거주인구'], gu_tbl[what], chosen22, eval_gu=target,
+                xlabel='거주인구', ylabel=what)
+for what in ['정류장 수', '노선 수']:
+    plot_test(f'D (2-2) 거주 대비 {what}', f'D-5 검정 : 거주인구에 비해 {what}가 적은 고지대 구 (검정 대상 = 고지대·유동 많음 {len(target)}개 구)')
 ''')
 
 md(r'''
@@ -664,6 +744,41 @@ summary.round(3).sort_values('고지대 비율', ascending=False)
 ''')
 
 md(r'''
+### D-7. 검정 : 고지대일수록 공급이 부족한가
+
+- D절의 바탕 가설은 "고지대 구는 (유동·거주에 비해) 정류장·노선이 부족하다"이다. 25개 구에서 고지대 비율과 공급의 벗어남(D-4·D-5 검정의 "실제 ÷ 예상", 1보다 작으면 부족)의 Spearman 순위 상관을 본다.
+- H0 "고지대 비율과 공급의 벗어남은 관계가 없다" / H1 "고지대 비율이 높을수록 공급이 예상보다 적다"(음의 상관, 한쪽)
+''')
+code(r'''
+rows = []
+for name in ['D (2-1) 유동 대비 정류장 수', 'D (2-1) 유동 대비 노선 수', 'D (2-2) 거주 대비 정류장 수', 'D (2-2) 거주 대비 노선 수']:
+    ratio = tests[name][0]['실제 ÷ 예상']
+    r = stats.spearmanr(terrain['고지대 비율'], ratio, alternative='less')
+    rows.append({'공급 벗어남': name.removeprefix('D '), 'Spearman ρ': r.statistic, '한쪽 p': r.pvalue})
+elev = pd.DataFrame(rows).set_index('공급 벗어남')
+print('고지대 비율이 높을수록 공급이 예상보다 적은가 :',
+      ', '.join(f"{k} ρ = {v['Spearman ρ']:.2f}(p = {v['한쪽 p']:.3f})" for k, v in elev.iterrows()))
+
+fig, axes = plt.subplots(1, 4, figsize=(16, 4.2), sharex=True)
+for ax, name in zip(axes, ['D (2-1) 유동 대비 정류장 수', 'D (2-1) 유동 대비 노선 수', 'D (2-2) 거주 대비 정류장 수', 'D (2-2) 거주 대비 노선 수']):
+    ratio = tests[name][0]['실제 ÷ 예상']
+    ax.scatter(terrain['고지대 비율'], ratio, s=40, color=[C_SEL if g in high_gu else C_OTHER for g in GU],
+               edgecolor='white', linewidth=0.8)
+    ax.axhline(1, color='#636363', lw=1)
+    ax.axvline(0.25, color='#444444', ls='--', lw=1)
+    for g in target:
+        ax.annotate(short(g), (terrain.loc[g, '고지대 비율'], ratio[g]), fontsize=8, xytext=(3, 3), textcoords='offset points')
+    ax.set_title(f"{name.removeprefix('D ')}\nρ = {elev.loc[name.removeprefix('D '), 'Spearman ρ']:.2f}, "
+                 f"한쪽 p = {elev.loc[name.removeprefix('D '), '한쪽 p']:.3f}", fontsize=9)
+    ax.set_xlabel('고지대 비율 (점선 = 25%)')
+axes[0].set_ylabel('공급 실제 ÷ 회귀 예상 (1 = 예상과 같음)')
+fig.suptitle('D-7 : 고지대 비율과 공급 부족의 관계 (빨강 = 고지대 구, 이름 = 고지대·유동 많음 구)', fontsize=11)
+plt.tight_layout()
+plt.show()
+elev.round(3)
+''')
+
+md(r'''
 ## E. 요약
 
 **1. 주제 3 보완 (교재 + 생활인구·정류장 좌표·행정동 경계)**
@@ -680,6 +795,22 @@ md(r'''
 - 2025년판 DEM으로 해도 선별 결과는 같다(고지대 구에 도봉이 더해지지만 유동인구가 중앙값보다 적다).
 
 **한계** : 생활인구는 통신 데이터 기반 추정치이고, 동 안에서는 고르게 산다고 가정했다. DEM은 90m 격자라 좁은 골목의 경사는 잡히지 않는다. 노선 유형은 번호 규칙으로 나눴다. 행정동 경계는 2019년 기준이라 강북구 6개 동이 생활인구와 맞지 않는다.
+''')
+
+md(r'''
+## F. 검정 한눈에 보기
+
+- 표 : 검정 항목마다 전체 검정(수요–공급 관계 또는 구 사이 차이)의 통계량과 p값, 선별된 구 가운데 유의한 구의 수
+- 그림 : 행 = 검정 항목, 열 = 25개 구. 색이 진할수록 그 구가 그 항목에서 유의하게 벗어났다(-log10 한쪽 p, 1.3 = p 0.05).
+  - ● = 그 항목에서 선별된 구(D-2 행은 고지대 구), ★ = 한쪽 p < 0.05, ★★ = Holm 보정 뒤에도 p < 0.05, 회색 = 검정 대상이 아닌 구
+- D-7(고지대 비율과 공급 부족의 상관)은 구별 검정이 아니라 이 그림에 넣지 않았다. D-7 표를 본다.
+''')
+code(r'''
+test_table().round(4)
+''')
+code(r'''
+order = sorted(GU, key=lambda g: (-sum(t[0].loc[g, '선별'] for t in tests.values()), GU.index(g)))   # 선별이 많은 구부터
+plot_test_summary(order=order, title='02 노트북 검정 한눈에 보기 (열 = 선별이 많은 구 순)')
 ''')
 
 
@@ -791,8 +922,10 @@ def run_build():
     finally:
         kc.stop_channels()
         km.shutdown_kernel(now=True)
+    if not ok_all:      # 반쯤 실행된 노트북으로 기존 파일을 덮어쓰지 않고, 종료 코드 1로 실패를 알린다
+        sys.exit(f'오류로 멈춤 : 셀 {i}에서 오류. 노트북은 저장하지 않았다(기존 {NB_PATH.name} 그대로)')
     NB_PATH.write_text(json.dumps(nb, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'{"완료" if ok_all else "오류로 멈춤"} : {NB_PATH} ({NB_PATH.stat().st_size / 1024:.0f}KB), 전체 {time.time() - t_all:.0f}s')
+    print(f'완료 : {NB_PATH} ({NB_PATH.stat().st_size / 1024:.0f}KB), 전체 {time.time() - t_all:.0f}s')
 
 
 if __name__ == '__main__':

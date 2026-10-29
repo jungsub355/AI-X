@@ -11,7 +11,10 @@
 | `nb_run.log`, `nb_out/` | `tools/nb_runner.py` | 노트북 셀별 실행 로그, 테스트 실행 지도(실제 `outputs/`는 건드리지 않음) |
 | `cache_10-3a.pkl`, `mv_all_cache.pkl`, `cache_mv_agg.pkl` | `nb_runner.py`, `checks/*` | 생활이동 집계 캐시(약 44MB) |
 | `pdf_*/` | `tools/md_to_pdf.py` | 보고서 PDF 변환 중간 파일(html, pdf, 임시 Edge 프로필 `edge_profile/`) |
-| `kernels/aixp2/kernel.json` | `p2_bus_prot2/tools/build_nb02.py` | 02 노트북 실행용 커널 설정(p2 `.venv` 파이썬) |
+| `kernels/aixp2/kernel.json` | `p2_bus_prot2/tools/build_nb02.py`, `build_nb.py` | 01·02 노트북 실행용 커널 설정(그 PC의 p2 `.venv` 파이썬 경로) |
+| `prot2_mv_cache.pkl` | `p2_bus_prot2/tools/mv_cache.py` | prot2 01 셀 테스트(`dev_run.py`)용 생활이동 집계 캐시(약 102MB, 2026-10-29부터 `n_seoul` 포함) |
 | `page_OA-14991.html` | `tools/fetch_data.py page` | 다운로드 링크 확인용 페이지 원문 |
 | `mplconfig/` | `nb_runner.py` | matplotlib 설정·글꼴 캐시 |
 | `project_tree_<날짜>.md` | `tools/project_tree.py` | handoff에 붙인 프로젝트 구조도의 사본 |
+
+- 2026-10-29 gram(JSGOLD)에 있는 것 : `nb_run.log`, `nb_out/`(지도 9개), `mplconfig/`, `kernels/aixp2/`, `prot2_mv_cache.pkl`. 나머지(캐시 3개, `pdf_*/`, `page_OA-14991.html`)는 gram에서 아직 만들지 않았다.

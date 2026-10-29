@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
-BASE = Path(r'D:\1_workspace\0.python\AI-X\p2\p2_bus_prototype')
+BASE = Path(__file__).resolve().parents[2] / 'p2_bus_prototype'
 REP = BASE / 'reports'
 NB = BASE / '01_정류장_유동량_지도.ipynb'
 PATH_RE = re.compile(r'reports/(p2_[^\s`\'")|<>]*?\.(md|pdf))')

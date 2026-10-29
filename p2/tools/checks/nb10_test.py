@@ -14,7 +14,7 @@ pd.set_option('display.width', 220)
 pd.set_option('display.max_columns', 30)
 pd.set_option('display.unicode.east_asian_width', True)
 
-BASE = Path(r'D:\1_workspace\0.python\AI-X\p2\p2_bus_prototype')
+BASE = Path(__file__).resolve().parents[2] / 'p2_bus_prototype'
 SCHEME, RAW = BASE.parent / 'scheme', BASE.parent / 'rawfiles'
 
 bus = pd.read_csv(SCHEME / '1.1 BUS_STATION_BOARDING_MONTH_202204.csv', encoding='cp949',

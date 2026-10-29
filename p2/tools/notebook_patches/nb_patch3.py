@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
-NB = Path(r'D:\1_workspace\0.python\AI-X\p2\p2_bus_prototype\01_정류장_유동량_지도.ipynb')
+NB = Path(__file__).resolve().parents[2] / 'p2_bus_prototype' / '01_정류장_유동량_지도.ipynb'
 
 REPL = [
     ('- **Q8** : 도로 면적 데이터를 받은 뒤(승인 후) 진행한다.',

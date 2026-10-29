@@ -16,7 +16,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 pd.set_option('display.width', 200)
 pd.set_option('display.unicode.east_asian_width', True)
 
-BASE = Path(r'D:\1_workspace\0.python\AI-X\p2\p2_bus_prototype')
+BASE = Path(__file__).resolve().parents[2] / 'p2_bus_prototype'
 os.chdir(BASE)
 SCHEME, RAW = BASE.parent / 'scheme', BASE.parent / 'rawfiles'
 OUT = Path(os.environ.get('NB13_OUT', Path(__file__).resolve().parents[1] / '_work' / 'nb13_out'))

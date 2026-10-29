@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
-NB = Path(r'D:\1_workspace\0.python\AI-X\p2\p2_bus_prototype\01_정류장_유동량_지도.ipynb')
+NB = Path(__file__).resolve().parents[2] / 'p2_bus_prototype' / '01_정류장_유동량_지도.ipynb'
 OLD = '(추가 CSV 3개 + 2022년 지하철 승하차·역사 표준데이터·도로현황조서 zip)'
 NEW = '(추가 CSV 3개 + 2022년 지하철 승하차·서울시 역사마스터·역사 표준데이터·도로현황조서 zip)'
 nb = json.loads(NB.read_text(encoding='utf-8'))

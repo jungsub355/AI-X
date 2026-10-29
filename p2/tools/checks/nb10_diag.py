@@ -10,7 +10,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 pd.set_option('display.width', 200)
 pd.set_option('display.unicode.east_asian_width', True)
 
-BASE = Path(r'D:\1_workspace\0.python\AI-X\p2\p2_bus_prototype')
+BASE = Path(__file__).resolve().parents[2] / 'p2_bus_prototype'
 SCHEME, RAW = BASE.parent / 'scheme', BASE.parent / 'rawfiles'
 CACHE = Path(__file__).resolve().parents[1] / '_work' / 'mv_all_cache.pkl'
 GU = ['종로구', '중구', '용산구', '성동구', '광진구', '동대문구', '중랑구', '성북구', '강북구', '도봉구',

@@ -1,7 +1,8 @@
 # p2 tools
 
-2026-10-26~27 OMEN 16 세션에서 만든 도구를 옮겨 둔 폴더다. 필요 없으면 폴더째 지워도 노트북과 보고서에는 영향이 없다.
+2026-10-26~27 OMEN 16 세션에서 만든 도구를 옮겨 둔 폴더다(이후 두 PC가 만든 도구도 여기에 둔다). 필요 없으면 폴더째 지워도 노트북과 보고서에는 영향이 없다.
 모두 p2 가상환경으로 실행한다 : `AI-X\p2\.venv\Scripts\python.exe <스크립트>`
+경로는 모두 스크립트 위치(`Path(__file__).resolve()`) 기준 상대 경로라 gram(`d:\1.workspace\…`)·OMEN(`D:\1_workspace\…`) 어디서나 그대로 돈다(2026-10-29 gram에서 OMEN 고정 경로 17곳을 바꿈).
 
 ## 바로 아래 : 계속 쓸 도구
 | 파일 | 하는 일 | 사용법 |
@@ -10,7 +11,9 @@
 | `nb_runner.py` | `01_정류장_유동량_지도.ipynb`를 처음부터 실행해 셀별 출력·오류를 로그로 남긴다. 노트북 파일에는 출력을 저장하지 않는다 | `python nb_runner.py --as-is` (로그 `_work/nb_run.log`, 지도 `_work/nb_out/`) |
 | `fetch_data.py` | 공공데이터 내려받기(서울 열린데이터광장 OA-12914 2022년 지하철, OA-14991 2022년 상반기 행정동 생활인구, 국토교통부 2022년말 도로현황조서, 공공데이터포털 표준데이터). HTTPS 인증서 검증, 최종 호스트 출력 | `python fetch_data.py subway2022 <저장 경로>`, `people2022h1 <저장 경로>` 등 (파일 맨 위 설명) |
 | `xlsx_peek.py` | zip 안의 xlsx 시트를 openpyxl 없이 읽어 앞부분을 보여 준다 | `python xlsx_peek.py <zip> <파일 이름 일부> [행 수]` |
-| `project_tree.py` | AI-X 전체 폴더·파일 구조를 git 상태(추적·새 파일·무시·삭제됨)·크기와 함께 마크다운으로 출력. 하루 마무리 때 handoff에 붙인다 | `python project_tree.py` (화면 출력만) |
+| `fetch_road_ratio.py` | 서울특별시 시정통계 「도로현황(도로율)」(DT_201004_K050002) 2022년 합계+25개 구 × 도로연장·도로면적·도로율 CSV 받기. 통계표 화면의 조회·다운로드 요청 순서를 따르고, 응답마다 최종 호스트가 .go.kr인지 확인 | `python fetch_road_ratio.py <저장 폴더> [--name <파일 이름>] [--original] [--probe]` (기본은 화면 기본값 "조회화면과 동일", 브라우저로 받은 파일과 같음) |
+| `project_tree.py` | AI-X 전체 폴더·파일 구조를 git 상태(추적·새 파일·무시·삭제됨)·크기와 함께 마크다운으로 출력. 하루 마무리 때 handoff에 붙인다 | `python project_tree.py` (화면 출력만), `--append <handoff>` (handoff 끝에 붙임) |
+| `compare_tree.py` | handoff에 붙은 다른 PC의 마지막 구조도와 이 PC 구조도를 비교해, 빠진 [무시] 파일(데이터 등)·이 PC에만 있는 파일·크기가 다른 파일을 보여 준다. 새 세션 시작 때 쓴다 | `python compare_tree.py <handoff.md> [--pc <PC 이름>]` (파일은 쓰지 않음) |
 
 ## `checks\` : 노트북 밖에서 계산한 보고서 숫자 확인용
 | 파일 | 보고서 숫자 |
@@ -27,10 +30,19 @@
 
 `p2_bus_prot2\02_외부데이터_보완_선별.ipynb`는 `p2_bus_prot2\tools\build_nb02.py`로 만든다(`--test` : 셀 테스트, `--build` : 노트북 만들고 커널로 실행해 출력 저장).
 
+`p2_bus_prot2\01_교재데이터_필요구_선별.ipynb`(2026-10-27 gram)는 `p2_bus_prot2\tools\`의 `cells_code.py`(코드 셀)·`cells_md.py`(마크다운 셀)로 정의하고 `build_nb.py <노트북 경로>`로 만든다(커널로 실행해 출력 저장). 셀 테스트는 `mv_cache.py`로 생활이동 집계 캐시(`_work\prot2_mv_cache.pkl`)를 한 번 만든 뒤 `dev_run.py [셀 이름 ...]`로 한다(셀 순서는 `build_nb.py`의 ORDER와 같게 유지한다).
+- `build_nb.py`·`build_nb02.py --build`는 실행한 파이썬(p2 `.venv`)으로 커널을 띄우고(`_work\kernels\aixp2`), 셀 오류가 나면 노트북을 저장하지 않고(기존 파일 유지) 종료 코드 1로 끝난다. `build_nb02.py --test`도 오류면 종료 코드 1이다(`build_nb02.py --build`는 2026-10-29에 바꿈).
+- 빌드 뒤 확인 : `p2_bus_prot2\tools\verify_nb.py` (두 노트북이 셀 정의와 같은지, 오류·그림·검정 셀 위치, `~` 문단), `p2_bus_prot2\tools\render_figs.py <01|02> <출력 폴더>` (셀을 실행하며 그림을 PNG로 저장해 눈으로 확인. 노트북 파일은 만들지 않음)
+- 통계 검정·그림 도구(`supply_test`, `group_test`, `plot_test`, `plot_test_summary`, Holm 보정)는 `cells_code.py`의 `'stat_helpers'` 셀 하나에 있다. `build_nb02.py`도 이 셀을 그대로 불러 02 노트북에 넣으므로, 고칠 때는 이곳만 고치고 두 노트북을 모두 다시 빌드한다(2026-10-29).
+- 주제 4 업무지구는 두 버전(A : 업무 지수 > 서울 전체, B : prototype Q5 출퇴근 지수 > 0)을 모두 계산한다. 종합에 넣는 버전은 셀 `t4`의 `WORK_VERSION`.
+- `dev_run.py`도 셀 오류가 나면 종료 코드 1로 끝나고 마지막 줄에 멈춘 셀 이름을 출력한다. 캐시가 옛 형식(2026-10-29 전, `n_seoul` 없음)이면 `mv_cache.py`를 다시 실행하라고 알리고 멈춘다.
+
+`checks\check_dl.py <rawfiles 경로>` : 2026-10-27 gram에서 다시 받은 도로현황조서 zip·2022년 지하철 CSV·도시철도 표준데이터의 손상·인코딩·범위 확인.
+
 `home_share_check.py`, `nb10_diag.py`는 `_work/`의 생활이동 집계 캐시를 읽는다(1.44GB를 다시 읽지 않기 위해).
 
 ## `notebook_patches\` : 이미 노트북에 적용한 1회성 수정 기록
 노트북 10절·14~20절 셀(`nb_cells.py`)과 이후 수정(`nb_patch2~8.py`, `nb_guide.py`, `reorg_reports.py`. `nb_patch8.py`는 2026-10-28 Q4 평일 전환). 다시 실행할 일은 없다. `nb_runner.py`가 `nb_cells.py`를 불러오므로 지우려면 함께 정리한다.
 
 ## `_work\` : 실행 산출물 (gitignore 대상)
-러너 로그, 테스트 지도, 생활이동 집계 캐시(`cache_10-3a.pkl`, `mv_all_cache.pkl`, `cache_mv_agg.pkl`, 약 44MB). 지워도 되고, 지우면 확인 스크립트 일부가 캐시를 다시 만들어야 한다.
+러너 로그, 테스트 지도, 생활이동 집계 캐시(`cache_10-3a.pkl`, `mv_all_cache.pkl`, `cache_mv_agg.pkl`, 약 44MB, prot2 01 셀 테스트용 `prot2_mv_cache.pkl` 약 102MB). 지워도 되고, 지우면 확인 스크립트 일부가 캐시를 다시 만들어야 한다. 목록은 `_work\README.md`.

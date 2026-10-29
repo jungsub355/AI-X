@@ -809,3 +809,638 @@ AI-X/
   2026-10-26_p2_handoff_Omen16.md  [추적] 58.0KB
   README.md  [추적] 6B
 ```
+
+---
+
+## 2026-10-28~29 진행 기록 (gram JSGOLD, `d:\1.workspace\0.python\AI-X`, **10-28 KST 약 05:58~06:15, 10-29 KST 약 16:50~18:45**)
+
+> 한 세션이 10-28 새벽에 시작해 10-29 낮에 이어졌다. 그날 일을 마지막에 한 번에 정리했다.
+> 시작 상태 : main `b5d8b7d`("2차 분석_외부데이터 사용 및 기존 교재데이터만 사용 분석내용 수정", OMEN 10-28 새벽 작업을 사용자가 커밋·push하고 gram에서 pull함). 10-29에 `git fetch`로 다시 확인했을 때도 원격에 새 커밋은 없었다. 커밋은 사용자가 한다.
+
+### 한 일
+1. **위 "★ gram 새 세션이 할 일" 1~5** (10-28 06:00경)
+   - ★1 규칙 메모리 : 규칙 표의 12개를 OMEN과 같은 이름으로 gram 중심 메모리(`C:\Users\jsgol\.claude\projects\d--1-workspace-0-python\memory\`)에 만들었다. `gram-sync-via-git`은 gram 기준으로 바꿔 읽었다. 기본 규칙 5개(`ai-x-rules`, `explain-before-running`, `version-dont-overwrite`, `local-no-review-gate`, `reply-in-korean`)는 10-29에 사용자 지시로 handoff 내용을 바탕으로 만들었다. **`memory-check-question`은 handoff에 이름만 있고 내용이 없어 만들지 않았다**(사용자 : OMEN에서 자세히 검토).
+   - ★2 데이터 : 처음에는 생활인구 zip, 도로율 CSV, DEM 13개가 없었다. 10-29에 모두 채웠다(아래 4번). 지금 OMEN 대비 없는 것은 `bus_hourly_2022.zip`(노트북이 안 씀)과 지도 html(노트북을 실행하면 생김)뿐이다.
+   - ★3 경로 : `1_workspace`로 고정된 **17개 파일**을 `Path(__file__).resolve()` 기준 상대 경로로 바꿨다. 두 PC 모두에서 그대로 돈다.
+     - `p2\tools\nb_runner.py`(`NB_REAL`)
+     - `p2\tools\checks\` 8개 : `home_share_check.py`, `inspect_dl.py`, `master_probe.py`, `nb10_diag.py`, `nb10_test.py`, `nb13_test.py`, `subway_probe.py`, `subway_probe2.py`(빠져 있던 `from pathlib import Path`도 더함)
+     - `p2\tools\notebook_patches\` 8개 : `nb_guide.py`, `nb_insert.py`, `nb_patch3.py`, `nb_patch5.py`, `nb_patch6.py`, `nb_patch7.py`, `nb_patch8.py`, `reorg_reports.py`(1회용이라 실행하지 않음)
+   - ★4 노트북 : prototype `nb_runner.py --as-is` 코드 셀 51개, 185초, 오류 0. Q4(평일) 594쌍, 출근 0.946 / 퇴근 1.088로 OMEN과 같다. prot2 02 `build_nb02.py --test` 62초, 오류 0(데이터를 받은 뒤 10-29). 주제 3 보완 송파·중랑·동대문·강남·강동, (2-1) 서초·중구, (2-2) 관악으로 OMEN과 같다.
+   - ★5 도구 공유 : gram 10-27 (2) 세션 scratchpad의 prot2 01 빌드 스크립트를 `p2\p2_bus_prot2\tools\`로 옮겼다 : `build_nb.py`, `cells_code.py`, `cells_md.py`, `dev_run.py`, `mv_cache.py`(gram 고정 경로를 상대 경로로). 다운로드 확인 `check_dl.py`는 `p2\tools\checks\`로. `medians.py`는 아무 일도 하지 않는 일회성 보조 스크립트라 옮기지 않았다.
+2. **xhigh 코드 검토**(10-28, 옮긴 스크립트에서 15건) **와 수정**(10-29, 사용자 지시)
+   - A1 `dev_run.py` 셀 순서에 `sum_list`가 빠져 종합 셀이 `NameError` → 노트북 순서와 같게 맞춤
+   - A2 `check_dl.py` "4월 역 수"가 승차 인원 열을 셈(12268) → `역명`으로 셈(520개, 노선·역 조합 608개. 10-27 (2) 기록의 "역 608개"는 조합 수였다)
+   - A3 `build_nb.py` : 셀 오류가 나도 노트북을 덮어쓰고 종료 코드 0, 커널을 이름(`python3`)으로만 찾음 → 실행한 파이썬으로 커널을 띄우고(`build_nb02.py`와 같은 방식), 오류면 저장하지 않고 종료 코드 1
+   - A4 `check_dl.py` 인코딩이 모두 실패하면 `NameError` → "읽지 못했다"고 알리고 끝냄
+   - C 메모리 누수 : 생활이동 집계 셀이 마지막 청크(약 190만 행)를 커널 전역에 남김 → `del` 추가(`cells_code.py`와 노트북 셀 11)
+   - `dev_run.py` : 셀 오류가 나도 종료 코드 0 → 1로 끝나고 멈춘 셀 이름을 출력(사용자 제안은 -1이었으나, 셸마다 255·4294967295로 보여 다른 빌드 도구와 같은 1로 함)
+   - **B1** `'*'` 행 비중 : 분자(서울 도착 `*` 행)와 분모(전체 행)의 범위가 달라 8.1%로 낮게 나옴 → 서울 도착 행 수 `n_seoul`을 세어 **11.9%**(19,726,944행 중 2,351,038행)로 고치고, `*` 인원 몫 0.59%도 함께 출력. 결과(선별)에는 영향 없음. `mv_cache.py` 캐시도 `n_seoul`을 담도록 바꿔 다시 만듦
+   - **B2** 종합 평균 백분위 : 주제 3·4·7은 점수가 있는 구(13·9·13개)끼리 순위를 매긴다. 사용자 결정대로 **메인은 그대로**(점수 있는 구끼리, 점수 없는 구는 포함하지 않는다는 주석), **25개 구 기준은 참고 열로 계산**해 두고 `PCT_ALL_GU = True`로 바꾸면 정렬·히트맵·상관이 25개 구 기준으로 바뀌게 했다. 범주 G 설명(셀 54)의 "25개 구 안의 백분위" 문장도 고쳤다. 메인 순서는 그대로(강동, 강남, 송파, 중구, 광진 …)
+   - **B3** 지정 주제를 `t[0] in '1234'`(첫 글자)로 고름 : 지금은 주제 1~9뿐이라 잘못 분류되는 주제가 없다. 범주 F를 계획대로 `pick('10 지하철 대체', …)`처럼 넣으면 "10"·"12"·"14"가 지정 주제로 들어간다. **고치지 않았다**(범주 F 시작 때 `int(t.split()[0]) <= 4`로 한 줄)
+   - prot2 01 노트북을 `build_nb.py`로 다시 빌드했다(코드 셀 24개, 101초, 오류 0). 직전 판과 달라진 셀은 11·12·54·56·57뿐이고 그림 5장 그대로
+3. **p1 정리** : p1 하위 프로젝트 폴더의 `rawfiles` 사본 4곳(`p1eda`, `vibe`, `vibe_no_tendency`, `vibe_final`, 파일 30개 모두 `p1\rawfiles\`와 해시가 같음)을 OMEN 구조에 맞춰 지웠다(사용자 지시). gram에만 있는 p1 실행 산출물(html 2, `fig01~05.png`, `vibe\outputs\`, `vibe_no_tendency\subway_raw.csv`, `.venv` 3개)은 두었다.
+4. **데이터 받기** (10-29, .go.kr 2차 검증)
+   - 공개DEM 13개 : 사용자가 Google Drive 묶음(`Downloads\drive-download-20261027T200705Z-1-001.zip`)으로 가져왔다. 바깥 zip만 풀어 `p2\rawfiles\dem\`에 넣었다(안쪽 zip은 풀지 않음). 이름·크기가 OMEN과 같고 CRC 정상(`checks\dem_zip_check.py`)
+   - `LOCAL_PEOPLE_DONG_2022_상반기.zip` : `fetch_data.py people2022h1`. 포털 페이지 최종 호스트 `data.seoul.go.kr`, 받기 `datafile.seoul.go.kr`, 인증서 검증 통과, 포털 목록 `downloadFile('2223')`에 같은 이름. 317,414,056 bytes(OMEN과 같음), zip 검사 정상(2022년 1~6월 CSV 6개)
+   - `도로현황(도로율)_20261028041206.csv` : 새 도구 `p2\tools\fetch_road_ratio.py`로 통계표 화면의 조회·다운로드 순서를 따라 받았다(최종 호스트 `stat.eseoul.go.kr`, 인증서 검증 통과). 화면 기본값(소수점 "조회화면과 동일")으로 받아 OMEN 파일과 같은 이름으로 저장했다. **1,025 bytes로 OMEN(1,022 bytes)과 3 bytes 다르다** : gram 파일은 BOM(`ef bb bf`)으로 시작한다. OMEN 파일에 BOM이 없는 것으로 추정한다. 머리글의 단위 표기("도로연장 (m)", "도로면적 (㎡)")가 값(합계 8,328, 86.90)과 맞지 않아 보인다(km, km²로 보임)
+5. **02 노트북** : 사용자가 VS Code에서 다시 실행했다(18:03). 오류 없음, 소스·출력 글자·그림이 커밋된 판과 같다. diff는 형식 변경(키 순서, 실행 번호 24~40, 그림 인코딩, 커널 표시 이름)뿐이다. **커밋할 때 사용자가 "형식 변경"이라고 적는다**(되돌리지 않음).
+6. **새 도구** : `p2\tools\fetch_road_ratio.py`(위 4번), `p2\tools\compare_tree.py`(handoff의 다른 PC 마지막 구조도와 이 PC 구조도를 비교해 빠진 [무시] 파일을 보여 줌. 새 세션 시작 때 쓴다). `p2\tools\README.md`에 적었다.
+7. **메모리** (gram 중심 메모리)
+   - 새로 만든 것 : 규칙 12개(★1), 기본 규칙 5개, `one-pc-at-a-time`(사용자는 한 PC 작업이 끝나기 전엔 다른 PC에서 시작하지 않으므로 PC 간 충돌 경고 불필요), `notebook-format-diff-ok`(VS Code 형식 diff는 되돌리자고 하지 않음)
+   - 고친 것 : `share-tool-scripts-via-git`(계속 쓸 도구만 옮김, **일회성 판단과 tools 이동은 하루 마무리 때**), `handoff-project-tree`·`daily-handoff-routine`(구조도에서 **그 작업 단계에 새로 받은 데이터 줄에는 받은 스크립트 안내와 데이터 간략 정보**를 덧붙임. 스크립트 내용은 넣지 않음)
+8. **도구 일회성 판단** (마무리) : 재사용할 것만 tools로 옮겼다(`fetch_road_ratio.py`, `compare_tree.py`). 이 세션 scratchpad에 둔 일회성 스크립트 : `fix_paths.py`(경로 일괄 치환), `nb_del_line.py`(노트북 한 줄 수정), `nb_locate.py`(B 위치 찾기), `b_numbers.py`(B 설명용 숫자, 지금은 노트북이 직접 출력), `road_form.py`(통계표 폼 조사), `extract_dem.py`(Drive 묶음 풀기), `zip_list.py`(`dem_zip_check.py`와 겹침). gram 10-27 세션 scratchpad의 p1 경로 패치 스크립트(`patch_p1_rawfiles.py`, `scan_paths.py`, `p1run\*`)도 일회성이라 그대로 둔다(사용자 결정).
+
+### git 상태 (10-29 18:45, 커밋 안 함 : 사용자가 확인 후 커밋)
+- **스테이징됨(A)** 8개 : `p2_bus_prot2\tools\` 5개(`build_nb.py`, `cells_code.py`, `cells_md.py`, `dev_run.py`, `mv_cache.py`), `p2\tools\checks\check_dl.py`, `p2\tools\fetch_road_ratio.py`, `p2\tools\compare_tree.py`
+- **수정(M, 스테이징 안 함)** : 경로를 바꾼 도구 17개(위 ★3), `p2\tools\README.md`, 폴더 README 5개(`p1\rawfiles`, `p2\rawfiles`, `p2\rawfiles\dem`, `p2\tools\_work`, `p2_bus_prototype\outputs`), prot2 01 노트북(B1·B2 재빌드), prot2 02 노트북(형식 변경), 이 handoff
+- 새 파일(??)·삭제(D) 없음
+
+### 이번 세션에서 받거나 만든, git이 추적하지 않는 파일
+
+| 위치 | 파일 | 크기 | 출처·만든 도구 | 다른 PC에 필요한가 |
+|---|---|---:|---|---|
+| `p2\rawfiles\dem\` | 공개DEM zip 13개 | 각 약 285KB | 사용자(Drive 묶음으로 옮김) | OMEN에 이미 있음 |
+| `p2\rawfiles\` | `LOCAL_PEOPLE_DONG_2022_상반기.zip` | 317,414,056 B | `tools\fetch_data.py people2022h1` | OMEN에 이미 있음 |
+| `p2\rawfiles\` | `도로현황(도로율)_20261028041206.csv` | 1,025 B | `tools\fetch_road_ratio.py` | OMEN에 이미 있음(1,022 B). BOM 차이 확인 |
+| `p2\tools\_work\` | `prot2_mv_cache.pkl` | 106,545,517 B | `p2_bus_prot2\tools\mv_cache.py`(약 85초) | OMEN에는 없음. `dev_run.py` 전에 만든다 |
+| `p2\tools\_work\` | `kernels\aixp2\kernel.json` | 약 180 B | `build_nb.py`, `build_nb02.py` | 필요 없음(PC마다 다시 생김) |
+| `p2\tools\_work\` | `nb_run.log`, `nb_out\` 지도 9개, `mplconfig\` | 73KB, 33MB | `nb_runner.py --as-is` | 필요 없음 |
+| `p2\p2_bus_prot2\tools\__pycache__\` | `.pyc` | 수십 KB | 셀 정의 모듈을 불러올 때 생김 | 필요 없음 |
+
+- 리포 밖 : 이 세션 scratchpad의 일회성 스크립트(위 8번), 비교용 노트북 사본, 다운로드 확인 페이지. 리포와 관계없다.
+
+### ★ OMEN 새 세션이 할 일 (명령은 설명하고 허락받은 뒤 실행)
+1. `p2\.venv\Scripts\python.exe p2\tools\compare_tree.py 2026-10-26_p2_handoff_Omen16.md`로 아래 gram 구조도와 비교한다. 경로를 바꾼 도구 17개가 OMEN에서도 도는지(예 : `nb_runner.py --as-is`) 확인한다.
+2. `p2\rawfiles\도로현황(도로율)_20261028041206.csv`의 맨 앞 3바이트가 `ef bb bf`(BOM)인지 확인한다. gram 파일과 다른 점이 BOM뿐인지 사용자에게 알린다.
+3. `memory-check-question` 메모리를 사용자와 자세히 검토한다(gram에는 없음).
+4. gram에서 새로 만들거나 고친 규칙 메모리(위 7번 : `one-pc-at-a-time`, `notebook-format-diff-ok`, `share-tool-scripts-via-git`·`handoff-project-tree`·`daily-handoff-routine` 수정)를 OMEN 메모리에도 같게 둘지 사용자에게 묻는다.
+5. prot2 01 셀 테스트(`dev_run.py`)를 쓰려면 먼저 `p2_bus_prot2\tools\mv_cache.py`로 캐시를 만든다(옛 캐시는 없음).
+6. `p2\.env` : gram 파일(50B, `CARTO_KEYS` 한 줄)과 크기가 다르다. 키 재발급 때 함께 맞춘다.
+
+### 다음에 할 일 / 결정 대기
+1. 사용자 : 확인 후 커밋·push(02 노트북은 형식 변경이라고 적음)
+2. `build_nb02.py`에도 A3와 같은 문제(셀 오류가 나도 노트북 저장)가 있다. `build_nb.py`·`build_nb02.py` 모두 커널 준비 대기가 `try` 밖이라 커널이 뜨지 않으면 프로세스가 남을 수 있다. 고칠지 정한다.
+3. B3 : 범주 F를 시작할 때 한 줄 고친다.
+4. prot2 01 보고서 v1(`p2_교재데이터_구선별_보고서_v1_2026-10-27.md` 167행)에도 "25개 구 안의 백분위" 문장이 있다(덮어쓰지 않는 규칙이라 그대로). B1 숫자는 보고서에 없다. v2를 만들지 정한다.
+5. gram에만 있는 p1 실행 산출물(위 3번)을 지울지 정한다.
+6. 받아 둔 도로율 CSV를 Q8(prototype)·주제 13(prot2)에 반영할지(앞 기록에서 이어짐). 쓸 때는 단위 표기를 확인한다.
+7. 앞 기록에서 남은 것 : CARTO 키 재발급, 옛 `aix` 경로 메모리, `memory.bak-20261026` 정리(OMEN), 출처를 모르는 클라우드 세션 2개, prot2 보류 주제 10·12·13·14
+
+### 이 PC(JSGOLD)의 프로젝트 폴더·파일 구조 (하루 마무리 시점, `p2\tools\project_tree.py`)
+
+- 작성 : 2026-10-29 18:30 (KST), PC JSGOLD, 사용자 jsgold
+- 프로젝트 경로 : `D:\1.workspace\0.python\AI-X`
+- git : ## main...origin/main, HEAD `b5d8b7d 2차 분석_외부데이터 사용 및 기존 교재데이터만 사용 분석내용 수정`
+- p2 가상환경 : `p2\.venv` (Python 3.14.4)
+- 항목 수 : 추적 137, 새 파일 0, 삭제됨 0, 무시 78(무시 폴더는 1개로 셈)
+- 표시 : [추적] git이 추적 / [새 파일] git이 아직 모름(add하면 올라감) / [무시] .gitignore 대상 / [삭제됨] 추적 중인데 디스크에 없음
+
+```text
+AI-X/
+  p1/
+    aix_beginner_p1_eda_vibe_final/
+      .gitignore  [추적] 109B
+      .python-version  [추적] 5B
+      main.py  [추적] 95B
+      pyproject.toml  [추적] 163B
+      README.md  [추적] 0B
+      subway_raw_보정후.csv  [무시] 8.1MB
+    aix_beginner_p1eda/
+      .venv/  [무시 : 가상환경, 내용 생략]
+      .gitignore  [추적] 170B
+      .python-version  [추적] 6B
+      1.지하철 이용승객 분석 EDA 프로젝트_개인코딩.ipynb  [추적] 2.1MB
+      1.지하철 이용승객 분석 EDA 프로젝트_최종발표용.ipynb  [추적] 11.2MB
+      eda_subway.py  [추적] 637B
+      extra_analysis_cells.py  [추적] 20.4KB
+      main.py  [추적] 90B
+      merge_check.py  [추적] 1.8KB
+      pyproject.toml  [추적] 431B
+      README.md  [추적] 0B
+      subway_merged.csv  [무시] 11.6MB
+      subway_merged_fixed.csv  [무시] 11.6MB
+      subway_raw.csv  [무시] 8.9MB
+      subway_raw_보정후.csv  [무시] 8.1MB
+      subway_station_type_line1.html  [무시] 140.6KB
+      subway_station_type_line2.html  [무시] 76.2KB
+      uv.lock  [추적] 417.2KB
+    aix_beginner_p1eda_vibe/
+      .mplconfig/
+        fontlist-v3.11.0.json  [추적] 151.4KB
+      .venv/  [무시 : 가상환경, 내용 생략]
+      outputs/  [무시 폴더 : 파일 13개, 719.4KB]
+      .env  [추적] 0B
+      .gitignore  [추적] 214B
+      .python-version  [추적] 6B
+      1.지하철 이용승객 분석 EDA 프로젝트_vibe.ipynb  [추적] 2.3MB
+      1.지하철 이용승객 분석 EDA 프로젝트_vibe_3주차.ipynb  [추적] 1.5MB
+      1.지하철 이용승객 분석 EDA 프로젝트_vibe_보정전.ipynb  [추적] 1.2MB
+      CLAUDE.md  [추적] 409B
+      fig01.png  [무시] 55.3KB
+      fig02.png  [무시] 55.6KB
+      fig03.png  [무시] 25.9KB
+      fig04.png  [무시] 27.6KB
+      fig05.png  [무시] 19.3KB
+      fix_seoul_station.py  [추적] 3.3KB
+      main.py  [추적] 95B
+      pyproject.toml  [추적] 309B
+      q7_cell100.md  [추적] 4.1KB
+      q7_cell98.md  [추적] 1.0KB
+      q7_insight.md  [추적] 4.2KB
+      README.md  [추적] 6.9KB
+      recalc_q7_seoul.py  [추적] 3.0KB
+      seoul_pattern.py  [추적] 5.8KB
+      subway_eda.py  [추적] 8.7KB
+      subway_raw.csv  [무시] 8.1MB
+      subway_raw_보정후.csv  [무시] 8.1MB
+      test_추가분석1.py  [추적] 21.9KB
+      uv.lock  [추적] 217.6KB
+      verify_insights.py  [추적] 1.7KB
+      verify_seoul_fix.py  [추적] 3.2KB
+    aix_beginner_p1eda_vibe_no_tendency/
+      .venv/  [무시 : 가상환경, 내용 생략]
+      .gitignore  [추적] 119B
+      .python-version  [추적] 6B
+      1.지하철 이용승객 분석 EDA 프로젝트.ipynb  [추적] 5.1MB
+      main.py  [추적] 99B
+      pyproject.toml  [추적] 387B
+      README.md  [추적] 0B
+      subway_raw.csv  [무시] 8.3MB
+      subway_raw_보정후.csv  [무시] 8.1MB
+      uv.lock  [추적] 237.8KB
+      지하철 이용승객 분석 EDA 보고서.pdf  [추적] 1.9MB
+    rawfiles/
+      201901~201906동별연령별인구수데이터(5세단위).csv  [무시] 1.8MB
+      CARD_SUBWAY_MONTH_201901.csv  [무시] 928.0KB
+      CARD_SUBWAY_MONTH_201902.csv  [무시] 836.4KB
+      CARD_SUBWAY_MONTH_201903.csv  [무시] 929.7KB
+      CARD_SUBWAY_MONTH_201904.csv  [무시] 900.8KB
+      CARD_SUBWAY_MONTH_201905.csv  [무시] 930.5KB
+      CARD_SUBWAY_MONTH_201906.csv  [무시] 898.4KB
+      README.md  [추적] 1.3KB
+      seoul_hangjeongdong_20190403.geojson  [무시] 847.7KB
+      지하철노선위경도정보2.csv  [무시] 50.2KB
+  p2/
+    .venv/  [무시 : 가상환경, 내용 생략]
+    p2_bus_prot2/
+      reports/
+        md/
+          p2_교재데이터_구선별_보고서_v1_2026-10-27.md  [추적] 15.6KB
+          p2_외부데이터_보완선별_보고서.md  [추적] 20.2KB
+          p2_외부데이터_보완선별_보고서_v1_2026-10-28.md  [추적] 18.4KB
+          p2_외부데이터_보완선별_보고서_v2_2026-10-28.md  [추적] 20.2KB
+        pdf/
+          p2_교재데이터_구선별_보고서_v1_2026-10-27.pdf  [추적] 315.7KB
+          p2_외부데이터_보완선별_보고서_v1_2026-10-28.pdf  [추적] 352.6KB
+          p2_외부데이터_보완선별_보고서_v2_2026-10-28.pdf  [추적] 370.4KB
+      tools/
+        __pycache__/  [무시 : 캐시, 생략]
+        build_nb.py  [추적] 5.2KB
+        build_nb02.py  [추적] 48.5KB
+        cells_code.py  [추적] 31.2KB
+        cells_md.py  [추적] 28.7KB
+        dev_run.py  [추적] 2.2KB
+        mv_cache.py  [추적] 2.5KB
+      01_교재데이터_필요구_선별.ipynb  [추적] 475.0KB
+      02_외부데이터_보완_선별.ipynb  [추적] 212.3KB
+      20261026_회의결과.txt  [추적] 167B
+    p2_bus_prototype/
+      outputs/
+        README.md  [추적] 1.1KB
+      reports/
+        md/
+          p2_2026-10-26_작업요약.md  [추적] 14.7KB
+          p2_버스수요분석_2차보고서.md  [추적] 38.6KB
+          p2_버스수요분석_2차보고서_v3_2026-10-26.md  [추적] 35.8KB
+          p2_버스수요분석_2차보고서_v4_2026-10-28.md  [추적] 38.1KB
+          p2_버스수요분석_2차보고서_v5_2026-10-28.md  [추적] 38.6KB
+          p2_버스수요분석_자료분석.md  [추적] 43.6KB
+          p2_버스수요분석_자료분석_v3_2026-10-27.md  [추적] 43.6KB
+          p2_버스수요분석_자료분석_보완_2026-10-26.md  [추적] 3.0KB
+        pdf/
+          p2_버스수요분석_2차보고서.pdf  [추적] 459.4KB
+          p2_버스수요분석_2차보고서_v2_2026-10-26.pdf  [추적] 515.6KB
+          p2_버스수요분석_2차보고서_v3_2026-10-26.pdf  [추적] 520.0KB
+          p2_버스수요분석_2차보고서_v4_2026-10-28.pdf  [추적] 544.5KB
+          p2_버스수요분석_2차보고서_v5_2026-10-28.pdf  [추적] 548.0KB
+          p2_버스수요분석_자료분석.pdf  [추적] 538.3KB
+          p2_버스수요분석_자료분석_v2_2026-10-26.pdf  [추적] 643.3KB
+          p2_버스수요분석_자료분석_v3_2026-10-27.pdf  [추적] 643.2KB
+        p2_버스수요분석_자료분석.md  [추적] 34.3KB
+        p2_버스수요분석_자료분석.pdf  [추적] 538.3KB
+      01_정류장_유동량_지도.ipynb  [추적] 242.0KB
+      verify_report.py  [추적] 15.2KB
+    rawfiles/
+      dem/ — 2026-10-29 새로 받음 : 국토지리정보원 공개DEM(90m, ERDAS .img 들어 있는 zip 13개 : 2022년판 6개·2025년판 7개 도엽). 사용자가 Google Drive 묶음으로 옮겨 왔고(받는 법은 `dem/README.md`·handoff "DEM 받는 법"), CRC는 tools의 `dem_zip_check.py`로 확인
+        (B080)공개DEM_37607_img_2025.zip  [무시] 284.5KB
+        (B080)공개DEM_37608_img_2022.zip  [무시] 282.2KB
+        (B080)공개DEM_37608_img_2025.zip  [무시] 282.8KB
+        (B080)공개DEM_37612_img_2022.zip  [무시] 285.1KB
+        (B080)공개DEM_37612_img_2025.zip  [무시] 285.3KB
+        (B080)공개DEM_37705_img_2022.zip  [무시] 281.1KB
+        (B080)공개DEM_37705_img_2025.zip  [무시] 281.1KB
+        (B080)공개DEM_37706_img_2022.zip  [무시] 280.0KB
+        (B080)공개DEM_37706_img_2025.zip  [무시] 280.1KB
+        (B080)공개DEM_37709_img_2022.zip  [무시] 280.1KB
+        (B080)공개DEM_37709_img_2025.zip  [무시] 280.3KB
+        (B080)공개DEM_37710_img_2022.zip  [무시] 278.4KB
+        (B080)공개DEM_37710_img_2025.zip  [무시] 278.6KB
+        README.md  [추적] 1.3KB
+      2022년_버스노선별_정류장별_시간대별_승하차_인원_정보(04월).csv  [무시] 12.9MB
+      2022년각월1일기준_서울시노선별정류소정보.csv  [무시] 37.5MB
+      2022년각월1일기준_서울시버스정류소위치정보.csv  [무시] 9.7MB
+      2022년말_기준_도로현황조서(원본)_최종.zip  [무시] 9.4MB
+      CARD_SUBWAY_MONTH_2022.csv  [무시] 12.5MB
+      LOCAL_PEOPLE_DONG_2022_상반기.zip  [무시] 302.7MB — 2026-10-29 새로 받음 : 서울 열린데이터광장 OA-14991 행정동 단위 서울 생활인구(내국인) 2022년 1~6월, 월별 CSV 6개(4월 `LOCAL_PEOPLE_DONG_202204.csv` 약 174MB), 317,414,056 bytes. tools의 다운로드 스크립트(`fetch_data.py people2022h1`)로 받음
+      README.md  [추적] 2.5KB
+      도로현황(도로율)_20261028041206.csv  [무시] 1.0KB — 2026-10-29 새로 받음 : 서울특별시 시정통계 「도로현황(도로율)」 DT_201004_K050002, 2022년 합계+25개 구 × 도로연장·도로면적·도로율, utf-8-sig, 1,025 bytes(OMEN 1,022 bytes, BOM 차이 추정). tools에 넣어 둔 `fetch_road_ratio.py`로 받아 OMEN과 같은 이름으로 저장
+      서울시 역사마스터 정보.csv  [무시] 39.4KB
+      전국도시철도역사정보표준데이터.csv  [무시] 203.1KB
+    scheme/
+      0. Tutorial.ipynb  [추적] 132.3KB
+      1.1 bus_station.csv  [무시] 320.7KB
+      1.1 BUS_STATION_BOARDING_MONTH_202204.csv  [무시] 107.0MB
+      1.1 데이터 불러오기 및 분석(EDA)_1차_버스정류장데이터.ipynb  [추적] 17.0KB
+      1.2 seoul_moving_month_4.csv  [무시] 1.3GB
+      1.2 데이터 불러오기 및 분석(EDA)_1차_유동인구데이터.ipynb  [추적] 14.5KB
+      1.3 seoul_people.csv  [무시] 2.6KB
+      1.3 데이터 불러오기 및 분석(EDA)_1차_주민등록데이터.ipynb  [추적] 7.0KB
+      1.4 business_type.csv  [무시] 39.5KB
+      1.4 데이터 불러오기 및 분석(EDA)_1차_업종등록데이터.ipynb  [추적] 8.5KB
+      1.5 데이터 불러오기 및 분석(EDA)_1차_데이터 분석.ipynb  [추적] 8.9KB
+      2.1 조별 제출물_00반_00조.ipynb  [추적] 69.5KB
+      상명대_AI+X_서울버스수요분석 강의교재.pdf  [추적] 2.6MB
+    tools/
+      _work/
+        kernels/  [무시 폴더 : 파일 1개, 180B]
+        mplconfig/  [무시 폴더 : 파일 1개, 152.9KB]
+        nb_out/  [무시 폴더 : 파일 9개, 32.3MB]
+        nb_run.log  [무시] 73.1KB
+        prot2_mv_cache.pkl  [무시] 101.6MB
+        README.md  [추적] 1.9KB
+      checks/
+        check_dl.py  [추적] 1.6KB
+        dem_coverage_check.py  [추적] 9.5KB
+        dem_img_info.py  [추적] 4.1KB
+        dem_zip_check.py  [추적] 2.2KB
+        env_check.py  [추적] 499B
+        home_share_check.py  [추적] 3.6KB
+        inspect_dl.py  [추적] 968B
+        master_probe.py  [추적] 2.8KB
+        nb10_diag.py  [추적] 8.8KB
+        nb10_test.py  [추적] 16.5KB
+        nb13_test.py  [추적] 13.1KB
+        peek_ext_data.py  [추적] 1.7KB
+        peek_lp.py  [추적] 941B
+        q4_weekday_test.py  [추적] 5.3KB
+        q8_weekday_test.py  [추적] 6.4KB
+        subway_probe.py  [추적] 1.4KB
+        subway_probe2.py  [추적] 1.5KB
+      notebook_patches/
+        __pycache__/  [무시 : 캐시, 생략]
+        nb_cells.py  [추적] 75.0KB
+        nb_guide.py  [추적] 4.8KB
+        nb_insert.py  [추적] 1.6KB
+        nb_patch2.py  [추적] 16.7KB
+        nb_patch3.py  [추적] 3.4KB
+        nb_patch4.py  [추적] 8.8KB
+        nb_patch5.py  [추적] 2.0KB
+        nb_patch6.py  [추적] 925B
+        nb_patch7.py  [추적] 1.6KB
+        nb_patch8.py  [추적] 3.9KB
+        reorg_reports.py  [추적] 1.7KB
+      compare_tree.py  [추적] 3.4KB
+      fetch_data.py  [추적] 4.6KB
+      fetch_road_ratio.py  [추적] 5.6KB
+      md_to_pdf.py  [추적] 8.6KB
+      nb_runner.py  [추적] 5.0KB
+      project_tree.py  [추적] 5.4KB
+      README.md  [추적] 6.3KB
+      xlsx_peek.py  [추적] 2.5KB
+    .env  [무시] 50B
+    .gitignore  [추적] 899B
+    pyproject.toml  [추적] 296B
+    uv.lock  [추적] 245.8KB
+  .gitignore  [추적] 792B
+  2026-10-26_p2_handoff_Omen16.md  [추적] 83.6KB
+  README.md  [추적] 6B
+```
+
+---
+
+## 2026-10-29 진행 기록 (2) (gram JSGOLD, **KST 약 18:50–19:40**, 같은 세션 이어서)
+
+> 위 "2026-10-28~29 진행 기록"을 마무리한 뒤 같은 세션에서 이어서 한 일이다. 위 기록은 고치지 않고, 바뀐 점은 여기에 적는다. 이 기록부터 범위는 `~` 대신 `–`로 쓴다(메모리 `no-tilde-ranges` : `~`가 한 문단에 두 번이면 취소선이 된다).
+
+### 위 기록에서 바뀐 것
+- prot2 01 종합 순위 : 위 기록의 "강동, 강남, 송파, 중구, 광진"은 주제 1의 +1을 빼기 전 순서다. 지금은 **강동, 강남, 송파, 광진, 중구**다(광진 4회·평균 백분위 0.71, 중구 4회·0.63).
+- `build_nb02.py --build`는 이제 셀 오류 때 노트북을 저장하지 않고 종료 코드 1로 끝난다(위 "결정 대기 2"의 앞부분).
+- 02 노트북은 위 기록 때는 형식 변경뿐이었지만, 이번에 검정 절을 넣어 다시 빌드했으므로 **내용 변경**이다.
+
+### 한 일
+1. **주제 1 공백 지수에서 +1 제거** (사용자 지시)
+   - 공백 지수 = 야간(23–4시) 도착 ÷ N 노선 수. 이 데이터에는 N 노선이 0개인 구가 없다(1개 1구, 2개 2구, 3개 7구, 4개 5구, 5개 1구, 6개 7구, 9개·10개 각 1구). 0개인 구가 생기면 지수를 무한대로 두고 먼저 선별한다(코드 주석).
+   - 선별이 강서 → **광진**으로 바뀌었다(강동·송파·강남·노원·광진). 5위 경계가 촘촘하다(광진 15,483 / 은평 14,961 / 강서 14,709). +1 판과의 순위 상관 0.978, 1–4위는 같다. 0–4시만 써도 상위 5개가 같다(ρ 0.999).
+   - 종합 : 광진 3회 → 4회(지정 주제 2개)로 4위, 강서 3회 → 2회. 주제 1·5·8 점수 상관 0.39–0.69.
+   - 노트북 마크다운(안내 표, 주제 1 정의·결과, 종합 정리)도 고쳤다. **보고서는 쓰지 않았다**(사용자 지시).
+   - 주제 8의 ÷(경기 연결 노선 수 + 1)은 그대로다(결정 대기).
+2. **주제 4 업무지구 두 버전** (사용자 지시 : 둘 다 계산하고 결과를 보고 고른다)
+   - 버전 A : 업무 지수(평일 직장·학교 도착 ÷ 거주인구) > 서울 전체 0.595 → 업무지구 9개, 선별 중구·강남·종로·영등포
+   - 버전 B : prototype 노트북 15-4절 Q5의 출퇴근 지수((7–9시 도착 − 17–19시 도착) ÷ 합, 모든 이동유형·모든 요일) > 0 → 업무지구 4개(중구·종로·강남·금천), 선별 중구·강남. 서초는 −0.0003으로 경계에 걸친다.
+   - 종합에는 셀 `t4`의 `WORK_VERSION`(지금 `'A'`)으로 고른 버전을 넣는다. 종합 절의 비교 표(`sum_work`) : 두 버전 모두 상위 5가 같고, 종로 2 → 1회, 영등포 1 → 0회만 바뀐다.
+   - 참고 : prototype Q16 군집의 "업무지구형"은 6개 구(종로·중구·금천·영등포·서초·강남)다.
+3. **통계 검정과 그래프** (사용자 지시 : prot2 01·02의 가설과 선별이 통계적으로 유의한지, 한눈에 보는 시각자료를 분석 항목 아래에)
+   - 공통 도구 : `cells_code.py`의 `'stat_helpers'` 셀(02 빌더도 이 셀을 그대로 불러 넣는다)
+     - `supply_test` : log(공급) = a + b·log(수요) 회귀. 전체 = 기울기 t검정·Spearman, 구별 = 외부 스튜던트화 잔차의 한쪽 t검정(자유도 n − 3) + Holm 보정. 회귀는 25개 구로 맞추고, 조건이 있는 주제는 대상 구만 검정한다.
+     - `group_test` : 구 안의 단위(동·구 쌍)로 Kruskal-Wallis, 구별 Mann-Whitney U 한쪽 + Holm
+     - 그림 `plot_test`(왼쪽 = 회귀선·95% 예측구간 또는 구별 상자 그림, 오른쪽 = 구별 검정 결과), `test_table`(검정 요약 표), `plot_test_summary`(검정 × 구 히트맵, ● 선별, ★ p < 0.05, ★★ Holm 뒤에도 유의)
+   - 01 : 방법은 A-7절, 각 주제 결과 아래 "주제 N 검정", 종합 절에 검정 요약 표·히트맵. 02 : 방법은 A-4절, C-4·D-2·D-4·D-5 검정, D-7(고지대와 공급 부족의 상관), F절 한눈에 보기.
+   - 01 결과
+
+| 주제 | 전체 관계 | 선별 중 p < 0.05 | Holm 뒤 |
+|---|---|---|---|
+| 1 야간 N버스 | 유의하지 않음(N 노선이 야간 수요를 따라가지 않음) | 강동 | 없음 |
+| 2 유동 대비 정류장 | 유의(b = 0.31) | 중구 | 중구 |
+| 3 고령·마을버스 | 유의하지 않음 | 중구, 송파 | 송파 |
+| 4 업무지구 A·B | 유의하지 않음. 업무지구의 정류장 부담이 나머지보다 큼 : A p = 0.0007, B p = 0.0021 | 중구 | 중구 |
+| 5 유동 대비 버스 이용 | 유의(b = 0.40) | 성동, 광진, 강동 | 없음 |
+| 6 노선 승차 부담 | 유의(b = 0.96) | 관악 | 없음 |
+| 7 10대 학원 | 유의(b = 0.20) | 광진 | 없음 |
+| 8 경기 연결 | 유의하지 않음 | 강서, 강동 | 없음 |
+| 9 퇴근 지연 | 구마다 다름(Kruskal p < 0.001), 구 쌍 91%가 퇴근 > 낮 | 양천, 관악 | 양천(선별 밖 동대문도 유의) |
+
+   - 02 결과 : C 마을 정류장 → 중랑·송파(Holm 뒤 송파), C 마을버스 300m 밖(동) → 선별 5개 모두(Holm 뒤 중랑·송파), D-2 고지대(동) → 고지대 9개 중 7개(Holm 뒤 5개), D-4 → 중구 정류장만(노선은 없음), D-5 → 없음, D-7 → "고지대일수록 공급이 부족하다"는 **지지되지 않음**(ρ 0.24–0.53, 양수)
+   - 해석 주의(노트북에도 적음) : 구가 25개라 검정력이 낮다. 선별과 검정에 같은 자료를 쓰므로 "선별이 옳은가"가 아니라 "선별된 구의 벗어남이 서울 전체의 흩어짐보다 큰가"를 본다.
+4. **노트북 재빌드와 확인** : 01(셀 85, 코드 37, 오류 0, 그림 16, 1.6MB), 02(셀 51, 코드 25, 오류 0, 그림 11, 1.1MB). `verify_nb.py`로 두 노트북이 셀 정의와 같고 검정 셀이 각 항목 아래에 있음을 확인했다. 02는 `build_nb02.py --build`로 다시 만들어 셀 id가 새로 생겼다.
+5. **xhigh 검토(15건)와 처리**
+   - 고침 : `report()` 음의 기울기 문구("유의한 역관계다"), `compare_tree.py`(PC 이름을 `project_tree.py`와 같은 `COMPUTERNAME`으로, 머리말 뒤 `AI-X/` 블록만 구조도로, stderr 인코딩), `build_nb02.py --build` 오류 때 저장 안 함·종료 코드 1(사용자 지시), `build_nb.py`·`build_nb02.py` stderr 인코딩
+   - 메모리에 할 일로 남김 : `build_nb.py` 경로 경고(`build-nb-path-warning`, 사용자 지시)
+   - 나머지는 아래 결정 대기
+6. **그림 점검 중 고친 것** : 맑은 고딕에 없는 "−" 기호를 그림에서는 "-"로, 구 이름 버그(`replace('구', '')`로 구로구가 "로"가 됨 → 끝의 '구'만 떼는 `short`, 기존 주제 2·4 그림도), 히트맵 기호 ★·진한 칸 흰 글자, 범례를 그림 아래로, 이름표 엇갈림
+7. **새 도구**(마무리 때 scratchpad에서 옮김) : `p2_bus_prot2\tools\verify_nb.py`(빌드 뒤 노트북 대조), `p2_bus_prot2\tools\render_figs.py <01|02> <출력 폴더>`(셀을 실행하며 그림을 PNG로 저장). `p2\tools\README.md`에 적었다.
+8. **메모리** : `no-tilde-ranges`(범위에 `~`를 쓰지 않는다), `build-nb-path-warning`(할 일)
+9. **도구 일회성 판단** : 재사용 = `verify_nb.py`, `render_figs.py`(옮김). 일회성으로 scratchpad에 둔 것 = `annotate_tree.py`(구조도 표시), `nb02_errtest.py`(오류 시험), `nb01_figs.py`·`nb02_figs.py`(`render_figs.py`로 합침)
+
+### git 상태 (19:40, 커밋 안 함 : 사용자가 확인 후 커밋)
+- **스테이징됨(A)** 12개 : `p2_bus_prot2\tools\` 7개(`build_nb.py`, `cells_code.py`, `cells_md.py`, `dev_run.py`, `mv_cache.py`, `render_figs.py`, `verify_nb.py`), `p2\tools\checks\check_dl.py`, `p2\tools\compare_tree.py`, `p2\tools\fetch_road_ratio.py` (+ 위 기록 때부터의 것)
+- **수정(M)** : 위 기록의 것에 더해 `p2_bus_prot2\tools\build_nb02.py`, 01·02 노트북(검정 추가, 내용 변경), `p2\tools\README.md`
+- 새 파일(??)·삭제(D) 없음
+
+### 이번 단계에서 받거나 만든, git이 추적하지 않는 파일
+- 새로 받은 데이터 없음. `_work`에 새 파일 없음(`kernels\aixp2\kernel.json`은 빌드 때마다 다시 씀).
+- 리포 밖 : scratchpad의 그림 확인 폴더(`render_01`, `render_02`, `figs01`, `figs02`), 일회성 스크립트(위 9번)
+
+### ★ OMEN 새 세션이 할 일 (위 기록 목록 1–6에 더함)
+7. 01·02 노트북은 검정 절이 들어간 새 판이다. VS Code에서 다시 불러온 뒤 보고, `p2\.venv\Scripts\python.exe p2\p2_bus_prot2\tools\verify_nb.py`로 셀 정의와 같은지 확인한다.
+8. 노트북을 다시 빌드하려면 01은 `build_nb.py p2_bus_prot2/01_교재데이터_필요구_선별.ipynb`(이 경로로만, 메모리 `build-nb-path-warning`), 02는 `build_nb02.py --build`. 셀 테스트(`dev_run.py`)·그림 확인(`render_figs.py 01`) 전에 `mv_cache.py`로 캐시를 만든다.
+
+### 다음에 할 일 / 결정 대기
+1. 사용자 : 확인 후 커밋·push(02 노트북은 이번에는 내용 변경)
+2. 주제 4 업무지구 버전 A/B 고르기(`WORK_VERSION`)
+3. 주제 8의 +1을 뺄지
+4. 보고서 : prot2 01 보고서 v1은 지금 노트북과 다르다(주제 1 선별, 종합 4·5위, 업무지구 두 버전, B1·B2, 검정). v2를 쓸지(사용자 : 아직 쓰지 않는다)
+5. 파일 속 `~` 범위 표기(노트북 마크다운 11곳, handoff 앞 기록, README 등)를 `–`로 바꿀지
+6. 검토에서 남은 것 : `build_nb.py` 경로 경고(메모리), 두 빌더의 커널 준비 대기가 `try` 밖, `supply_test`의 공급 0·구 순서 방어, `fetch_road_ratio.py` 응답 내용 확인, 주제 1 막대의 무한대 값, 중복(`mv_cache.py`와 집계 셀, 두 빌더의 실행부, 셀 순서 두 곳), B3
+7. 위 기록의 결정 대기 3–7 그대로
+
+### 이 PC(JSGOLD)의 프로젝트 폴더·파일 구조 (하루 마무리 시점, `p2\tools\project_tree.py`)
+
+- 작성 : 2026-10-29 19:38 (KST), PC JSGOLD, 사용자 jsgold
+- 프로젝트 경로 : `D:\1.workspace\0.python\AI-X`
+- git : ## main...origin/main, HEAD `b5d8b7d 2차 분석_외부데이터 사용 및 기존 교재데이터만 사용 분석내용 수정`
+- p2 가상환경 : `p2\.venv` (Python 3.14.4)
+- 항목 수 : 추적 139, 새 파일 0, 삭제됨 0, 무시 78(무시 폴더는 1개로 셈)
+- 표시 : [추적] git이 추적 / [새 파일] git이 아직 모름(add하면 올라감) / [무시] .gitignore 대상 / [삭제됨] 추적 중인데 디스크에 없음
+
+```text
+AI-X/
+  p1/
+    aix_beginner_p1_eda_vibe_final/
+      .gitignore  [추적] 109B
+      .python-version  [추적] 5B
+      main.py  [추적] 95B
+      pyproject.toml  [추적] 163B
+      README.md  [추적] 0B
+      subway_raw_보정후.csv  [무시] 8.1MB
+    aix_beginner_p1eda/
+      .venv/  [무시 : 가상환경, 내용 생략]
+      .gitignore  [추적] 170B
+      .python-version  [추적] 6B
+      1.지하철 이용승객 분석 EDA 프로젝트_개인코딩.ipynb  [추적] 2.1MB
+      1.지하철 이용승객 분석 EDA 프로젝트_최종발표용.ipynb  [추적] 11.2MB
+      eda_subway.py  [추적] 637B
+      extra_analysis_cells.py  [추적] 20.4KB
+      main.py  [추적] 90B
+      merge_check.py  [추적] 1.8KB
+      pyproject.toml  [추적] 431B
+      README.md  [추적] 0B
+      subway_merged.csv  [무시] 11.6MB
+      subway_merged_fixed.csv  [무시] 11.6MB
+      subway_raw.csv  [무시] 8.9MB
+      subway_raw_보정후.csv  [무시] 8.1MB
+      subway_station_type_line1.html  [무시] 140.6KB
+      subway_station_type_line2.html  [무시] 76.2KB
+      uv.lock  [추적] 417.2KB
+    aix_beginner_p1eda_vibe/
+      .mplconfig/
+        fontlist-v3.11.0.json  [추적] 151.4KB
+      .venv/  [무시 : 가상환경, 내용 생략]
+      outputs/  [무시 폴더 : 파일 13개, 719.4KB]
+      .env  [추적] 0B
+      .gitignore  [추적] 214B
+      .python-version  [추적] 6B
+      1.지하철 이용승객 분석 EDA 프로젝트_vibe.ipynb  [추적] 2.3MB
+      1.지하철 이용승객 분석 EDA 프로젝트_vibe_3주차.ipynb  [추적] 1.5MB
+      1.지하철 이용승객 분석 EDA 프로젝트_vibe_보정전.ipynb  [추적] 1.2MB
+      CLAUDE.md  [추적] 409B
+      fig01.png  [무시] 55.3KB
+      fig02.png  [무시] 55.6KB
+      fig03.png  [무시] 25.9KB
+      fig04.png  [무시] 27.6KB
+      fig05.png  [무시] 19.3KB
+      fix_seoul_station.py  [추적] 3.3KB
+      main.py  [추적] 95B
+      pyproject.toml  [추적] 309B
+      q7_cell100.md  [추적] 4.1KB
+      q7_cell98.md  [추적] 1.0KB
+      q7_insight.md  [추적] 4.2KB
+      README.md  [추적] 6.9KB
+      recalc_q7_seoul.py  [추적] 3.0KB
+      seoul_pattern.py  [추적] 5.8KB
+      subway_eda.py  [추적] 8.7KB
+      subway_raw.csv  [무시] 8.1MB
+      subway_raw_보정후.csv  [무시] 8.1MB
+      test_추가분석1.py  [추적] 21.9KB
+      uv.lock  [추적] 217.6KB
+      verify_insights.py  [추적] 1.7KB
+      verify_seoul_fix.py  [추적] 3.2KB
+    aix_beginner_p1eda_vibe_no_tendency/
+      .venv/  [무시 : 가상환경, 내용 생략]
+      .gitignore  [추적] 119B
+      .python-version  [추적] 6B
+      1.지하철 이용승객 분석 EDA 프로젝트.ipynb  [추적] 5.1MB
+      main.py  [추적] 99B
+      pyproject.toml  [추적] 387B
+      README.md  [추적] 0B
+      subway_raw.csv  [무시] 8.3MB
+      subway_raw_보정후.csv  [무시] 8.1MB
+      uv.lock  [추적] 237.8KB
+      지하철 이용승객 분석 EDA 보고서.pdf  [추적] 1.9MB
+    rawfiles/
+      201901~201906동별연령별인구수데이터(5세단위).csv  [무시] 1.8MB
+      CARD_SUBWAY_MONTH_201901.csv  [무시] 928.0KB
+      CARD_SUBWAY_MONTH_201902.csv  [무시] 836.4KB
+      CARD_SUBWAY_MONTH_201903.csv  [무시] 929.7KB
+      CARD_SUBWAY_MONTH_201904.csv  [무시] 900.8KB
+      CARD_SUBWAY_MONTH_201905.csv  [무시] 930.5KB
+      CARD_SUBWAY_MONTH_201906.csv  [무시] 898.4KB
+      README.md  [추적] 1.3KB
+      seoul_hangjeongdong_20190403.geojson  [무시] 847.7KB
+      지하철노선위경도정보2.csv  [무시] 50.2KB
+  p2/
+    .venv/  [무시 : 가상환경, 내용 생략]
+    p2_bus_prot2/
+      reports/
+        md/
+          p2_교재데이터_구선별_보고서_v1_2026-10-27.md  [추적] 15.6KB
+          p2_외부데이터_보완선별_보고서.md  [추적] 20.2KB
+          p2_외부데이터_보완선별_보고서_v1_2026-10-28.md  [추적] 18.4KB
+          p2_외부데이터_보완선별_보고서_v2_2026-10-28.md  [추적] 20.2KB
+        pdf/
+          p2_교재데이터_구선별_보고서_v1_2026-10-27.pdf  [추적] 315.7KB
+          p2_외부데이터_보완선별_보고서_v1_2026-10-28.pdf  [추적] 352.6KB
+          p2_외부데이터_보완선별_보고서_v2_2026-10-28.pdf  [추적] 370.4KB
+      tools/
+        __pycache__/  [무시 : 캐시, 생략]
+        build_nb.py  [추적] 5.7KB
+        build_nb02.py  [추적] 57.8KB
+        cells_code.py  [추적] 53.9KB
+        cells_md.py  [추적] 38.6KB
+        dev_run.py  [추적] 2.4KB
+        mv_cache.py  [추적] 2.5KB
+        render_figs.py  [추적] 3.1KB
+        verify_nb.py  [추적] 4.0KB
+      01_교재데이터_필요구_선별.ipynb  [추적] 1.6MB
+      02_외부데이터_보완_선별.ipynb  [추적] 1.1MB
+      20261026_회의결과.txt  [추적] 167B
+    p2_bus_prototype/
+      outputs/
+        README.md  [추적] 1.1KB
+      reports/
+        md/
+          p2_2026-10-26_작업요약.md  [추적] 14.7KB
+          p2_버스수요분석_2차보고서.md  [추적] 38.6KB
+          p2_버스수요분석_2차보고서_v3_2026-10-26.md  [추적] 35.8KB
+          p2_버스수요분석_2차보고서_v4_2026-10-28.md  [추적] 38.1KB
+          p2_버스수요분석_2차보고서_v5_2026-10-28.md  [추적] 38.6KB
+          p2_버스수요분석_자료분석.md  [추적] 43.6KB
+          p2_버스수요분석_자료분석_v3_2026-10-27.md  [추적] 43.6KB
+          p2_버스수요분석_자료분석_보완_2026-10-26.md  [추적] 3.0KB
+        pdf/
+          p2_버스수요분석_2차보고서.pdf  [추적] 459.4KB
+          p2_버스수요분석_2차보고서_v2_2026-10-26.pdf  [추적] 515.6KB
+          p2_버스수요분석_2차보고서_v3_2026-10-26.pdf  [추적] 520.0KB
+          p2_버스수요분석_2차보고서_v4_2026-10-28.pdf  [추적] 544.5KB
+          p2_버스수요분석_2차보고서_v5_2026-10-28.pdf  [추적] 548.0KB
+          p2_버스수요분석_자료분석.pdf  [추적] 538.3KB
+          p2_버스수요분석_자료분석_v2_2026-10-26.pdf  [추적] 643.3KB
+          p2_버스수요분석_자료분석_v3_2026-10-27.pdf  [추적] 643.2KB
+        p2_버스수요분석_자료분석.md  [추적] 34.3KB
+        p2_버스수요분석_자료분석.pdf  [추적] 538.3KB
+      01_정류장_유동량_지도.ipynb  [추적] 242.0KB
+      verify_report.py  [추적] 15.2KB
+    rawfiles/
+      dem/
+        (B080)공개DEM_37607_img_2025.zip  [무시] 284.5KB
+        (B080)공개DEM_37608_img_2022.zip  [무시] 282.2KB
+        (B080)공개DEM_37608_img_2025.zip  [무시] 282.8KB
+        (B080)공개DEM_37612_img_2022.zip  [무시] 285.1KB
+        (B080)공개DEM_37612_img_2025.zip  [무시] 285.3KB
+        (B080)공개DEM_37705_img_2022.zip  [무시] 281.1KB
+        (B080)공개DEM_37705_img_2025.zip  [무시] 281.1KB
+        (B080)공개DEM_37706_img_2022.zip  [무시] 280.0KB
+        (B080)공개DEM_37706_img_2025.zip  [무시] 280.1KB
+        (B080)공개DEM_37709_img_2022.zip  [무시] 280.1KB
+        (B080)공개DEM_37709_img_2025.zip  [무시] 280.3KB
+        (B080)공개DEM_37710_img_2022.zip  [무시] 278.4KB
+        (B080)공개DEM_37710_img_2025.zip  [무시] 278.6KB
+        README.md  [추적] 1.3KB
+      2022년_버스노선별_정류장별_시간대별_승하차_인원_정보(04월).csv  [무시] 12.9MB
+      2022년각월1일기준_서울시노선별정류소정보.csv  [무시] 37.5MB
+      2022년각월1일기준_서울시버스정류소위치정보.csv  [무시] 9.7MB
+      2022년말_기준_도로현황조서(원본)_최종.zip  [무시] 9.4MB
+      CARD_SUBWAY_MONTH_2022.csv  [무시] 12.5MB
+      LOCAL_PEOPLE_DONG_2022_상반기.zip  [무시] 302.7MB
+      README.md  [추적] 2.5KB
+      도로현황(도로율)_20261028041206.csv  [무시] 1.0KB
+      서울시 역사마스터 정보.csv  [무시] 39.4KB
+      전국도시철도역사정보표준데이터.csv  [무시] 203.1KB
+    scheme/
+      0. Tutorial.ipynb  [추적] 132.3KB
+      1.1 bus_station.csv  [무시] 320.7KB
+      1.1 BUS_STATION_BOARDING_MONTH_202204.csv  [무시] 107.0MB
+      1.1 데이터 불러오기 및 분석(EDA)_1차_버스정류장데이터.ipynb  [추적] 17.0KB
+      1.2 seoul_moving_month_4.csv  [무시] 1.3GB
+      1.2 데이터 불러오기 및 분석(EDA)_1차_유동인구데이터.ipynb  [추적] 14.5KB
+      1.3 seoul_people.csv  [무시] 2.6KB
+      1.3 데이터 불러오기 및 분석(EDA)_1차_주민등록데이터.ipynb  [추적] 7.0KB
+      1.4 business_type.csv  [무시] 39.5KB
+      1.4 데이터 불러오기 및 분석(EDA)_1차_업종등록데이터.ipynb  [추적] 8.5KB
+      1.5 데이터 불러오기 및 분석(EDA)_1차_데이터 분석.ipynb  [추적] 8.9KB
+      2.1 조별 제출물_00반_00조.ipynb  [추적] 69.5KB
+      상명대_AI+X_서울버스수요분석 강의교재.pdf  [추적] 2.6MB
+    tools/
+      _work/
+        kernels/  [무시 폴더 : 파일 1개, 180B]
+        mplconfig/  [무시 폴더 : 파일 1개, 152.9KB]
+        nb_out/  [무시 폴더 : 파일 9개, 32.3MB]
+        nb_run.log  [무시] 73.1KB
+        prot2_mv_cache.pkl  [무시] 101.6MB
+        README.md  [추적] 1.9KB
+      checks/
+        check_dl.py  [추적] 1.6KB
+        dem_coverage_check.py  [추적] 9.5KB
+        dem_img_info.py  [추적] 4.1KB
+        dem_zip_check.py  [추적] 2.2KB
+        env_check.py  [추적] 499B
+        home_share_check.py  [추적] 3.6KB
+        inspect_dl.py  [추적] 968B
+        master_probe.py  [추적] 2.8KB
+        nb10_diag.py  [추적] 8.8KB
+        nb10_test.py  [추적] 16.5KB
+        nb13_test.py  [추적] 13.1KB
+        peek_ext_data.py  [추적] 1.7KB
+        peek_lp.py  [추적] 941B
+        q4_weekday_test.py  [추적] 5.3KB
+        q8_weekday_test.py  [추적] 6.4KB
+        subway_probe.py  [추적] 1.4KB
+        subway_probe2.py  [추적] 1.5KB
+      notebook_patches/
+        __pycache__/  [무시 : 캐시, 생략]
+        nb_cells.py  [추적] 75.0KB
+        nb_guide.py  [추적] 4.8KB
+        nb_insert.py  [추적] 1.6KB
+        nb_patch2.py  [추적] 16.7KB
+        nb_patch3.py  [추적] 3.4KB
+        nb_patch4.py  [추적] 8.8KB
+        nb_patch5.py  [추적] 2.0KB
+        nb_patch6.py  [추적] 925B
+        nb_patch7.py  [추적] 1.6KB
+        nb_patch8.py  [추적] 3.9KB
+        reorg_reports.py  [추적] 1.7KB
+      compare_tree.py  [추적] 4.1KB
+      fetch_data.py  [추적] 4.6KB
+      fetch_road_ratio.py  [추적] 5.6KB
+      md_to_pdf.py  [추적] 8.6KB
+      nb_runner.py  [추적] 5.0KB
+      project_tree.py  [추적] 5.4KB
+      README.md  [추적] 7.3KB
+      xlsx_peek.py  [추적] 2.5KB
+    .env  [무시] 50B
+    .gitignore  [추적] 899B
+    pyproject.toml  [추적] 296B
+    uv.lock  [추적] 245.8KB
+  .gitignore  [추적] 792B
+  2026-10-26_p2_handoff_Omen16.md  [추적] 105.5KB
+  README.md  [추적] 6B
+```

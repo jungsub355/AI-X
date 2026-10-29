@@ -9,8 +9,8 @@ sys.stdout.reconfigure(encoding='utf-8')
 pd.set_option('display.width', 200)
 pd.set_option('display.unicode.east_asian_width', True)
 
-RAW = Path(r'D:\1_workspace\0.python\AI-X\p2\rawfiles')
-P1 = Path(r'D:\1_workspace\0.python\AI-X\p1\rawfiles\지하철노선위경도정보2.csv')
+RAW = Path(__file__).resolve().parents[2] / 'rawfiles'
+P1 = Path(__file__).resolve().parents[3] / 'p1' / 'rawfiles' / '지하철노선위경도정보2.csv'
 
 sub = pd.read_csv(RAW / 'CARD_SUBWAY_MONTH_2022.csv', encoding='cp949', usecols=range(6), dtype={'사용일자': str})
 apr = sub[sub['사용일자'].str.startswith('202204')]

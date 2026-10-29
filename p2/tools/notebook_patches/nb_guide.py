@@ -5,7 +5,7 @@ import uuid
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
-NB = Path(r'D:\1_workspace\0.python\AI-X\p2\p2_bus_prototype\01_정류장_유동량_지도.ipynb')
+NB = Path(__file__).resolve().parents[2] / 'p2_bus_prototype' / '01_정류장_유동량_지도.ipynb'
 
 GUIDE = '''## 이 노트북 읽는 법 (단계별 안내)
 
