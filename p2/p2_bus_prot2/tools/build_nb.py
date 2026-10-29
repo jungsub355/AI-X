@@ -16,7 +16,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')      # sys.exit(문구)는 stderr로 나간다
 sys.path.insert(0, str(Path(__file__).parent))
 WORK = Path(__file__).resolve().parents[2] / 'tools' / '_work'   # p2/tools/_work (gitignore 대상)
-from cells_code import C  # noqa: E402
+from cells_code import C, cell_label  # noqa: E402
 from cells_md import M  # noqa: E402
 
 ORDER = [
@@ -29,7 +29,7 @@ ORDER = [
     'md:t6', 'code:t6', 'md:t6_res', 'md:t6_test', 'code:t6_test',
     'md:catD', 'md:t3', 'code:t3', 'code:t3_plot', 'md:t3_res', 'md:t3_test', 'code:t3_test',
     'md:t7', 'code:t7', 'md:t7_res', 'md:t7_test', 'code:t7_test',
-    'md:catE', 'md:t4', 'code:t4', 'code:t4_plot', 'md:t4_res', 'md:t4_test', 'code:t4_test',
+    'md:catE', 'md:t4', 'code:t4', 'code:t4_plot', 'md:t4_res', 'md:t4_test', 'code:t4_test', 'md:t4_rank', 'code:t4_rank',
     'md:t8', 'code:t8', 'md:t8_res', 'md:t8_test', 'code:t8_test',
     'md:t9', 'code:t9', 'md:t9_res', 'md:t9_test', 'code:t9_test',
     'md:catF', 'md:f_note',
@@ -44,14 +44,14 @@ def lines(src):
 
 
 cells = []
-for item in ORDER:
+for no, item in enumerate(ORDER, 1):              # no = 셀 번호(1부터). 셀 맨 위에 단다
     kind, key = item.split(':')
     cid = uuid.uuid5(uuid.NAMESPACE_URL, item).hex[:8]
     if kind == 'md':
-        cells.append({'cell_type': 'markdown', 'id': cid, 'metadata': {}, 'source': lines(M[key])})
+        cells.append({'cell_type': 'markdown', 'id': cid, 'metadata': {}, 'source': lines(cell_label('markdown', M[key], no))})
     else:
         cells.append({'cell_type': 'code', 'id': cid, 'metadata': {}, 'execution_count': None, 'outputs': [],
-                      'source': lines(C[key])})
+                      'source': lines(cell_label('code', C[key], no))})
 
 nb_path = Path(sys.argv[1])
 nb = {'cells': cells, 'nbformat': 4, 'nbformat_minor': 5,

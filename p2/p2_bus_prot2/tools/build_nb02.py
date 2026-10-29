@@ -23,7 +23,7 @@ NB_DIR = TOOLS.parent                                   # p2/p2_bus_prot2
 NB_PATH = NB_DIR / '02_외부데이터_보완_선별.ipynb'
 WORK = NB_DIR.parent / 'tools' / '_work'                # p2/tools/_work (gitignore 대상)
 sys.path.insert(0, str(TOOLS))
-from cells_code import C as C01                         # noqa: E402  01 노트북의 통계 검정 도구('stat_helpers')를 그대로 쓴다
+from cells_code import C as C01, cell_label             # noqa: E402  01 노트북의 통계 검정 도구('stat_helpers')를 그대로 쓴다
 
 CELLS = []
 
@@ -862,8 +862,8 @@ def run_build():
                                                    'name': 'python3'},
                                     'language_info': {'name': 'python'}},
           'nbformat': 4, 'nbformat_minor': 5}
-    for kind, src in CELLS:
-        cell = {'cell_type': kind, 'id': uuid.uuid4().hex[:8], 'metadata': {}, 'source': lines(src)}
+    for no, (kind, src) in enumerate(CELLS, 1):     # no = 셀 번호(1부터). 셀 맨 위에 단다
+        cell = {'cell_type': kind, 'id': uuid.uuid4().hex[:8], 'metadata': {}, 'source': lines(cell_label(kind, src, no))}
         if kind == 'code':
             cell.update(execution_count=None, outputs=[])
         nb['cells'].append(cell)

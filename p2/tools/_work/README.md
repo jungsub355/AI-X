@@ -18,3 +18,4 @@
 | `project_tree_<날짜>.md` | `tools/project_tree.py` | handoff에 붙인 프로젝트 구조도의 사본 |
 
 - 2026-10-29 gram(JSGOLD)에 있는 것 : `nb_run.log`, `nb_out/`(지도 9개), `mplconfig/`, `kernels/aixp2/`, `prot2_mv_cache.pkl`, `pdf_present_v1/`·`pdf_present_v2/`(발표용 보고서 v1·v2의 html·pdf·임시 Edge 프로필, 완성 PDF는 `p2_bus_prot2/reports/pdf/`). 나머지(캐시 3개, `pdf_*/`, `page_OA-14991.html`)는 gram에서 아직 만들지 않았다.
+- 2026-10-30 OMEN(DESKTOP-5FIKM03)에 있는 것 : 위 표의 것 가운데 `pdf_present_v1/`·`pdf_present_v2/`를 뺀 전부(`pdf_v3/`·`pdf_v4/`·`pdf_v5/`·`pdf_prot2_v1/`·`pdf_prot2_v2/`·`pdf_check/`). `prot2_mv_cache.pkl`은 2026-10-29 OMEN에서 `mv_cache.py`로 처음 만들었다. `nb_run.log`·`nb_out/`은 2026-10-30 셀 번호를 단 prototype 노트북으로 다시 만들었다.

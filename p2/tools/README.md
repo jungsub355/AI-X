@@ -14,6 +14,7 @@
 | `fetch_road_ratio.py` | 서울특별시 시정통계 「도로현황(도로율)」(DT_201004_K050002) 2022년 합계+25개 구 × 도로연장·도로면적·도로율 CSV 받기. 통계표 화면의 조회·다운로드 요청 순서를 따르고, 응답마다 최종 호스트가 .go.kr인지 확인 | `python fetch_road_ratio.py <저장 폴더> [--name <파일 이름>] [--original] [--probe]` (기본은 화면 기본값 "조회화면과 동일", 브라우저로 받은 파일과 같음) |
 | `project_tree.py` | AI-X 전체 폴더·파일 구조를 git 상태(추적·새 파일·무시·삭제됨)·크기와 함께 마크다운으로 출력. 하루 마무리 때 handoff에 붙인다 | `python project_tree.py` (화면 출력만), `--append <handoff>` (handoff 끝에 붙임) |
 | `compare_tree.py` | handoff에 붙은 다른 PC의 마지막 구조도와 이 PC 구조도를 비교해, 빠진 [무시] 파일(데이터 등)·이 PC에만 있는 파일·크기가 다른 파일을 보여 준다. 새 세션 시작 때 쓴다 | `python compare_tree.py <handoff.md> [--pc <PC 이름>]` (파일은 쓰지 않음) |
+| `nb_number_cells.py` | 빌더가 없는 노트북(prototype, `scheme\` 교재 노트북 등)의 모든 셀 맨 위에 셀 번호를 단다(코드 `# [셀 n]`, 마크다운 `[셀 n]`, 1부터 VS Code 순서). 이미 있는 번호는 떼고 다시 매긴다. 원본 파일 형식(들여쓰기·압축·CRLF·BOM)을 그대로 다시 만들 수 있고, 번호를 떼면 내용이 원본과 같을 때만 쓴다(2026-10-30 OMEN) | `python nb_number_cells.py [--check] <노트북> ...` (`--check` : 확인만) |
 
 ## `checks\` : 노트북 밖에서 계산한 보고서 숫자 확인용
 | 파일 | 보고서 숫자 |
@@ -38,6 +39,8 @@
 - 통계 검정·그림 도구(`supply_test`, `group_test`, `plot_test`, `plot_test_summary`, Holm 보정)는 `cells_code.py`의 `'stat_helpers'` 셀 하나에 있다. `build_nb02.py`도 이 셀을 그대로 불러 02 노트북에 넣으므로, 고칠 때는 이곳만 고치고 두 노트북을 모두 다시 빌드한다(2026-10-29).
 - 주제 4 업무지구는 두 버전(A : 업무 지수 > 서울 전체, B : prototype Q5 출퇴근 지수 > 0)을 모두 계산한다. 종합에 넣는 버전은 셀 `t4`의 `WORK_VERSION`.
 - `dev_run.py`도 셀 오류가 나면 종료 코드 1로 끝나고 마지막 줄에 멈춘 셀 이름을 출력한다. 캐시가 옛 형식(2026-10-29 전, `n_seoul` 없음)이면 `mv_cache.py`를 다시 실행하라고 알리고 멈춘다.
+- 셀 번호(2026-10-30 OMEN) : 두 빌더가 노트북을 만들 때 모든 셀 맨 위에 번호를 단다(`cells_code.py`의 `cell_label()`, 코드 `# [셀 n]`, 마크다운 `[셀 n]`). 셀 정의(C·M·`build_nb02.CELLS`)에는 번호를 넣지 않으므로 `dev_run.py`·`report_figs.py`·`render_figs.py`는 그대로 돈다. `verify_nb.py`는 번호까지 대조하고, 번호가 없거나 위치와 다른 셀을 알린다.
+- 01 노트북 주제 4 아래 셀 `t4_rank`(2026-10-30 OMEN) : 버전 A 업무지구 9개의 업무지구 대비 막대, 중구에만 p1 최종발표용 노트북과 같은 별표(Holm p 기준). 셀 순서는 `build_nb.py` ORDER와 `dev_run.py` ORDER 두 곳에 함께 넣었다.
 
 `checks\check_dl.py <rawfiles 경로>` : 2026-10-27 gram에서 다시 받은 도로현황조서 zip·2022년 지하철 CSV·도시철도 표준데이터의 손상·인코딩·범위 확인.
 

@@ -2,6 +2,12 @@
 
 C = {}
 
+
+def cell_label(kind, src, n):
+    """노트북에 넣을 때 셀 맨 위에 셀 번호(1부터, VS Code 순서)를 단다. 코드 = 주석 '# [셀 n]', 마크다운 = 글 '[셀 n]'.
+    셀 정의(C·M)에는 번호를 넣지 않고 빌드할 때 붙인다(셀을 넣거나 빼도 번호가 저절로 맞는다). build_nb.py·build_nb02.py·verify_nb.py가 쓴다."""
+    return f'# [셀 {n}]\n{src}' if kind == 'code' else f'[셀 {n}]\n\n{src}'
+
 C['setup'] = r'''from pathlib import Path
 import re
 
@@ -637,7 +643,8 @@ C['t8'] = r'''metro = pd.DataFrame({
 })
 metro['서울 밖 유입 비중'] = metro['서울 밖 유입(평일 하루)'] / (metro['서울 밖 유입(평일 하루)']
                                                       + metro['서울 다른 구 유입(평일 하루)'])
-metro['경기 연결 공백 지수'] = metro['서울 밖 유입(평일 하루)'] / (metro['경기 연결 노선 수'] + 1)
+# 공백 지수 = 서울 밖 유입 ÷ 경기 연결 노선 수(주제 1과 같게 +1 없이 나눈다). 0개인 구는 나눌 수 없으므로 무한대(가장 필요)로 둔다
+metro['경기 연결 공백 지수'] = (metro['서울 밖 유입(평일 하루)'] / metro['경기 연결 노선 수'].replace(0, np.nan)).fillna(np.inf)
 print(f'서울 밖 정류장에도 서는 서울 버스 노선 {len(outside_routes)}개')
 chosen8 = metro['경기 연결 공백 지수'].nlargest(TOP_N).index.tolist()
 pick('8 수도권 유입·경기 연결', metro['경기 연결 공백 지수'], chosen8)
@@ -700,6 +707,38 @@ C['t4_test'] = r'''for v in ['A', 'B']:
 for v in ['A', 'B']:
     plot_test(f'4 업무지구 정류장({v})', f"주제 4 검정 (버전 {v}{', 종합에 사용' if v == WORK_VERSION else ''}) : "
               f'출근 도착에 비해 정류장이 적은 업무지구 (검정 대상 = 업무지구 {len(zones[v])}개)')'''
+
+C['t4_rank'] = r'''V = 'A'                                              # 이 셀은 버전 A만 본다
+G4 = '중구'                                          # 별표를 붙이는 구(② 검정에서 Holm 보정 뒤에도 유의한 유일한 업무지구)
+tbl4 = tests[f'4 업무지구 정류장({V})'][0]
+
+
+def p_to_star(p):
+    """p1 최종발표용 노트북과 같은 별표 단계(statannotations 형식)."""
+    return '****' if p <= 1e-4 else '***' if p <= 1e-3 else '**' if p <= 1e-2 else '*' if p <= 0.05 else 'ns'
+
+
+print(f'② 구별 이상치 검정(한쪽 t-test, 자유도 {len(tbl4) - 3}, 업무지구 {len(zones[V])}개 Holm 보정) : 버전 {V}의 {G4}')
+print(tbl4.loc[[G4], ['실제 ÷ 예상', '스튜던트화 잔차', 'p(한쪽)', 'Holm p']].round(4).to_string())
+print('별표(Holm p 기준) : ns p > 0.05, * p <= 0.05, ** p <= 0.01, *** p <= 0.001, **** p <= 0.0001')
+
+rank4 = work.loc[zones[V], f'업무지구 대비({V})'].sort_values(ascending=False)
+fig, ax = plt.subplots(figsize=(10, 5.5))
+ax.bar([short(g) for g in rank4.index], rank4.values,
+       color=['#d62728' if g in chosen4_by[V] else '#fd8d3c' for g in rank4.index])
+pad = rank4.max() * 0.01
+for i, (g, v) in enumerate(rank4.items()):
+    ax.text(i, v + pad, f'{v:.2f}', ha='center', va='bottom', fontsize=8)
+    if g == G4:                                      # p1처럼 막대 위에 별표
+        ax.text(i, v + pad * 6, p_to_star(tbl4.loc[g, 'Holm p']), ha='center', va='bottom', fontsize=13)
+ax.axhline(1, color='#888888', ls='--', lw=1, label='업무지구 중앙값 (= 1)')
+ax.set_ylim(0, rank4.max() * 1.18)
+ax.set_ylabel(f'업무지구 대비 (중앙값 {zone_med_by[V]:.0f}명 = 1)')
+ax.set_title(f"주제 4 버전 {V} : 업무지구 대비 순위 (빨강 = 선별, 별표 = {G4}의 ② 한쪽 t-test, "
+             f"Holm 보정 p = {tbl4.loc[G4, 'Holm p']:.4f})", fontsize=10)
+ax.legend(fontsize=8, loc='upper right')
+plt.tight_layout()
+plt.show()'''
 
 C['t5_test'] = r'''supply_test('5 유동 대비 버스 이용', res['월 유동(도착)'], res['월 버스 승차'], chosen5,
             xlabel='월 유동(도착)', ylabel='월 버스 승차')
