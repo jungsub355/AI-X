@@ -10,8 +10,8 @@ import pandas as pd
 os.chdir(HERE.parent)                        # p2/p2_bus_prot2 (노트북 폴더)
 # build_nb.py ORDER의 코드 셀과 같은 순서(노트북 순서). 셀을 더하거나 옮기면 두 곳을 함께 고친다
 ORDER = ['setup', 'bus', 'supply', 'mv', 'mv_post', 'people', 'helpers', 'stat_helpers',
-         't1', 't1_plot', 't1_test', 't2', 't2_plot', 't2_test', 't5', 't5_test', 't6', 't6_test',
-         't3', 't3_plot', 't3_test', 't7', 't7_test', 't4', 't4_plot', 't4_test', 't4_rank', 't8', 't8_test', 't9', 't9_test',
+         't1', 't1_plot', 't1_raw', 't1_test', 't2', 't2_plot', 't2_raw', 't2_test', 't5', 't5_test', 't6', 't6_test',
+         't3', 't3_plot', 't3_raw', 't3_test', 't7', 't7_test', 't4', 't4_plot', 't4_test', 't4_rank', 't8', 't8_raw', 't8_test', 't9', 't9_test',
          'sum_list', 'sum_tbl', 'sum_work', 'sum_plot', 'sum_corr', 'sum_test', 'sum_test_plot']
 only = sys.argv[1:] 
 ns = {}

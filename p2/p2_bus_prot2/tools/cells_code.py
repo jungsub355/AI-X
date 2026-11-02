@@ -180,6 +180,40 @@ def bar(series, chosen, title, xlabel, ref=None, ref_label=None, xmax=None):
     ax.set_title(title)
     ax.set_xlabel(xlabel)
     plt.tight_layout()
+    plt.show()
+
+
+def raw_pick(demand, *supply):
+    """나누지 않고 고른다 : 수요(원자료)가 25개 구 중앙값 이상인 구 가운데 공급(원자료)이 적은 순서로 TOP_N개.
+    공급이 같으면 다음 공급 열, 그래도 같으면 수요가 많은 구를 먼저 고른다."""
+    t = pd.concat([*supply, -demand], axis=1, keys=range(len(supply) + 1))[demand >= demand.median()]
+    return t.sort_values(list(t.columns)).index[:TOP_N].tolist()
+
+
+def raw_compare(old, new):
+    """기존 지표의 선별과 원자료 선별을 비교해 출력한다."""
+    print(f'기존 지표 선별 : {", ".join(old)}')
+    print(f'원자료 선별   : {", ".join(new)}')
+    print(f'같은 구 {len(set(old) & set(new))}개 / 빠진 구 : {", ".join(g for g in old if g not in new) or "없음"}'
+          f' / 들어온 구 : {", ".join(g for g in new if g not in old) or "없음"}')
+
+
+def raw_plot(demand, supply, chosen, old, title, xlabel, ylabel):
+    """수요와 공급을 나누지 않고 두 축에 그대로 찍는다. 점선 오른쪽이 수요 중앙값 이상인 구다."""
+    fig, ax = plt.subplots(figsize=(8, 6))
+    for g in GU:
+        ax.scatter(demand[g], supply[g], s=60, color='#d62728' if g in chosen else '#9ecae1', zorder=3,
+                   edgecolor='black' if g in old else 'white', linewidth=1.8 if g in old else 0.8)
+        ax.annotate(short(g), (demand[g], supply[g]), fontsize=8, xytext=(4, 4), textcoords='offset points')
+    ax.axvline(demand.median(), color='#555555', ls='--', lw=1)
+    mk = lambda c, ec, lw: Line2D([], [], marker='o', ls='', ms=8, color=c, markeredgecolor=ec, markeredgewidth=lw)
+    ax.legend(handles=[mk('#d62728', 'white', 0.8), mk('#9ecae1', 'black', 1.8), Line2D([], [], color='#555555', ls='--', lw=1)],
+              labels=['빨강 = 원자료 선별', '검은 테두리 = 기존 지표 선별', '수요 중앙값'], fontsize=8)
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f'{v / 1e4:,.1f}만'))
+    ax.set_title(title, fontsize=11)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    plt.tight_layout()
     plt.show()'''
 
 # ---------------- 통계 검정 도구 (01·02 노트북 공통 : build_nb02.py도 이 셀을 그대로 넣는다)
@@ -452,8 +486,16 @@ night.round({'야간 도착(하루)': 0, '0~4시 도착(하루)': 0, 'N 하루 �
 C['t1_plot'] = r'''bar(night['공백 지수'], chosen1, '주제 1 : 야간~새벽(23~4시) 도착 ÷ N 노선 수', '공백 지수 (명/노선)',
     ref=night['공백 지수'].median(), ref_label='25개 구 중앙값')'''
 
+C['t1_raw'] = r'''raw1 = night[['야간 도착(하루)', 'N 노선 수', 'N 정류장 수', 'N 하루 승차', '공백 지수']].copy()
+chosen1_raw = raw_pick(raw1['야간 도착(하루)'], raw1['N 노선 수'], raw1['N 정류장 수'])
+raw_compare(chosen1, chosen1_raw)
+raw_plot(raw1['야간 도착(하루)'], raw1['N 정류장 수'], chosen1_raw, chosen1, '주제 1 원자료 : 야간 도착과 N 정류장 수',
+         '야간(23–4시) 도착(하루, 명)', 'N 노선이 서는 정류장 수')
+raw1.assign(기존선별=raw1.index.isin(chosen1), 원자료선별=raw1.index.isin(chosen1_raw)).round(0) \
+    .sort_values(['N 노선 수', 'N 정류장 수'])'''
+
 # ---------------- 주제 2
-C['t2'] = r'''flow = pd.DataFrame({'하루 유동(도착)': arrivals(), '정류장 수': supply['정류장 수'], '거주인구': people['거주인구']})
+C['t2'] =r'''flow = pd.DataFrame({'하루 유동(도착)': arrivals(), '정류장 수': supply['정류장 수'], '거주인구': people['거주인구']})
 flow['유동 지수'] = flow['하루 유동(도착)'] / flow['하루 유동(도착)'].mean()
 flow['정류장 지수'] = flow['정류장 수'] / flow['정류장 수'].mean()
 flow['부족 지수'] = flow['유동 지수'] / flow['정류장 지수']
@@ -488,8 +530,18 @@ ax.legend()
 plt.tight_layout()
 plt.show()'''
 
+C['t2_raw'] = r'''raw2 = flow[['하루 유동(도착)', '정류장 수', '부족 지수']].copy()
+raw2['노선 수'] = supply['노선 수']
+raw2['정차 쌍'] = stop_route.groupby('자치구').size().reindex(GU)     # (정류장, 노선) 쌍 = 정류장마다 서는 노선 수의 합
+chosen2_raw = raw_pick(raw2['하루 유동(도착)'], raw2['정차 쌍'])
+raw_compare(chosen2, chosen2_raw)
+raw_plot(raw2['하루 유동(도착)'], raw2['정차 쌍'], chosen2_raw, chosen2, '주제 2 원자료 : 하루 유동과 정차 쌍',
+         '하루 유동(생활이동 도착, 명)', '정차 쌍 (정류장마다 서는 노선 수의 합)')
+raw2.assign(기존선별=raw2.index.isin(chosen2), 원자료선별=raw2.index.isin(chosen2_raw)).round({'하루 유동(도착)': 0, '부족 지수': 2}) \
+    .sort_values('정차 쌍')'''
+
 # ---------------- 주제 3
-C['t3'] = r'''DAY = range(10, 16)                # 낮 : 10~15시 도착
+C['t3'] =r'''DAY = range(10, 16)                # 낮 : 10~15시 도착
 old_day = arr['도착시간'].isin(DAY) & (arr['나이'] >= 65)
 senior = pd.DataFrame({
     '65세+ 낮 도착(하루)': arrivals(old_day),
@@ -522,8 +574,17 @@ senior.round({'65세+ 낮 도착(하루)': 0, '1인당 낮 이동': 3, '구 안 
 C['t3_plot'] = r'''bar(senior['마을 공백 지수'], chosen3, '주제 3 : 마을버스 정류장 1곳당 65세 이상 낮(10~15시) 도착 (서울 = 1)',
     '마을 공백 지수', ref=1, ref_label='서울 전체 = 1', xmax=10)'''
 
+C['t3_raw'] = r'''raw3 = senior[['65세+ 낮 도착(하루)', '마을 정류장 수', '마을 노선 수', '운행 정류장 수', '마을 공백 지수']].copy()
+raw3.insert(1, '65세+ 낮 구 안 도착(하루)', arrivals(old_day & (arr['출발구분'] == '같은 구')))
+chosen3_raw = raw_pick(raw3['65세+ 낮 구 안 도착(하루)'], raw3['마을 정류장 수'])
+raw_compare(chosen3, chosen3_raw)
+raw_plot(raw3['65세+ 낮 구 안 도착(하루)'], raw3['마을 정류장 수'], chosen3_raw, chosen3, '주제 3 원자료 : 65세 이상 낮 구 안 도착과 마을 정류장 수',
+         '65세 이상 낮(10–15시) 같은 구 안 도착(하루, 명)', '마을 정류장 수')
+raw3.assign(기존선별=raw3.index.isin(chosen3), 원자료선별=raw3.index.isin(chosen3_raw)) \
+    .round({'65세+ 낮 도착(하루)': 0, '65세+ 낮 구 안 도착(하루)': 0, '마을 공백 지수': 2}).sort_values('마을 정류장 수')'''
+
 # ---------------- 주제 4
-C['t4'] = r'''work_in = arr['이동유형'].str.endswith('W') & arr['평일']          # 도착지가 직장·학교(W)인 평일 이동
+C['t4'] =r'''work_in = arr['이동유형'].str.endswith('W') & arr['평일']          # 도착지가 직장·학교(W)인 평일 이동
 work = pd.DataFrame({
     '평일 W 도착(하루)': arrivals(work_in, N_WEEKDAYS),
     '평일 출근 W 도착(하루)': arrivals(work_in & arr['도착시간'].between(7, 9), N_WEEKDAYS),
@@ -651,8 +712,16 @@ pick('8 수도권 유입·경기 연결', metro['경기 연결 공백 지수'], 
 metro.round({'서울 밖 유입(평일 하루)': 0, '서울 다른 구 유입(평일 하루)': 0, '서울 밖 유입 비중': 3,
              '경기 연결 공백 지수': 0}).sort_values('경기 연결 공백 지수', ascending=False)'''
 
+C['t8_raw'] = r'''raw8 = metro[['서울 밖 유입(평일 하루)', '경기 연결 노선 수', '경기 연결 공백 지수']].copy()
+chosen8_raw = raw_pick(raw8['서울 밖 유입(평일 하루)'], raw8['경기 연결 노선 수'])
+raw_compare(chosen8, chosen8_raw)
+raw_plot(raw8['서울 밖 유입(평일 하루)'], raw8['경기 연결 노선 수'], chosen8_raw, chosen8, '주제 8 원자료 : 서울 밖 유입과 경기 연결 노선 수',
+         '서울 밖 유입(평일 하루, 명)', '경기 연결 노선 수')
+raw8.assign(기존선별=raw8.index.isin(chosen8), 원자료선별=raw8.index.isin(chosen8_raw)).round(0) \
+    .sort_values('경기 연결 노선 수')'''
+
 # ---------------- 주제 9
-C['t9'] = r'''wd = od[od['평일'] & (od['출발'] > 0) & (od['도착'] > 0)]           # 평일, 서울 → 서울
+C['t9'] =r'''wd = od[od['평일'] & (od['출발'] > 0) & (od['도착'] > 0)]           # 평일, 서울 → 서울
 
 
 def od_band(hours):

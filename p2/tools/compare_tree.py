@@ -1,7 +1,7 @@
-"""handoff에 붙은 다른 PC의 구조도와 이 PC의 구조도(project_tree.py 출력)를 비교해, git이 추적하지 않는 [무시] 파일의 차이를 보여 준다.
+"""구조도 파일(리포 루트 project_tree.md)에 있는 다른 PC의 구조도와 이 PC의 구조도(project_tree.py 출력)를 비교해, git이 추적하지 않는 [무시] 파일의 차이를 보여 준다.
 
-사용 : python compare_tree.py <handoff.md> [--pc <PC 이름>]
-- handoff 안의 구조도(project_tree.py가 쓴 ```text 블록) 가운데, 바로 앞 머리말의 PC 이름이 이 PC와 다른 마지막 블록을 고른다
+사용 : python compare_tree.py <project_tree.md> [--pc <PC 이름>]
+- 파일 안의 구조도(project_tree.py가 쓴 ```text 블록) 가운데, 바로 앞 머리말의 PC 이름이 이 PC와 다른 마지막 블록을 고른다
   (--pc로 지정 가능, 대소문자 구분 없음). 이 PC 이름은 project_tree.py와 같게 COMPUTERNAME으로 읽는다.
 - 이 PC 구조도는 같은 폴더의 project_tree.py를 실행해 만든다(파일은 쓰지 않는다).
 - 출력 : (1) 다른 PC에는 있고 이 PC에는 없는 [무시] 항목 (2) 이 PC에만 있는 [무시] 항목 (3) 둘 다 있는데 크기·표시가 다른 [무시] 항목
@@ -58,17 +58,17 @@ def blocks(text):
     return found
 
 
-handoff = Path(sys.argv[1])
+tree_file = Path(sys.argv[1])
 me = os.environ.get('COMPUTERNAME', platform.node())   # project_tree.py가 구조도 머리말에 쓰는 이름과 같게 읽는다
 want = sys.argv[sys.argv.index('--pc') + 1] if '--pc' in sys.argv else None
-cands = [(pc, b) for pc, b in blocks(handoff.read_text(encoding='utf-8'))
+cands = [(pc, b) for pc, b in blocks(tree_file.read_text(encoding='utf-8'))
          if (pc.upper() == want.upper() if want else pc.upper() != me.upper())]
 if not cands:
-    sys.exit(f'handoff에서 {"PC " + want if want else "다른 PC"}의 구조도를 찾지 못했다(이 PC : {me})')
+    sys.exit(f'{tree_file.name}에서 {"PC " + want if want else "다른 PC"}의 구조도를 찾지 못했다(이 PC : {me}). 마지막 하루 마무리를 이 PC에서 했으면 비교할 것이 없다')
 other_pc, other_lines = cands[-1]
 mine = subprocess.run([sys.executable, str(TOOLS / 'project_tree.py')], capture_output=True, check=True).stdout.decode('utf-8')
 o, g = parse(other_lines), parse(mine.splitlines())
-print(f'비교 : 다른 PC {other_pc} (handoff의 마지막 구조도) ↔ 이 PC {me}')
+print(f'비교 : 다른 PC {other_pc} ({tree_file.name}) ↔ 이 PC {me}')
 print(f'\n(1) {other_pc}에는 있고 이 PC에는 없는 [무시] 항목')
 for k, (t, r) in o.items():
     if t.startswith('무시') and k not in g:

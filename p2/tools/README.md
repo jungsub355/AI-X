@@ -12,8 +12,10 @@
 | `fetch_data.py` | 공공데이터 내려받기(서울 열린데이터광장 OA-12914 2022년 지하철, OA-14991 2022년 상반기 행정동 생활인구, 국토교통부 2022년말 도로현황조서, 공공데이터포털 표준데이터). HTTPS 인증서 검증, 최종 호스트 출력 | `python fetch_data.py subway2022 <저장 경로>`, `people2022h1 <저장 경로>` 등 (파일 맨 위 설명) |
 | `xlsx_peek.py` | zip 안의 xlsx 시트를 openpyxl 없이 읽어 앞부분을 보여 준다 | `python xlsx_peek.py <zip> <파일 이름 일부> [행 수]` |
 | `fetch_road_ratio.py` | 서울특별시 시정통계 「도로현황(도로율)」(DT_201004_K050002) 2022년 합계+25개 구 × 도로연장·도로면적·도로율 CSV 받기. 통계표 화면의 조회·다운로드 요청 순서를 따르고, 응답마다 최종 호스트가 .go.kr인지 확인 | `python fetch_road_ratio.py <저장 폴더> [--name <파일 이름>] [--original] [--probe]` (기본은 화면 기본값 "조회화면과 동일", 브라우저로 받은 파일과 같음) |
-| `project_tree.py` | AI-X 전체 폴더·파일 구조를 git 상태(추적·새 파일·무시·삭제됨)·크기와 함께 마크다운으로 출력. 하루 마무리 때 handoff에 붙인다 | `python project_tree.py` (화면 출력만), `--append <handoff>` (handoff 끝에 붙임) |
-| `compare_tree.py` | handoff에 붙은 다른 PC의 마지막 구조도와 이 PC 구조도를 비교해, 빠진 [무시] 파일(데이터 등)·이 PC에만 있는 파일·크기가 다른 파일을 보여 준다. 새 세션 시작 때 쓴다 | `python compare_tree.py <handoff.md> [--pc <PC 이름>]` (파일은 쓰지 않음) |
+| `project_tree.py` | AI-X 전체 폴더·파일 구조를 git 상태(추적·새 파일·무시·삭제됨)·크기와 함께 마크다운으로 출력. 하루 마무리 때 리포 루트 `project_tree.md`에 덮어쓴다(구조도는 이 파일 1개만 둔다) | `python project_tree.py` (화면 출력만), `--write <project_tree.md>` (그 파일에 덮어씀) |
+| `compare_tree.py` | `project_tree.md`에 있는 다른 PC의 구조도와 이 PC 구조도를 비교해, 빠진 [무시] 파일(데이터 등)·이 PC에만 있는 파일·크기가 다른 파일을 보여 준다. 다른 PC 작업을 이어받을 때 쓴다 | `python compare_tree.py <project_tree.md> [--pc <PC 이름>]` (파일은 쓰지 않음) |
+| `token_audit.py` | 이 PC의 Claude Code 대화 기록을 읽어 토큰 소모처를 집계한다(읽기 전용, 결과는 화면과 `_work\token_audit_report.txt`). 가중치는 상대 비교용이다. 셸 명령이 `0.py`로 묶이는 표시 버그가 있다 | `python token_audit.py` |
+| `handoff_archive.py` | handoff에서 양쪽 PC의 절이 한 번씩 나온 뒤의 오래된 절을 글자 그대로 `handoff_archive\YYYY-MM.md`로 옮긴다. 하루 마무리 때 구조도 갱신 바로 전에 쓴다 | `python handoff_archive.py [--check]` (`--check` : 옮길 절만 보여 줌) |
 | `nb_number_cells.py` | 빌더가 없는 노트북(prototype, `scheme\` 교재 노트북 등)의 모든 셀 맨 위에 셀 번호를 단다(코드 `# [셀 n]`, 마크다운 `[셀 n]`, 1부터 VS Code 순서). 이미 있는 번호는 떼고 다시 매긴다. 원본 파일 형식(들여쓰기·압축·CRLF·BOM)을 그대로 다시 만들 수 있고, 번호를 떼면 내용이 원본과 같을 때만 쓴다(2026-10-30 OMEN) | `python nb_number_cells.py [--check] <노트북> ...` (`--check` : 확인만) |
 
 ## `checks\` : 노트북 밖에서 계산한 보고서 숫자 확인용
@@ -47,7 +49,7 @@
 `home_share_check.py`, `nb10_diag.py`는 `_work/`의 생활이동 집계 캐시를 읽는다(1.44GB를 다시 읽지 않기 위해).
 
 ## `notebook_patches\` : 이미 노트북에 적용한 1회성 수정 기록
-노트북 10절·14~20절 셀(`nb_cells.py`)과 이후 수정(`nb_patch2~8.py`, `nb_guide.py`, `reorg_reports.py`. `nb_patch8.py`는 2026-10-28 Q4 평일 전환). 다시 실행할 일은 없다. `nb_runner.py`가 `nb_cells.py`를 불러오므로 지우려면 함께 정리한다.
+노트북 10절·14~20절 셀(`nb_cells.py`)과 이후 수정(`nb_patch2~8.py`, `nb_guide.py`, `reorg_reports.py`. `nb_patch8.py`는 2026-10-28 Q4 평일 전환, `nb_patch9.py`는 2026-11-03 Q9·Q10 원자료 지표 셀). 다시 실행할 일은 없다. `nb_runner.py`가 `nb_cells.py`를 불러오므로 지우려면 함께 정리한다.
 
 ## `_work\` : 실행 산출물 (gitignore 대상)
 러너 로그, 테스트 지도, 생활이동 집계 캐시(`cache_10-3a.pkl`, `mv_all_cache.pkl`, `cache_mv_agg.pkl`, 약 44MB, prot2 01 셀 테스트용 `prot2_mv_cache.pkl` 약 102MB). 지워도 되고, 지우면 확인 스크립트 일부가 캐시를 다시 만들어야 한다. 목록은 `_work\README.md`.

@@ -1,7 +1,7 @@
-"""handoff용 : 이 PC의 AI-X 프로젝트 폴더·파일 전체 구조를 git 상태와 함께 마크다운으로 출력한다.
+"""인계용 : 이 PC의 AI-X 프로젝트 폴더·파일 전체 구조를 git 상태와 함께 마크다운으로 출력한다.
 
 사용 : python project_tree.py                    (AI-X 루트 기준, 화면에 출력만 한다)
-      python project_tree.py --append <handoff.md> (같은 내용을 제목과 함께 handoff 끝에 덧붙인다. 하루 마무리 때 맨 마지막에 쓴다)
+      python project_tree.py --write <project_tree.md> (같은 내용을 제목과 함께 그 파일에 덮어쓴다. 하루 마무리 때 맨 마지막에 쓴다. 구조도는 리포 루트 project_tree.md 1개만 둔다)
 - 머리말 : PC 이름, 경로, git 브랜치·HEAD·원격과의 차이, p2 가상환경 파이썬 버전
 - 나무 구조 : 파일마다 [추적] / [새 파일](git이 아직 모름, add하면 올라감) / [무시](.gitignore) / [삭제됨](추적 중인데 디스크에 없음)
   무시된 폴더는 한 줄로 줄이고 파일 수·크기를 적는다. `.git`, 가상환경(`.venv`)은 내용을 적지 않는다.
@@ -112,11 +112,11 @@ out = [
     '- 표시 : [추적] git이 추적 / [새 파일] git이 아직 모름(add하면 올라감) / [무시] .gitignore 대상 / [삭제됨] 추적 중인데 디스크에 없음',
     '', '```text', 'AI-X/', *('  ' + line for line in lines), '```',
 ]
-if '--append' in sys.argv:
-    target = Path(sys.argv[sys.argv.index('--append') + 1])
-    with open(target, 'a', encoding='utf-8') as f:
-        f.write(f'\n### 이 PC({pc})의 프로젝트 폴더·파일 구조 (하루 마무리 시점, `p2\\tools\\project_tree.py`)\n\n'
+if '--write' in sys.argv:
+    target = Path(sys.argv[sys.argv.index('--write') + 1])
+    with open(target, 'w', encoding='utf-8') as f:
+        f.write(f'# 프로젝트 폴더·파일 구조 (마지막으로 쓴 PC : {pc}, `p2\\tools\\project_tree.py`)\n\n'
                 + '\n'.join(out) + '\n')
-    print(f'덧붙임 : {target} ({len(out)}줄)')
+    print(f'덮어씀 : {target} ({len(out)}줄)')
 else:
     print('\n'.join(out))

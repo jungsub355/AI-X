@@ -676,6 +676,26 @@ t21[['하루 유동(도착)', '정류장 수', '노선 수', '유동 대비 정�
 ''')
 
 md(r'''
+#### D-4 원자료 지표 (나누지 않음)
+
+- 두 지수의 평균 대신 **정차 쌍**(정류장마다 서는 노선 수의 합) 하나를 공급으로 쓴다.
+- 선별 : D-3의 구 가운데 정차 쌍이 25개 구 중앙값(1,400)보다 적은 구
+- 비교용이다. D-6 정리와 F절은 위 지수 평균 선별을 그대로 쓴다.
+- 결과 : **중구(950), 종로(1,287)**. 기존 선별(서초·중구)에서 서초가 빠지고 종로가 들어왔다.
+  - 서초는 유동이 많아 지수가 낮았지만, 정차 쌍은 1,850으로 다섯 구 가운데 가장 많다.
+  - 종로는 지수 평균이 1.02로 경계에 있어 기존 규칙에서 빠졌던 구다.
+''')
+code(r'''
+stop_pairs = stop_route.groupby('자치구').size().reindex(gu_tbl.index)    # (정류장, 노선) 쌍의 수
+pair_med = stop_pairs.median()
+raw21 = gu_tbl.loc[target, ['하루 유동(도착)', '정류장 수', '노선 수', '유동 대비 평균']].assign(정차쌍=stop_pairs[target])
+chosen21_raw = raw21.index[raw21['정차쌍'] < pair_med].tolist()
+print(f'정차 쌍 25개 구 중앙값 : {pair_med:,.0f}')
+print(f"기존 지표 선별 : {', '.join(chosen21) or '없음'} / 원자료 선별 : {', '.join(chosen21_raw) or '없음'}")
+raw21.assign(기존선별=raw21.index.isin(chosen21), 원자료선별=raw21.index.isin(chosen21_raw)).round(3).sort_values('정차쌍')
+''')
+
+md(r'''
 #### D-4 검정
 
 - 검정 대상 : 고지대 · 유동인구 많음 구(D-3). 정류장 수와 노선 수를 각각 검정한다.
@@ -706,6 +726,24 @@ chosen22 = t22.index[t22['거주 대비 평균'] < 1].tolist()
 print('(2-2) 고지대 · 유동인구 많음 · 거주인구 대비 정류장·노선 부족 :', ', '.join(chosen22) or '없음')
 print('(2-1)과 (2-2)에 모두 뽑힌 구 :', ', '.join(g for g in chosen21 if g in chosen22) or '없음')
 t22[['거주인구', '정류장 수', '노선 수', '거주 대비 정류장 지수', '거주 대비 노선 지수', '거주 대비 평균']].round(3)
+''')
+
+md(r'''
+#### D-5 원자료 지표 (나누지 않음)
+
+- 거주인구와 정차 쌍을 나누지 않고 그대로 둔다.
+- 선별 : D-3의 구 가운데 거주인구가 25개 구 중앙값(394,649명) 이상이고 정차 쌍이 중앙값(1,400)보다 적은 구
+- 비교용이다. D-6 정리와 F절은 위 지수 평균 선별을 그대로 쓴다.
+- 결과 : **해당하는 구가 없다.** 기존 선별 관악은 주민이 50만 명으로 많지만 정차 쌍이 1,522로 중앙값보다 조금 많다.
+  - 주민이 많은 관악·성북·서초는 정차 쌍도 중앙값보다 많고, 정차 쌍이 적은 중구·종로는 주민이 적다.
+''')
+code(r'''
+res_med = gu_tbl['거주인구'].median()
+raw22 = gu_tbl.loc[target, ['거주인구', '정류장 수', '노선 수', '거주 대비 평균']].assign(정차쌍=stop_pairs[target])
+chosen22_raw = raw22.index[(raw22['거주인구'] >= res_med) & (raw22['정차쌍'] < pair_med)].tolist()
+print(f'거주인구 25개 구 중앙값 : {res_med:,.0f}, 정차 쌍 중앙값 : {pair_med:,.0f}')
+print(f"기존 지표 선별 : {', '.join(chosen22) or '없음'} / 원자료 선별 : {', '.join(chosen22_raw) or '없음'}")
+raw22.assign(기존선별=raw22.index.isin(chosen22), 원자료선별=raw22.index.isin(chosen22_raw)).round(3).sort_values('정차쌍')
 ''')
 
 md(r'''
