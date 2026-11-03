@@ -19,6 +19,8 @@
 | `도로현황(도로율)_20261028041206.csv` | 서울특별시 시정통계 「도로현황(도로율)」 DT_201004_K050002(OMEN : 사용자가 브라우저로 받음, gram : `tools/fetch_road_ratio.py`로 받아 같은 이름으로 저장) | 구별 도로 면적(아직 분석에 안 씀) |
 | `LOCAL_PEOPLE_DONG_2022_상반기.zip` | 서울 열린데이터광장 OA-14991(목록 번호 2223, `tools/fetch_data.py people2022h1`) | 동별 낮 시간 65세 이상 생활인구(prot2 02) |
 | `dem/` | 국토지리정보원 공개DEM(90m) | 고지대 구(prot2 02). `dem/README.md` 참고 |
+| `tpss_sta_route_hturn_202204.zip` | 서울 열린데이터광장 OA-21220(`p2_bus_prot3_week3/tools/fetch_turn.py`) | 2022년 4월 운행횟수(prot3) |
+| `[2022-05-11]NODELINKDATA.zip` | 국가 표준노드링크 2022-05-11판, 129,436,049 bytes(2026-11-03 사용자가 받아 넣음) | 간선–도로 매칭(prot3 02) |
 
 - 2026-10-29 gram(JSGOLD) : 위 표의 파일이 모두 있다. 단 `bus_hourly_2022.zip`은 없다(노트북은 4월분 CSV만 쓴다). 도로율 CSV는 1,025 bytes(utf-8-sig, BOM 있음)로 OMEN 파일(1,022 bytes)과 3 bytes 다르다(BOM 차이로 추정, OMEN에서 확인 필요).
 - 2026-10-30 OMEN 확인 : 위 추정은 틀렸다. OMEN 도로율 CSV도 BOM(`ef bb bf`)으로 시작한다. 차이는 내용이다 : **OMEN 파일은 시점이 2025년**(합계 8354, 87.50, 23.51)이고 **끝이 잘려 있다**(마지막 줄 `"합계",강동구,286,3.38,24.`). gram 파일(`tools/fetch_road_ratio.py`로 받은 2022년판, 합계 8,328, 86.90)이 기준 연도에 맞는 파일이다. 아직 분석에 쓰지 않아 영향은 없다. OMEN 파일을 바꿀지는 사용자 결정 대기.

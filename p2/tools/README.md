@@ -32,6 +32,21 @@
 | `peek_ext_data.py`, `peek_lp.py`, `env_check.py` | 외부 자료(생활인구 zip·정류소 위치·노선별 정류소·행정동 경계) 열 확인, 노트북 실행 패키지 확인 |
 | `dem_zip_check.py`, `dem_img_info.py`, `dem_coverage_check.py` | 공개DEM zip 손상 여부, `.img` 머리 정보, 서울 전체를 덮는지·2022 vs 2025 비교 |
 
+## `p2_bus_prot3_week3\tools\` : 구간(간선) 가중치 분석 (2026-11-03 OMEN)
+결과는 `p2_bus_prot3_week3\outputs\`, 보고서는 `p2_bus_prot3_week3\reports\`에 쓴다. 아래 순서로 실행한다.
+| 파일 | 하는 일 |
+|---|---|
+| `fetch_turn.py`, `inspect_turn.py` | OA-21220 2022년 4월 운행횟수 zip 받기, 형식·연결·규모 점검 |
+| `edge_weight_scheme.py` | 1단계 : 교재 데이터만으로 간선 가중치 시도(순서 기준 통과 못함, 비교용) |
+| `edge_weight_measured.py` | 2단계 : OA-1095 순번과 OA-12913으로 5개 방식 계산, csv와 상위 20개 표. `--alight-fix`로 하차 보정을 켠다 |
+| `edge_weight_map.py`, `edge_weight_map_hourly.py` | 3개 시간대 지도, 0–23시 지도(CARTO 키 필요) |
+| `edge_weight_map_linear.py` | 색 구간을 방식별 최댓값의 일정 간격으로 나눈 0–23시 지도. 튀는 간선을 찾는 용도이고 위 두 지도와 독립이다(CARTO 키 필요) |
+| `edge_turn.py` | 누적, 운행횟수, 한 대당 인원 계산과 표·지도 |
+| `edge_gu_rank.py`, `edge_rank_report.py` | 구별 순위 합, 운행횟수를 넣은 정리 페이지 |
+| `build_report.py` | 보고서 md 만들기(`python build_report.py <md 경로>`), 이어서 `md_to_pdf.py`로 PDF를 만든다 |
+
+노트북 `01_혼잡시간대_인접_노드_정체해소.ipynb`, `02_혼잡시간대_붐비는_누적_승차&하차_경로_선별.ipynb`는 위 `outputs` CSV를 읽는다. 02의 도로 매칭은 `rawfiles\[2022-05-11]NODELINKDATA.zip`이 있어야 한다.
+
 `p2_bus_prot2\02_외부데이터_보완_선별.ipynb`는 `p2_bus_prot2\tools\build_nb02.py`로 만든다(`--test` : 셀 테스트, `--build` : 노트북 만들고 커널로 실행해 출력 저장).
 
 `p2_bus_prot2\01_교재데이터_필요구_선별.ipynb`(2026-10-27 gram)는 `p2_bus_prot2\tools\`의 `cells_code.py`(코드 셀)·`cells_md.py`(마크다운 셀)로 정의하고 `build_nb.py <노트북 경로>`로 만든다(커널로 실행해 출력 저장). 셀 테스트는 `mv_cache.py`로 생활이동 집계 캐시(`_work\prot2_mv_cache.pkl`)를 한 번 만든 뒤 `dev_run.py [셀 이름 ...]`로 한다(셀 순서는 `build_nb.py`의 ORDER와 같게 유지한다).
@@ -44,6 +59,11 @@
 - `dev_run.py`도 셀 오류가 나면 종료 코드 1로 끝나고 마지막 줄에 멈춘 셀 이름을 출력한다. 캐시가 옛 형식(2026-10-29 전, `n_seoul` 없음)이면 `mv_cache.py`를 다시 실행하라고 알리고 멈춘다.
 - 셀 번호(2026-10-30 OMEN) : 두 빌더가 노트북을 만들 때 모든 셀 맨 위에 번호를 단다(`cells_code.py`의 `cell_label()`, 코드 `# [셀 n]`, 마크다운 `[셀 n]`). 셀 정의(C·M·`build_nb02.CELLS`)에는 번호를 넣지 않으므로 `dev_run.py`·`report_figs.py`·`render_figs.py`는 그대로 돈다. `verify_nb.py`는 번호까지 대조하고, 번호가 없거나 위치와 다른 셀을 알린다.
 - 01 노트북 주제 4 아래 셀 `t4_rank`(2026-10-30 OMEN) : 버전 A 업무지구 9개의 업무지구 대비 막대, 중구에만 p1 최종발표용 노트북과 같은 별표(Holm p 기준). 셀 순서는 `build_nb.py` ORDER와 `dev_run.py` ORDER 두 곳에 함께 넣었다.
+
+업종·유동량 상관 보고서(`p2_bus_prot2\reports\md\p2_업종_유동량_상관_보고서.md`, 2026-11-03)는 `p2_bus_prot2\tools\`의 세 스크립트를 차례로 실행해 다시 만들 수 있다. 숫자는 화면에 출력되고, 스크립트끼리 넘겨받는 CSV 3개만 `_work\biz_flow\`에 생긴다.
+- `biz_flow_corr.py` : 구별 중점 업종과 유동량의 상관, 업종끼리의 상관(교재 1.1, 1.3, 1.4)
+- `biz_flow_model.py` : 부동산 잔차, 상권 지수, 변수를 하나씩 더하는 회귀, 1인당 상관의 기준선
+- `biz_flow_figs.py <그림 폴더>` : 보고서 그림 5개
 
 `checks\check_dl.py <rawfiles 경로>` : 2026-10-27 gram에서 다시 받은 도로현황조서 zip·2022년 지하철 CSV·도시철도 표준데이터의 손상·인코딩·범위 확인.
 
