@@ -59,6 +59,59 @@
 
 ---
 
+## 2026-11-03 세션 (gram, `fabce2ac`, KST 08:29–08:45)
+
+**한 일** : pull한 `6a40b9f`의 규칙 변경을 gram에 반영했다(`## 남은 일`의 gram 항목 1–8, 세션 `8b59abb1` 절의 "gram 적용 방법" 1–7). 그 뒤 구조도 전체와 메모리 동기화를 다시 대조했고, 구조도 대조 순서를 규칙으로 적었다. 분석과 노트북은 건드리지 않았다.
+
+**바꾼 파일** :
+- 리포 : `CLAUDE.md`(구조도 절의 대조 순서), `p2\tools\README.md`(새 도구 한 줄), `p2\tools\compare_tree_full.py`(새), 이 handoff
+- 리포 밖 설정(gram) : `settings.json`(기본 effort xhigh → high, Stop 훅, 표시줄. `"model": "opus"`는 OMEN과 같아 그대로, 백업 `settings.json.bak.20261103083609`), 전역 `CLAUDE.md`(AI-X 안내 두 줄)
+- 리포 밖 스킬·훅(gram) : `daily-wrapup`, `session-wrapup`(gram에 처음 설치, `claude_setup\` 사본과 같음), `context-watch`(경로 3곳을 gram 값으로), `hooks\tokens_statusline.py`와 버전 기록(`cc-token-statusline` 0.4.5)
+- 리포 밖 메모리(gram 중심 메모리)
+  - 새로 : `report-only-on-request`, `notebook-cell-number-labels`, `p2-venv-path`, `dont-delete-unasked`, `past-rules-2026-11-03`
+  - 고침 : `no-tilde-ranges`, `local-no-review-gate`, `explain-before-running`, 옮긴 규칙을 가리키던 링크만 `reply-in-korean`, `version-dont-overwrite`, `dont-edit-past-memories`, `ask-download-before-substitute`
+  - 옮김 : 옛 AI-X 규칙 14개를 `_moved-to-repo-claude-md\`로(내용 그대로, README 있음). `MEMORY.md` 목록에서 뺐다
+  - 사본 : `_past-rules-2026-11-03\` 10개(전역 `CLAUDE.md`, settings, `MEMORY.md`, 고친 규칙 7개, 맨 위에 과거 규칙 표시)
+
+**결과 숫자** :
+- 구조도 전체 대조(OMEN 구조도 07:09와 이 PC) : 추적 200개가 모두 양쪽에 있다. 크기 표시는 HEAD와 같음 124, 줄바꿈만 다름 76, 설명 안 됨 0. git 상태가 다른 11개는 구조도를 쓴 뒤 커밋해서 새 파일 → 추적이 된 것이다
+- [무시] 차이 : OMEN에만 24개, gram에만 14개, 크기 다름 3개(아래 "git이 추적하지 않는 파일")
+- p2 파이썬 : OMEN 3.14.6, gram 3.14.4. 아래 확인 명령은 gram에서 통과했다
+- `verify_nb.py` 통과 : 01은 95셀·그림 21장, 02는 55셀·그림 11장. `nb_number_cells.py --check` 통과 : prototype 114셀. OMEN 숫자와 같다
+- `t4_rank` : `dev_run.py` 셀 순서 42개 중 하나로 들어 있고, `report_figs.py`도 그 순서를 읽는다
+- `handoff_archive.py --check`(이 절을 쓰기 전) : 옮길 절 0개
+- 메모리 대조 실패 0건 : handoff 지시 항목, `MEMORY.md` 목록 19개와 파일 일치, 규칙 메모리 13개의 링크, 정션, 사본 대조. OMEN 메모리 파일은 gram에서 읽을 수 없어 handoff와 git 이력에 적힌 내용 기준이다
+- 훅 : 응답 뒤 `skills\context-watch\state\`에 이 세션 기록이 생겨 실제로 돈 것을 확인했다. 표시줄은 직접 실행으로 `[ctx 290k/1M 29%]` 출력을 확인했다. 둘 다 화면 표시는 미확인이다
+
+**사용자 결정** :
+- 반영 범위(옛 규칙 정리 승인 포함) : "이 노트북에 반영해야 할 것들은 지금 전부 싹 다 반영해둬. 규칙 없는건 전부 알맞게 만드는거 잊지말고."
+- 대조 : "구조도랑 같은지 다시 제대로 체크해봐", "그리고 메모리 동기화도 다시 대조해"
+- 구조도 대조 순서와 도구 추적 : "그거, 무시부터 확인해보고 이상이 있으면 full compare 쓰도록 규칙 써놔. 앞으로 쓸 일이 있나 싶지만 추적은 해둬야겠어". `CLAUDE.md`에는 "이상"을 필요한 비추적 파일이 빠졌거나 설명되지 않는 차이가 있는 경우로 풀어 적었다
+- 마무리 : 처음에는 "랩업은 굳이 안할거야"였다가 "이 세션 마무리해. 하루 마무리는 좀 뒤에 할거야"로 바꿨다
+- 판단해 정한 것(사용자에게 알림) : handoff 목록 밖의 `p2-venv-path`(`CLAUDE.md`가 `[공통]`으로 꼽는데 없었음), `dont-delete-unasked`(10-28 handoff "그 밖의 지시"가 어디에도 저장되지 않았음), `explain-before-running` 고침(읽기 전용 명령도 예외 아님, 11-03 지적). 앞의 두 이름은 gram에서 정해 OMEN과 다를 수 있다
+- 정정 : 처음에 "꼭 필요한데 빠진 파일은 없다"고 보고했지만, `outputs\` 지도 html 9개는 `## 남은 일`의 필요한 비추적 파일 표에 있는데 gram에 없다. 사용자가 다시 대조하라고 해서 찾았다
+
+**git이 추적하지 않는 파일** : 이 세션이 리포 안에 새로 받거나 만든 비추적 파일은 없다. 리포 밖의 설정·스킬·메모리·표시줄은 위 "바꾼 파일"에 있고 OMEN에는 이미 있거나 아래 "이어서 할 일"로 처리한다. gram과 OMEN의 [무시] 차이는 아래와 같다.
+| 구분 | 위치와 파일 | 크기 | 다른 PC에 필요한지, 구하는 법 |
+|---|---|---:|---|
+| OMEN에만 | `p2\p2_bus_prototype\outputs\` 지도 html 9개 | 약 34MB | 필요한 비추적 파일 표에 있다. prototype 노트북을 실행하면 생긴다. 같은 이름의 지도가 gram `p2\tools\_work\nb_out\`에 있다 |
+| OMEN에만 | `p2\rawfiles\bus_hourly_2022.zip` | 32.3MB | 쓰는 코드 없음(노트북은 4월분 CSV를 쓴다). OA-12913 |
+| OMEN에만 | `p2\rawfiles\도로현황(도로율)_20261028041206_2025판_잘림.csv` | 1,022B | 필요 없음(handoff 기록) |
+| OMEN에만 | `_work\cache_10-3a.pkl`, `mv_all_cache.pkl`, `cache_mv_agg.pkl` | 34.7MB, 9.1MB, 9.2KB | `checks\` 스크립트와 `nb_runner.py`가 쓴다. README에는 다시 만들 수 있다고 되어 있고, 실행해 확인하지는 않았다 |
+| OMEN에만 | `_work\` PDF 작업 폴더 6개, `page_OA-14991.html`, `project_tree_2026-10-28.md`, `checks\__pycache__\`, `p1\aix_beginner_p1eda\subway_heatmap.html` | 약 75MB 외 | 필요 없음(작업 부산물, p1 출력) |
+| gram에만 | p1 `.venv` 3개, p1 실행 산출물 등 9개, `_work\pdf_present_v1\`·`v2\` | 약 58MB 외 | OMEN에 필요 없음. p1 산출물을 지울지는 보류 항목 |
+| 크기 다름 | `p2\.env` 60B → 50B, `_work\nb_run.log`, `_work\mplconfig\` | | `.env`는 보류 항목, 나머지는 실행 기록 |
+
+**도구** : 재사용 = `p2\tools\compare_tree_full.py`(사용자 지시로 추적, 스테이징함, README에 적음, 경로는 `Path(__file__)` 기준) / 일회성(scratchpad) = `apply_gram_rules.py`(메모리·스킬 반영), `apply_settings.py`(settings·전역 `CLAUDE.md`), `apply_rule.py`(`CLAUDE.md`·README 수정), `full_tree_compare.py`(`compare_tree_full.py`의 원본), `recheck_sync.py`(크기 차이 검증·메모리 대조), `hooktest\`(훅 파이프 테스트)
+
+**이어서 할 일** :
+- 사용자 : 확인 후 커밋·push. 스테이징됨 `p2\tools\compare_tree_full.py` / 수정 `CLAUDE.md`, `p2\tools\README.md`, 이 handoff
+- 사용자 : VS Code 창을 다시 불러오고, 열린 노트북이 있으면 저장하지 말고 Revert File로 다시 불러온다. 알림과 토큰 표시줄이 화면에 보이는지 확인한다
+- 하루 마무리 때 `## 다른 PC가 할 일`에 적는다 : 새로 `p2-venv-path`, `dont-delete-unasked`, 고침 `explain-before-running`(모두 `[공통]`, OMEN에 같은 내용이 있는지 확인하지 못함)
+- 하루 마무리 때 `## 남은 일`의 gram 항목 1–8을 지운다
+- 고치지 않은 것 : `compare_tree.py`는 폴더 차이를 찾아도 파일 수와 크기를 빈칸으로 보여 준다
+- 다음 작업은 새 세션에서 한다(이 세션 컨텍스트 약 35만)
+
 ## 2026-11-03 하루 요약 (OMEN 16, 세션 절 2개)
 
 > 시작 상태 : main `bce5455`("p2 수정사항 및 파이프라인 조정"). 커밋은 사용자가 한다.

@@ -57,4 +57,4 @@ OMEN 16과 LG gram이 git으로 함께 쓰는 AI-X 작업 규칙이다. 규칙�
 - 구조도는 리포 루트의 `project_tree.md` 1개만 둔다. handoff에 붙이지 않는다.
 - 하루 마무리 때 다른 파일을 모두 고친 뒤 맨 마지막에 `<p2 파이썬> p2\tools\project_tree.py --write project_tree.md`로 덮어쓴다. 머리말(PC, 경로, git 브랜치·HEAD, 파이썬 버전)과 파일마다 git 상태·크기가 들어간다. 도구가 없는 세션은 같은 내용을 직접 적는다.
 - 그 작업 단계에 새로 받은 데이터 줄 끝에는 ` — 받은 스크립트 안내(예 : tools\fetch_data.py people2022h1), 출처·범위·크기`를 덧붙인다. 스크립트 내용은 넣지 않는다.
-- 다른 PC 작업을 이어받으면 `<p2 파이썬> p2\tools\compare_tree.py project_tree.md`로 [무시] 파일 차이를 확인한다.
+- 다른 PC 작업을 이어받으면 먼저 `<p2 파이썬> p2\tools\compare_tree.py project_tree.md`로 [무시] 파일 차이를 확인한다. 필요한 비추적 파일이 빠졌거나 설명되지 않는 차이가 있으면 `<p2 파이썬> p2\tools\compare_tree_full.py project_tree.md`로 추적 파일까지 모두 대조한다.
