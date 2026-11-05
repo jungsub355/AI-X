@@ -17,8 +17,17 @@
 | `mplconfig/` | `nb_runner.py` | matplotlib 설정·글꼴 캐시 |
 | `project_tree_<날짜>.md` | `tools/project_tree.py` | handoff에 붙인 프로젝트 구조도의 사본 |
 | `biz_flow/` | `p2_bus_prot2/tools/biz_flow_corr.py`, `biz_flow_model.py` | 업종·유동량 상관 스크립트들이 서로 넘겨받는 CSV 3개(약 5KB, 2026-11-03) |
+| `road_paths_seoulid.pkl`, `road_paths.pkl`, `road_turn_17-20.pkl` | `p2_bus_prot3_week3/tools/road_congestion.py` | 간선–도로 경로 캐시(기본은 `road_paths_seoulid.pkl`, `--legacy`·`--no-seoul-id`는 `road_paths.pkl`, 각 약 30MB)와 17–20시 운행 캐시(약 0.5MB). 없으면 도구가 다시 만든다(2026-11-05) |
+| `cluster27_route.pkl`, `cluster27_stops.pkl`, `cluster28_route.pkl`, `cluster28_stops.pkl`, `cluster2728_route.pkl`, `cluster2728_stops.pkl` | `p2_teamidea/cluster27_28/tools/`의 `cluster27_route_search.py`, `cluster27_stops.py`, `cluster28_route_search.py`, `cluster2728_loop.py`(`--save`) | 군집 27·28 노선·정류장 결과(합 약 10.8MB). 그림·보고서·PPT를 다시 만들 때 쓴다(2026-11-05) |
+| `pylib/` | 직접 설치(`p2_teamidea/cluster27_28/tools/build_deck.py` 첫머리의 명령) | python-pptx 등(약 29MB, 프로젝트 의존성 아님, 2026-11-05) |
+| `deck_png/` | `p2_teamidea/cluster27_28/tools/render_deck.ps1`, `tools/render_pptx.ps1` | PPT 쪽별 PNG 렌더링(실행 때 기존 PNG를 지움) |
+| `report_pdf/` | `p2_teamidea/cluster27_28/tools/build_reports_cluster27_28.py` | 군집 보고서 PDF 변환 중간 파일(임시 Edge 프로필 포함, 2026-11-05) |
+| `html_shots/` | `tools/capture_html.py` | HTML 첫 화면 캡처 기본 출력(2026-11-06 대조 때는 아직 없음) |
 
 - 2026-10-29 gram(JSGOLD)에 있는 것 : `nb_run.log`, `nb_out/`(지도 9개), `mplconfig/`, `kernels/aixp2/`, `prot2_mv_cache.pkl`, `pdf_present_v1/`·`pdf_present_v2/`(발표용 보고서 v1·v2의 html·pdf·임시 Edge 프로필, 완성 PDF는 `p2_bus_prot2/reports/pdf/`). 나머지(캐시 3개, `pdf_*/`, `page_OA-14991.html`)는 gram에서 아직 만들지 않았다.
 - 2026-10-30 OMEN(DESKTOP-5FIKM03)에 있는 것 : 위 표의 것 가운데 `pdf_present_v1/`·`pdf_present_v2/`를 뺀 전부(`pdf_v3/`·`pdf_v4/`·`pdf_v5/`·`pdf_prot2_v1/`·`pdf_prot2_v2/`·`pdf_check/`). `prot2_mv_cache.pkl`은 2026-10-29 OMEN에서 `mv_cache.py`로 처음 만들었다. `nb_run.log`·`nb_out/`은 2026-10-30 셀 번호를 단 prototype 노트북으로 다시 만들었다.
 - 2026-11-03 OMEN : `nb_run.log`, `nb_out/`(지도 9개), `kernels/aixp2/kernel.json`을 prototype 사본 실행과 빌드로 다시 썼다. 구조도는 이제 리포 루트 `project_tree.md` 1개만 쓰므로 `project_tree_<날짜>.md`는 새로 생기지 않는다(옛 사본 `project_tree_2026-10-28.md`는 남아 있다). `tools/token_audit.py`가 쓰는 `token_audit_report.txt`는 지금 이 폴더에 없다.
 - 2026-11-04 OMEN 대조 : 표의 것 가운데 `pdf_present_v1/`·`pdf_present_v2/`, `token_audit_report.txt`를 뺀 전부가 있다. 2026-11-03에 `biz_flow/`와 `pdf_biz_flow_v1/`(268개, 12.1MB, 임시 Edge 프로필 포함)이 새로 생겼다. `osm_tiles`(25.3MB)는 같은 날 사용자 지시로 지웠다.
+- 2026-11-05 OMEN 세션 `a77f6704` : `road_paths_seoulid.pkl`(29,270,492 bytes), `road_paths.pkl`(29,537,856 bytes), `road_turn_17-20.pkl`(466,328 bytes), `pdf_scheme_corr_v1/`(247개, 23,778,353 bytes, 임시 Edge 프로필 포함), `pdf_week3_2026-11-05/`(282개, 28,770,200 bytes, 임시 Edge 프로필 포함)이 새로 생겼다. 폴더 전체 대조는 하루 마무리 때 한다.
+- 2026-11-06 OMEN 세션 `a77f6704`(이어서) : 누적 v5 보고서의 PDF 변환 중간 파일 `pdf_week3_2026-11-06/`(약 24MB, 임시 Edge 프로필 포함)이 새로 생겼다. 다른 PC에는 필요 없다.
+- 2026-11-06 OMEN 하루 마무리 대조 : 표의 것 가운데 `pdf_present_v1/`·`pdf_present_v2/`, `token_audit_report.txt`, `html_shots/`를 뺀 전부가 있다. 11-05 군집 작업에서 생긴 `cluster*.pkl` 6개(1,906,991 / 524,998 / 3,998,359 / 2,803,968 / 1,480,142 / 49,193 bytes), `pylib/`(646개, 29,312,297 bytes), `deck_png/`(15개, 2,304,838 bytes), `report_pdf/`(246개, 8,231,368 bytes)를 표에 넣었다. 다른 PC는 군집 그림·보고서·PPT를 다시 만들 때만 pkl(`--save`)과 `pylib/`가 필요하다.

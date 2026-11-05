@@ -33,7 +33,7 @@ OMEN 16과 LG gram이 git으로 함께 쓰는 AI-X 작업 규칙이다. 규칙�
 ## git이 추적하지 않는 파일
 - 새로 받거나 만든 파일이 git 비추적 타입이면(csv, zip, html, pkl, `tools/_work` 산출물, `p1/rawfiles` 등) 세션 정리 때 세션 절에 이름, 위치, 크기, 출처나 만든 도구, 다른 PC에 필요한지와 구하는 법을 빠짐없이 적는다. 다른 PC에 필요한 것은 하루 마무리 때 `## 남은 일`의 표에 누적한다.
 - 그런 파일을 모으는 하위 폴더에는 `README.md`(용도, git에 올라가지 않는다는 것, 파일 목록, handoff 안내)를 두어 폴더 흔적을 git에 남긴다. `.gitignore`가 폴더 규칙(`dir/`)이면 `dir/*`와 `!dir/README.md`로 바꾸고 바로 알린다. `git check-ignore -v`로 확인한다.
-- README 목록은 빼지 않고 최신으로 유지하고, 하루 마무리 때 폴더 내용과 맞춘다. 지금 대상 : `p1/rawfiles`, `p2/rawfiles`, `p2/rawfiles/dem`, `p2/tools/_work`, `p2/p2_bus_prototype/outputs`, `p2/p2_bus_prot3_week3/outputs`.
+- README 목록은 빼지 않고 최신으로 유지하고, 하루 마무리 때 폴더 내용과 맞춘다. 지금 대상 : `p1/rawfiles`, `p2/rawfiles`, `p2/rawfiles/dem`, `p2/tools/_work`, `p2/p2_bus_prototype/outputs`, `p2/p2_bus_prot3_week3/outputs`, `p2/p2_teamidea/scheme_team`, `p2/p2_teamidea/cluster27_28/outputs`.
 
 ## handoff
 - 파일은 `2026-10-26_p2_handoff_Omen16.md`이고 최신 기록이 위에 온다. 맨 위 `## 남은 일`(할 일, 결정 대기, 보류, 다른 PC가 할 일, 필요한 비추적 파일)은 하루 마무리 때 덮어쓰고, 끝난 항목은 지운다. 보류 항목은 사용자에게 다시 묻지 않는다.

@@ -18,6 +18,8 @@
 | `token_audit.py` | 이 PC의 Claude Code 대화 기록을 읽어 토큰 소모처를 집계한다(읽기 전용, 결과는 화면과 `_work\token_audit_report.txt`). 가중치는 상대 비교용이다. 셸 명령이 `0.py`로 묶이는 표시 버그가 있다 | `python token_audit.py` |
 | `handoff_archive.py` | handoff에서 양쪽 PC의 절이 한 번씩 나온 뒤의 오래된 절을 글자 그대로 `handoff_archive\YYYY-MM.md`로 옮긴다. 하루 마무리 때 구조도 갱신 바로 전에 쓴다 | `python handoff_archive.py [--check]` (`--check` : 옮길 절만 보여 줌) |
 | `nb_number_cells.py` | 빌더가 없는 노트북(prototype, `scheme\` 교재 노트북 등)의 모든 셀 맨 위에 셀 번호를 단다(코드 `# [셀 n]`, 마크다운 `[셀 n]`, 1부터 VS Code 순서). 이미 있는 번호는 떼고 다시 매긴다. 원본 파일 형식(들여쓰기·압축·CRLF·BOM)을 그대로 다시 만들 수 있고, 번호를 떼면 내용이 원본과 같을 때만 쓴다(2026-10-30 OMEN) | `python nb_number_cells.py [--check] <노트북> ...` (`--check` : 확인만) |
+| `render_pptx.ps1` | pptx를 PowerPoint로 열어 쪽마다 PNG로 내보낸다(눈으로 확인용). 받은 파일만 닫고, 실행 전에 PowerPoint가 떠 있었으면 종료하지 않는다(2026-11-06 OMEN) | `powershell -File render_pptx.ps1 -Deck <pptx> [-Out <폴더>] [-Width 1300]` (기본 출력 `_work\deck_png`) |
+| `capture_html.py` | 이미 만든 HTML 지도·표의 첫 화면을 Edge 헤드리스로 PNG 캡처한다. 새로 그리지 않는다. 슬라이더 지도는 처음 열린 시간대가 찍힌다(2026-11-06 OMEN) | `python capture_html.py <html> ... [--out <폴더>] [--size 1400,1000]`, `--preset slider` (발표 PPT에 넣은 슬라이드 바·단추 HTML 10개). 기본 출력 `_work\html_shots` |
 
 ## `checks\` : 노트북 밖에서 계산한 보고서 숫자 확인용
 | 파일 | 보고서 숫자 |
@@ -44,6 +46,7 @@
 | `edge_turn.py` | 누적, 운행횟수, 한 대당 인원 계산과 표·지도 |
 | `edge_gu_rank.py`, `edge_rank_report.py` | 구별 순위 합, 운행횟수를 넣은 정리 페이지 |
 | `build_report.py` | 보고서 md 만들기(`python build_report.py <md 경로>`), 이어서 `md_to_pdf.py`로 PDF를 만든다 |
+| `road_congestion.py` | 간선을 표준노드링크 도로에 올려 아침 06–09시, 저녁 17–20시의 인접 혼잡 구간(승하차), 통과 인원 구간(누적), 누적 혼잡 경로(승차 위주로 쌓여 한번에 빠지는 경로)를 고른다. `--legacy`는 2026-11-05 보고서의 08시·18시 기준을 내고, `--no-seoul-id`는 구 경계로만 서울을 판정한 인접 v4·누적 v3 보고서 결과를 낸다(기본은 좌표가 서울 밖이어도 ID가 서울 코드면 포함). 기본은 최고점 뒤 검사도 한다(빠지는 인원 ÷ 최고로 쌓인 인원 50% 이상, 최고점 뒤에 먼저 내린 합 < 빠지는 인원). `--no-peak-check`는 이 검사를 빼고 누적 v4 보고서 결과를 낸다. `--map`은 `outputs\도로기준_혼잡구간_경로_지도_06-09_17-20_최고점검사.html`(`--no-peak-check`면 끝이 `_서울ID포함`인 파일, `--no-seoul-id`면 끝의 이름이 없는 파일, `--legacy`면 `도로기준_혼잡구간_경로_지도.html`, CARTO 키 필요), `--figs <폴더>`는 보고서 그림, `--tables <폴더>`는 보고서 표 조각. 위 csv 4개와 `rawfiles`의 노선별 정류소·시간대별 승하차·`[2022-05-11]NODELINKDATA.zip`·`tpss_sta_route_hturn_202204.zip`을 읽고, 간선–도로 경로를 `_work\road_paths_seoulid.pkl`(`--legacy`·`--no-seoul-id`는 `road_paths.pkl`, 각 약 30MB, 없으면 약 1분 걸려 다시 만듦), 17–20시 운행을 `_work\road_turn_17-20.pkl`에 둔다 |
 
 노트북 `01_혼잡시간대_인접_노드_정체해소.ipynb`, `02_혼잡시간대_붐비는_누적_승차&하차_경로_선별.ipynb`는 위 `outputs` CSV를 읽는다. 02의 도로 매칭은 `rawfiles\[2022-05-11]NODELINKDATA.zip`이 있어야 한다.
 
@@ -65,9 +68,31 @@
 - `biz_flow_model.py` : 부동산 잔차, 상권 지수, 변수를 하나씩 더하는 회귀, 1인당 상관의 기준선
 - `biz_flow_figs.py <그림 폴더>` : 보고서 그림 5개
 
+교재 데이터 상관 분석 보고서(`p2_bus_prot2\reports\md\p2_교재데이터_상관분석_보고서.md`, 2026-11-05)는 `p2_bus_prot2\tools\`의 두 스크립트로 다시 만들 수 있다. CSV는 만들지 않고 숫자는 화면에 출력된다. 입력은 교재 1.1, 1.3, 1.4와 `_work\prot2_mv_cache.pkl`(없으면 `mv_cache.py`)이다.
+- `scheme_corr9.py` : 상관 분석 9개와 BH 보정, 심야 도착의 도착지별 추가 확인
+- `scheme_corr9_figs.py <그림 폴더>` : `scheme_corr9.py`를 실행해 보고서 그림 6개를 만든다
+
 `checks\check_dl.py <rawfiles 경로>` : 2026-10-27 gram에서 다시 받은 도로현황조서 zip·2022년 지하철 CSV·도시철도 표준데이터의 손상·인코딩·범위 확인.
 
 `home_share_check.py`, `nb10_diag.py`는 `_work/`의 생활이동 집계 캐시를 읽는다(1.44GB를 다시 읽지 않기 위해).
+
+## `p2_teamidea\cluster27_28\tools\` : 팀 공동 목표, 군집 27·28 노선 설계 (2026-11-05 OMEN)
+입력은 `p2_teamidea\scheme_team\`과 `p2\rawfiles\`다. `--save`의 결과는 `_work\cluster*.pkl`에 저장한다. 그림과 보고서, PPT는 이 pkl을 읽는다.
+
+| 도구 | 용도 |
+|---|---|
+| `cluster27_route_search.py [--save]` | 군집 27 노선 후보, 점수, 가중치 검정, 마을버스 점유, 군집 앞 회차 민감도 |
+| `cluster27_baseline_hubs.py` | 도로망, 2022 마을버스 기준값, 허브 점수. 군집 건물은 팀 목록 CSV를 읽는다. 위 스크립트들이 불러 쓴다 |
+| `cluster27_stops.py [--save]` | 노선의 모든 정류장(기존·신규), 삭제 후보, 간격 500 m 재구성 |
+| `cluster28_route_search.py [--save]` | 군집 28 노선 후보와 같은 점수, 정류장 구성 |
+| `cluster2728_loop.py [--save]` | 두 군집을 잇는 회차 없는 원형 노선 |
+| `cluster27_figs.py <그림 폴더>` | 보고서 그림 |
+| `build_nb_cluster27.py` | `p2_teamidea\01_군집27_노선설계.ipynb` 빌드와 실행 |
+| `build_reports_cluster27_28.py` | 군집 27 정류장 재구성, 군집 28, 통합 원형 보고서 md·PDF. 이름이 v1 고정이라 내용이 바뀌면 버전을 올린 뒤 실행 |
+| `build_deck.py`, `render_deck.ps1` | 발표 PPT 빌드, PowerPoint로 슬라이드 PNG 렌더링. python-pptx는 `_work\pylib`에 둔다(프로젝트 의존성 아님) |
+| `check_team_buildings.py` | 팀 취약 건물 목록과 건물 파일의 위치 대조 |
+| `extract_cluster27_28.py` | 건물 찾기와 공통 경로, 함수. 위 스크립트들이 불러 쓴다 |
+| `cluster27_road_check.py`, `reproduce_clusters.py` | 쓰지 않는다. 지울지는 사용자 결정 대기 |
 
 ## `notebook_patches\` : 이미 노트북에 적용한 1회성 수정 기록
 노트북 10절·14~20절 셀(`nb_cells.py`)과 이후 수정(`nb_patch2~8.py`, `nb_guide.py`, `reorg_reports.py`. `nb_patch8.py`는 2026-10-28 Q4 평일 전환, `nb_patch9.py`는 2026-11-03 Q9·Q10 원자료 지표 셀). 다시 실행할 일은 없다. `nb_runner.py`가 `nb_cells.py`를 불러오므로 지우려면 함께 정리한다.

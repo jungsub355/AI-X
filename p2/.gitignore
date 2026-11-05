@@ -19,3 +19,8 @@ tools/_work/*
 
 # 노트북이 outputs/에 저장하는 지도 HTML
 **/outputs/*.html
+
+# 팀 공동 목표 자료(건물·DEM·경계 원본, 군집 결과 CSV·그림). 약 1GB라 리포에 올리지 않는다.
+# 폴더 흔적용 README.md만 올린다.
+p2_teamidea/scheme_team/*
+!p2_teamidea/scheme_team/README.md
