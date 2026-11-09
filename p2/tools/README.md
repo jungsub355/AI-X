@@ -19,6 +19,7 @@
 | `handoff_archive.py` | handoff에서 양쪽 PC의 절이 한 번씩 나온 뒤의 오래된 절을 글자 그대로 `handoff_archive\YYYY-MM.md`로 옮긴다. 하루 마무리 때 구조도 갱신 바로 전에 쓴다 | `python handoff_archive.py [--check]` (`--check` : 옮길 절만 보여 줌) |
 | `nb_number_cells.py` | 빌더가 없는 노트북(prototype, `scheme\` 교재 노트북 등)의 모든 셀 맨 위에 셀 번호를 단다(코드 `# [셀 n]`, 마크다운 `[셀 n]`, 1부터 VS Code 순서). 이미 있는 번호는 떼고 다시 매긴다. 원본 파일 형식(들여쓰기·압축·CRLF·BOM)을 그대로 다시 만들 수 있고, 번호를 떼면 내용이 원본과 같을 때만 쓴다(2026-10-30 OMEN) | `python nb_number_cells.py [--check] <노트북> ...` (`--check` : 확인만) |
 | `render_pptx.ps1` | pptx를 PowerPoint로 열어 쪽마다 PNG로 내보낸다(눈으로 확인용). 받은 파일만 닫고, 실행 전에 PowerPoint가 떠 있었으면 종료하지 않는다(2026-11-06 OMEN) | `powershell -File render_pptx.ps1 -Deck <pptx> [-Out <폴더>] [-Width 1300]` (기본 출력 `_work\deck_png`) |
+| `render_pdf.ps1` | PDF를 Windows 내장 PDF 엔진으로 쪽마다 PNG로 내보내고 쪽 수를 출력한다(설치 없음, 눈으로 확인용, 2026-11-10 OMEN) | `powershell -File render_pdf.ps1 -Pdf <pdf 절대 경로> -Out <폴더 절대 경로> [-Width 1000]` (출력 폴더의 기존 `p*.png`를 지운다) |
 | `capture_html.py` | 이미 만든 HTML 지도·표의 첫 화면을 Edge 헤드리스로 PNG 캡처한다. 새로 그리지 않는다. 슬라이더 지도는 처음 열린 시간대가 찍힌다(2026-11-06 OMEN) | `python capture_html.py <html> ... [--out <폴더>] [--size 1400,1000]`, `--preset slider` (발표 PPT에 넣은 슬라이드 바·단추 HTML 10개). 기본 출력 `_work\html_shots` |
 
 ## `checks\` : 노트북 밖에서 계산한 보고서 숫자 확인용
@@ -93,6 +94,23 @@
 | `check_team_buildings.py` | 팀 취약 건물 목록과 건물 파일의 위치 대조 |
 | `extract_cluster27_28.py` | 건물 찾기와 공통 경로, 함수. 위 스크립트들이 불러 쓴다 |
 | `cluster27_road_check.py`, `reproduce_clusters.py` | 쓰지 않는다. 지울지는 사용자 결정 대기 |
+| `cluster2728_vs_seoul.py` | 군집 모양을 서울 250 m 격자로 옮긴 특성 비교(순위 검정, BH)와 경로·공용 함수. 아래 네 도구가 불러 쓴다 |
+| `cluster2728_demand.py` | 행정동 나이대(생활인구)·상권(교재 업종), 군집 주변 정류장 승하차, 수요 규모 추정 |
+| `cluster2728_elev_elderly.py` | 주거지 한정 고도·65세 이상 비교, 특성 24개 종합 보정, 서울 분포 위치 |
+| `cluster2728_burden.py` | 접근 부담 주 가설 6개와 탐색 지표 11개, 서울 분포 위치 |
+| `cluster2728_highland_geo.py` | 앞선 p2 분석을 가져온 고지대 동 분석, 구 안 순열 검정, 수요 대비 공급 잔차, 군집 지리 특성 |
+| `build_report_compare.py` | 위 도구의 로그로 `p2_군집27_28_서울비교_통계분석_보고서_v3_유효결론_2026-11-10.md`를 만든다. 로그는 `_work\cluster2728_compare\`에서 읽는다. 있는 파일은 `--force` 없이 덮어쓰지 않고, `--out <경로>`로 다른 곳에 쓸 수 있다. 이어서 `md_to_pdf.py`로 PDF를 만든다 |
+| `summary_figs_method.py [출력 폴더]` | 총정리 보고서 부록의 검정 방법별 그림 A1, A2. 값은 서울비교 v3 결론 장의 표에서 읽는다. 기본 출력은 총정리 v3 그림 폴더 |
+| `summary_extract_dong.py` | `cluster2728_highland_geo.py`의 동별 표 구간을 그대로 실행해 `_work\cluster2728_dong_table.pkl`에 저장하고, 서울비교 v3 표와 대조한다("불일치 수 : 0"이 정상) |
+| `summary_figs_metric.py [출력 폴더]` | 총정리 보고서 부록의 지표별 그림 A3, A4. `summary_extract_dong.py`를 먼저 실행한다 |
+| `score_dev\common.py`, `stopplan.py`, `run_all.py`, `hub_split.py` | 점수식 개선과 허브 분리의 공통 입력, 정류장 설계, 평가. 캐시는 `_work\cluster2728_score_cache\`에 쓴다. `run_all.py`는 `stage0.py`가 만든 `old_results.pkl`, `members.pkl`을 읽는다 |
+| `score_dev\stage0.py` | 옛 점수 결과와 후보 구성을 캐시에 저장한다 |
+| `score_dev\map_export.py`, `map_build.py`, `map_final.py` | 허브 종류별 상위 노선을 캐시로 꺼내고(`map_export`), 대화형 지도와 그림(`map_build`), 최종 노선 그림(`map_final`)을 만든다. `map_build`, `map_final`은 보고서 그림 폴더에 덮어쓴다 |
+| `score_dev\resident_share.py` | 점수식디벨롭 v4 2–5절의 주민 이득, 신설 정류장, 기존 노선, 정류장 공유 계산. 값은 화면과 `_work\resident_share.log`에 남긴다 |
+| `score_dev\build_nb02_time_score.py`, `build_nb03_score_dev.py` | `p2_teamidea`의 02, 03 노트북 빌더. `--test`는 셀 실행만 하고, 옵션 없이 실행하면 노트북을 덮어쓴다. 지금 03 노트북의 16번 셀에는 지도용 저장(`path`, `plan`) 코드가 없어 빌더와 다르다(계산값에는 영향 없음) |
+| `score_dev\RULES.md` | 점수식 개선을 시작할 때 먼저 고정한 규칙과 사후 변경 기록 |
+
+군집 서울 비교의 로그는 위 다섯 분석 도구의 화면 출력을 `_work\cluster2728_compare\`에 저장한 것이다. 다시 만들 때 이름은 `cluster2728_vs_seoul_v2.log`(`vs_seoul`), `cluster2728_demand_v2.log`(`demand`), `cluster2728_elev_elderly_pos.log`(`elev_elderly`), `cluster2728_burden_pos.log`(`burden`), `cluster2728_highland_geo_perm.log`(`highland_geo`)다. 입력은 `scheme_team\`, `rawfiles\`, `scheme\`, `p1\rawfiles\seoul_hangjeongdong_20190403.geojson`이다. 파일 목록과 대조 기준은 `_work\README.md`에 있다.
 
 ## `notebook_patches\` : 이미 노트북에 적용한 1회성 수정 기록
 노트북 10절·14~20절 셀(`nb_cells.py`)과 이후 수정(`nb_patch2~8.py`, `nb_guide.py`, `reorg_reports.py`. `nb_patch8.py`는 2026-10-28 Q4 평일 전환, `nb_patch9.py`는 2026-11-03 Q9·Q10 원자료 지표 셀). 다시 실행할 일은 없다. `nb_runner.py`가 `nb_cells.py`를 불러오므로 지우려면 함께 정리한다.
