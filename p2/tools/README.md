@@ -115,6 +115,21 @@
 
 군집 서울 비교의 로그는 위 다섯 분석 도구의 화면 출력을 `_work\cluster2728_compare\`에 저장한 것이다. 다시 만들 때 이름은 `cluster2728_vs_seoul_v2.log`(`vs_seoul`), `cluster2728_demand_v2.log`(`demand`), `cluster2728_elev_elderly_pos.log`(`elev_elderly`), `cluster2728_burden_pos.log`(`burden`), `cluster2728_highland_geo_perm.log`(`highland_geo`)다. 입력은 `scheme_team\`, `rawfiles\`, `scheme\`, `p1\rawfiles\seoul_hangjeongdong_20190403.geojson`이다. 파일 목록과 대조 기준은 `_work\README.md`에 있다.
 
+## `p2_teamidea\cluster4_16\tools\` : 군집 4·16 다섯 지표 평가와 정류장 C015 손익 (2026-11-11 OMEN)
+`p2_군집4_16_5지표평가_보고서_v1·v2_2026-11-11`의 숫자를 낸 도구다. 아래 순서로 실행한다. 입력 그림·결과 pkl·확인 그림은 `_work\cluster4_16\`에 둔다. 입력은 팀 취약 건물 목록 `scheme_team\군집 4 취약건물.csv`, `군집 16 취약건물.csv`, `scheme_team\` 공유 자료, `rawfiles\`의 승하차·노선별 정류소, `_work\cluster2728_score_cache\ctx27.pkl`이다.
+
+| 파일 | 하는 일 |
+|---|---|
+| `prep_figs.py <군집 15·16 PDF> <군집 4 PDF>` | 팀원 보고서 PDF를 `render_pdf.ps1`로 4200 px 렌더링하고 노선도 3장을 자른다. 팀원 PDF는 리포에 없다(사용자가 올린 파일) |
+| `geo.py` | 공통 경로, 팀 건물 목록 읽기, 그림 색 점 찾기. 아래 도구가 불러 쓴다 |
+| `route16_from_fig.py` | 군집 16 안 A·B 노선도를 정류장 점으로 좌표에 맞추고 경로를 옮긴다. 길이와 정류장 누적 거리를 보고서와 대조한다 → `route16.pkl`, 확인 그림 |
+| `eval_cost.py` | 지표 4개, 운영 부담(안 A·B, 관악08 경유, C015 증분), C015 위치, 기존 승객 손실 → `eval.pkl` |
+| `score.py` | 후보끼리 min-max와 정규화 없는 가중 점수 |
+| `c015_benefit.py` | C015 경유의 주민 이득(걷는 시간·오르막), 300 m 범위, 승차·수입·회수율, 시간 수지, 506 비교 → `benefit.pkl` |
+| `c015_hourly.py` | 관악08 21867 → 21873 시간대별 재차 추정과 낮 시간만 경유할 때 → `hourly.pkl` |
+
+2026-11-11에 옮긴 뒤 다시 실행해 v2의 숫자와 같음을 확인했다. 실행 로그는 `_work\cluster4_16\*.log`다.
+
 ## `notebook_patches\` : 이미 노트북에 적용한 1회성 수정 기록
 노트북 10절·14~20절 셀(`nb_cells.py`)과 이후 수정(`nb_patch2~8.py`, `nb_guide.py`, `reorg_reports.py`. `nb_patch8.py`는 2026-10-28 Q4 평일 전환, `nb_patch9.py`는 2026-11-03 Q9·Q10 원자료 지표 셀). 다시 실행할 일은 없다. `nb_runner.py`가 `nb_cells.py`를 불러오므로 지우려면 함께 정리한다.
 

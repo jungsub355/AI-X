@@ -1,10 +1,10 @@
 # 프로젝트 폴더·파일 구조 (마지막으로 쓴 PC : DESKTOP-5FIKM03, `p2\tools\project_tree.py`)
 
-- 작성 : 2026-11-10 07:03 (KST), PC DESKTOP-5FIKM03, 사용자 jsgold
+- 작성 : 2026-11-11 02:46 (KST), PC DESKTOP-5FIKM03, 사용자 jsgold
 - 프로젝트 경로 : `D:\1_workspace\0.python\AI-X`
-- git : ## main...origin/main, HEAD `5770e4c 기존 노선 확장안 제시`
+- git : ## main...origin/main, HEAD `98acde2 군집별 비교`
 - p2 가상환경 : `p2\.venv` (Python 3.14.6)
-- 항목 수 : 추적 447, 새 파일 62, 삭제됨 0, 무시 148(무시 폴더는 1개로 셈)
+- 항목 수 : 추적 544, 새 파일 11, 삭제됨 0, 무시 154(무시 폴더는 1개로 셈)
 - 표시 : [추적] git이 추적 / [새 파일] git이 아직 모름(add하면 올라감) / [무시] .gitignore 대상 / [삭제됨] 추적 중인데 디스크에 없음
 
 ```text
@@ -343,29 +343,29 @@ AI-X/
           __pycache__/  [무시 : 캐시, 생략]
           score_dev/
             __pycache__/  [무시 : 캐시, 생략]
-            build_nb02_time_score.py  [새 파일] 29.2KB
-            build_nb03_score_dev.py  [새 파일] 18.5KB
-            common.py  [새 파일] 2.8KB
-            hub_split.py  [새 파일] 30.6KB
-            map_build.py  [새 파일] 10.5KB
-            map_export.py  [새 파일] 1.7KB
-            map_final.py  [새 파일] 2.9KB
-            resident_share.py  [새 파일] 23.1KB
-            RULES.md  [새 파일] 12.7KB
-            run_all.py  [새 파일] 34.1KB
-            stage0.py  [새 파일] 2.1KB
-            stopplan.py  [새 파일] 23.9KB
+            build_nb02_time_score.py  [추적] 29.2KB
+            build_nb03_score_dev.py  [추적] 18.5KB
+            common.py  [추적] 2.8KB
+            hub_split.py  [추적] 30.6KB
+            map_build.py  [추적] 10.5KB
+            map_export.py  [추적] 1.7KB
+            map_final.py  [추적] 2.9KB
+            resident_share.py  [추적] 23.1KB
+            RULES.md  [추적] 12.7KB
+            run_all.py  [추적] 34.1KB
+            stage0.py  [추적] 2.1KB
+            stopplan.py  [추적] 23.9KB
           build_deck.py  [추적] 31.1KB
           build_nb_cluster27.py  [추적] 10.3KB
-          build_report_compare.py  [새 파일] 58.9KB
+          build_report_compare.py  [추적] 58.9KB
           build_reports_cluster27_28.py  [추적] 30.0KB
           check_team_buildings.py  [추적] 6.3KB
-          cluster2728_burden.py  [새 파일] 10.8KB
-          cluster2728_demand.py  [새 파일] 11.0KB
-          cluster2728_elev_elderly.py  [새 파일] 7.4KB
-          cluster2728_highland_geo.py  [새 파일] 21.0KB
+          cluster2728_burden.py  [추적] 10.8KB
+          cluster2728_demand.py  [추적] 11.0KB
+          cluster2728_elev_elderly.py  [추적] 7.4KB
+          cluster2728_highland_geo.py  [추적] 21.0KB
           cluster2728_loop.py  [추적] 8.1KB
-          cluster2728_vs_seoul.py  [새 파일] 19.6KB
+          cluster2728_vs_seoul.py  [추적] 19.6KB
           cluster27_baseline_hubs.py  [추적] 21.0KB
           cluster27_figs.py  [추적] 28.4KB
           cluster27_road_check.py  [추적] 7.5KB
@@ -375,33 +375,43 @@ AI-X/
           extract_cluster27_28.py  [추적] 19.9KB
           render_deck.ps1  [추적] 784B
           reproduce_clusters.py  [추적] 12.8KB
-          summary_extract_dong.py  [새 파일] 2.9KB
-          summary_figs_method.py  [새 파일] 8.0KB
-          summary_figs_metric.py  [새 파일] 6.2KB
+          summary_extract_dong.py  [추적] 2.9KB
+          summary_figs_method.py  [추적] 8.0KB
+          summary_figs_metric.py  [추적] 6.2KB
+      cluster4_16/
+        tools/
+          __pycache__/  [무시 : 캐시, 생략]
+          c015_benefit.py  [새 파일] 8.5KB
+          c015_hourly.py  [새 파일] 2.3KB
+          eval_cost.py  [새 파일] 14.2KB
+          geo.py  [새 파일] 2.7KB
+          prep_figs.py  [새 파일] 1.9KB
+          route16_from_fig.py  [새 파일] 8.0KB
+          score.py  [새 파일] 2.2KB
       reports/
         images/
           p2_군집27_28_점수식디벨롭_허브분리_보고서_v1_2026-11-10/
-            fig1_cluster27_main.png  [새 파일] 300.3KB
-            fig2_cluster27_turn.png  [새 파일] 275.7KB
-            fig3_cluster28_free.png  [새 파일] 305.5KB
-            fig4_cluster28_tiers.png  [새 파일] 360.6KB
+            fig1_cluster27_main.png  [추적] 300.3KB
+            fig2_cluster27_turn.png  [추적] 275.7KB
+            fig3_cluster28_free.png  [추적] 305.5KB
+            fig4_cluster28_tiers.png  [추적] 360.6KB
           p2_군집27_28_점수식디벨롭_허브분리_보고서_v2_최종선정_2026-11-10/
-            fig1_cluster27_final.png  [새 파일] 323.0KB
-            fig2_cluster28_final.png  [새 파일] 345.9KB
+            fig1_cluster27_final.png  [추적] 323.0KB
+            fig2_cluster28_final.png  [추적] 345.9KB
           p2_군집27_28_점수식디벨롭_허브분리_보고서_v3_최종선정_2026-11-10/
-            fig1_cluster27_final.png  [새 파일] 323.0KB
-            fig2_cluster28_final.png  [새 파일] 345.9KB
+            fig1_cluster27_final.png  [추적] 323.0KB
+            fig2_cluster28_final.png  [추적] 345.9KB
           p2_군집27_28_점수식디벨롭_허브분리_보고서_v4_주민이득_신설정류장_2026-11-10/
-            fig1_cluster27_final.png  [새 파일] 323.0KB
-            fig2_cluster28_final.png  [새 파일] 345.9KB
+            fig1_cluster27_final.png  [추적] 323.0KB
+            fig2_cluster28_final.png  [추적] 345.9KB
           p2_군집27_28_총정리_보고서_v2_2026-11-10/
-            figA1_rho_forest.png  [새 파일] 215.1KB
-            figA2_median_dumbbell.png  [새 파일] 208.6KB
+            figA1_rho_forest.png  [추적] 215.1KB
+            figA2_median_dumbbell.png  [추적] 208.6KB
           p2_군집27_28_총정리_보고서_v3_지표별그림_2026-11-10/
-            figA1_rho_forest.png  [새 파일] 215.1KB
-            figA2_median_dumbbell.png  [새 파일] 208.6KB
-            figA3_metrics_1to5.png  [새 파일] 471.7KB
-            figA4_metrics_6to10.png  [새 파일] 484.2KB
+            figA1_rho_forest.png  [추적] 215.1KB
+            figA2_median_dumbbell.png  [추적] 208.6KB
+            figA3_metrics_1to5.png  [추적] 471.7KB
+            figA4_metrics_6to10.png  [추적] 484.2KB
           p2_군집27_28_통합원형노선_보고서_v1_2026-11-05/
             fig1_loop.png  [추적] 491.6KB
             fig2_first_map.png  [추적] 745.4KB
@@ -449,42 +459,84 @@ AI-X/
             fig7_stability.png  [추적] 30.9KB
             fig8_stops_map.png  [추적] 388.3KB
             fig9_stops_strip.png  [추적] 106.9KB
+          p2_팀TOP10_유형분석_보고서_v1_2026-11-10/
+            fig1_score_share.png  [추적] 135.4KB
+            fig2_type_map.png  [추적] 111.2KB
+            fig3_effect.png  [추적] 80.5KB
+          p2_팀TOP10_유형분석_보고서_v2_2026-11-10/
+            fig1_test_scale.png  [추적] 121.2KB
+            fig2_population.png  [추적] 53.7KB
+            fig3_effect_by_type.png  [추적] 102.4KB
+          p2_팀TOP10_유형분석_보고서_v3_2026-11-10/
+            fig1_test_scale.png  [추적] 120.7KB
+            fig2_population.png  [추적] 53.7KB
+            fig3_effect_by_type.png  [추적] 102.4KB
+          p2_팀TOP10_유형분석_보고서_v4_2026-11-10/
+            fig1_test_scale.png  [추적] 120.7KB
+            fig2_band.png  [추적] 74.9KB
+            fig3_weekend.png  [추적] 53.5KB
+            fig4_population.png  [추적] 53.1KB
+            fig5_type_flow.png  [추적] 84.9KB
+            fig6_effect_by_type.png  [추적] 102.4KB
+            fig7_revenue.png  [추적] 92.5KB
+          p2_팀TOP10_유형분석_보고서_v5_2026-11-10/
+            fig1_test_scale.png  [추적] 120.7KB
+            fig2_band.png  [추적] 74.9KB
+            fig3_weekend.png  [추적] 53.5KB
+            fig4_population.png  [추적] 53.1KB
+            fig5_type_flow.png  [추적] 84.9KB
+            fig6_effect_by_type.png  [추적] 102.4KB
+            fig7_revenue.png  [추적] 92.5KB
         md/
-          p2_군집27_28_노선건물변화조사_보고서_v1_2026-11-10.md  [새 파일] 11.1KB
-          p2_군집27_28_서울비교_통계분석_보고서_v1_2026-11-10.md  [새 파일] 94.2KB
-          p2_군집27_28_서울비교_통계분석_보고서_v2_고지대지리_2026-11-10.md  [새 파일] 135.8KB
-          p2_군집27_28_서울비교_통계분석_보고서_v3_유효결론_2026-11-10.md  [새 파일] 148.1KB
-          p2_군집27_28_점수식디벨롭_허브분리_보고서_v1_2026-11-10.md  [새 파일] 18.1KB
-          p2_군집27_28_점수식디벨롭_허브분리_보고서_v2_최종선정_2026-11-10.md  [새 파일] 16.0KB
-          p2_군집27_28_점수식디벨롭_허브분리_보고서_v3_최종선정_2026-11-10.md  [새 파일] 16.2KB
-          p2_군집27_28_점수식디벨롭_허브분리_보고서_v4_주민이득_신설정류장_2026-11-10.md  [새 파일] 35.7KB
-          p2_군집27_28_총정리_보고서_v1_2026-11-10.md  [새 파일] 46.8KB
-          p2_군집27_28_총정리_보고서_v2_2026-11-10.md  [새 파일] 36.6KB
-          p2_군집27_28_총정리_보고서_v3_지표별그림_2026-11-10.md  [새 파일] 37.6KB
+          p2_군집27_28_노선건물변화조사_보고서_v1_2026-11-10.md  [추적] 11.1KB
+          p2_군집27_28_서울비교_통계분석_보고서_v1_2026-11-10.md  [추적] 94.2KB
+          p2_군집27_28_서울비교_통계분석_보고서_v2_고지대지리_2026-11-10.md  [추적] 135.8KB
+          p2_군집27_28_서울비교_통계분석_보고서_v3_유효결론_2026-11-10.md  [추적] 148.1KB
+          p2_군집27_28_점수식디벨롭_허브분리_보고서_v1_2026-11-10.md  [추적] 18.1KB
+          p2_군집27_28_점수식디벨롭_허브분리_보고서_v2_최종선정_2026-11-10.md  [추적] 16.0KB
+          p2_군집27_28_점수식디벨롭_허브분리_보고서_v3_최종선정_2026-11-10.md  [추적] 16.2KB
+          p2_군집27_28_점수식디벨롭_허브분리_보고서_v4_주민이득_신설정류장_2026-11-10.md  [추적] 35.7KB
+          p2_군집27_28_총정리_보고서_v1_2026-11-10.md  [추적] 46.8KB
+          p2_군집27_28_총정리_보고서_v2_2026-11-10.md  [추적] 36.6KB
+          p2_군집27_28_총정리_보고서_v3_지표별그림_2026-11-10.md  [추적] 37.6KB
           p2_군집27_28_통합원형노선_보고서_v1_2026-11-05.md  [추적] 11.1KB
           p2_군집27_마을버스노선설계_보고서_v1_2026-11-05.md  [추적] 17.4KB
           p2_군집27_마을버스노선설계_보고서_v2_팀건물목록_2026-11-05.md  [추적] 29.2KB
           p2_군집27_마을버스노선설계_보고서_v3_정류장상세_2026-11-05.md  [추적] 41.6KB
           p2_군집27_정류장재구성_보고서_v1_2026-11-05.md  [추적] 10.0KB
           p2_군집28_마을버스노선설계_보고서_v1_2026-11-05.md  [추적] 9.1KB
+          p2_군집4_16_5지표평가_보고서_v1_2026-11-11.md  [새 파일] 17.1KB
+          p2_군집4_16_5지표평가_보고서_v2_2026-11-11.md  [새 파일] 19.5KB
+          p2_팀TOP10_유형분석_보고서_v1_2026-11-10.md  [추적] 27.7KB
+          p2_팀TOP10_유형분석_보고서_v2_2026-11-10.md  [추적] 71.6KB
+          p2_팀TOP10_유형분석_보고서_v3_2026-11-10.md  [추적] 61.1KB
+          p2_팀TOP10_유형분석_보고서_v4_2026-11-10.md  [추적] 38.7KB
+          p2_팀TOP10_유형분석_보고서_v5_2026-11-10.md  [추적] 31.6KB
         pdf/
-          p2_군집27_28_노선건물변화조사_보고서_v1_2026-11-10.pdf  [새 파일] 189.9KB
-          p2_군집27_28_서울비교_통계분석_보고서_v1_2026-11-10.pdf  [새 파일] 2.3MB
-          p2_군집27_28_서울비교_통계분석_보고서_v2_고지대지리_2026-11-10.pdf  [새 파일] 3.2MB
-          p2_군집27_28_서울비교_통계분석_보고서_v3_유효결론_2026-11-10.pdf  [새 파일] 3.4MB
-          p2_군집27_28_점수식디벨롭_허브분리_보고서_v1_2026-11-10.pdf  [새 파일] 1.3MB
-          p2_군집27_28_점수식디벨롭_허브분리_보고서_v2_최종선정_2026-11-10.pdf  [새 파일] 784.2KB
-          p2_군집27_28_점수식디벨롭_허브분리_보고서_v3_최종선정_2026-11-10.pdf  [새 파일] 785.5KB
-          p2_군집27_28_점수식디벨롭_허브분리_보고서_v4_주민이득_신설정류장_2026-11-10.pdf  [새 파일] 1.1MB
-          p2_군집27_28_총정리_보고서_v1_2026-11-10.pdf  [새 파일] 1.1MB
-          p2_군집27_28_총정리_보고서_v2_2026-11-10.pdf  [새 파일] 1.4MB
-          p2_군집27_28_총정리_보고서_v3_지표별그림_2026-11-10.pdf  [새 파일] 2.2MB
+          p2_군집27_28_노선건물변화조사_보고서_v1_2026-11-10.pdf  [추적] 189.9KB
+          p2_군집27_28_서울비교_통계분석_보고서_v1_2026-11-10.pdf  [추적] 2.3MB
+          p2_군집27_28_서울비교_통계분석_보고서_v2_고지대지리_2026-11-10.pdf  [추적] 3.2MB
+          p2_군집27_28_서울비교_통계분석_보고서_v3_유효결론_2026-11-10.pdf  [추적] 3.4MB
+          p2_군집27_28_점수식디벨롭_허브분리_보고서_v1_2026-11-10.pdf  [추적] 1.3MB
+          p2_군집27_28_점수식디벨롭_허브분리_보고서_v2_최종선정_2026-11-10.pdf  [추적] 784.2KB
+          p2_군집27_28_점수식디벨롭_허브분리_보고서_v3_최종선정_2026-11-10.pdf  [추적] 785.5KB
+          p2_군집27_28_점수식디벨롭_허브분리_보고서_v4_주민이득_신설정류장_2026-11-10.pdf  [추적] 1.1MB
+          p2_군집27_28_총정리_보고서_v1_2026-11-10.pdf  [추적] 1.1MB
+          p2_군집27_28_총정리_보고서_v2_2026-11-10.pdf  [추적] 1.4MB
+          p2_군집27_28_총정리_보고서_v3_지표별그림_2026-11-10.pdf  [추적] 2.2MB
           p2_군집27_28_통합원형노선_보고서_v1_2026-11-05.pdf  [추적] 2.0MB
           p2_군집27_마을버스노선설계_보고서_v1_2026-11-05.pdf  [추적] 1.1MB
           p2_군집27_마을버스노선설계_보고서_v2_팀건물목록_2026-11-05.pdf  [추적] 1.2MB
           p2_군집27_마을버스노선설계_보고서_v3_정류장상세_2026-11-05.pdf  [추적] 2.4MB
           p2_군집27_정류장재구성_보고서_v1_2026-11-05.pdf  [추적] 1.1MB
           p2_군집28_마을버스노선설계_보고서_v1_2026-11-05.pdf  [추적] 1.1MB
+          p2_군집4_16_5지표평가_보고서_v1_2026-11-11.pdf  [새 파일] 310.5KB
+          p2_군집4_16_5지표평가_보고서_v2_2026-11-11.pdf  [새 파일] 320.8KB
+          p2_팀TOP10_유형분석_보고서_v1_2026-11-10.pdf  [추적] 609.2KB
+          p2_팀TOP10_유형분석_보고서_v2_2026-11-10.pdf  [추적] 1013.2KB
+          p2_팀TOP10_유형분석_보고서_v3_2026-11-10.pdf  [추적] 970.6KB
+          p2_팀TOP10_유형분석_보고서_v4_2026-11-10.pdf  [추적] 1.0MB
+          p2_팀TOP10_유형분석_보고서_v5_2026-11-10.pdf  [추적] 965.0KB
         ppt/
           p2_군집27_28_노선설계_발표_v1_2026-11-05_images/
             baseline.png  [추적] 77.7KB
@@ -515,7 +567,7 @@ AI-X/
             strip27.png  [추적] 99.3KB
           p2_군집27_28_노선설계_발표_v1_2026-11-05.pptx  [추적] 1.8MB
           p2_군집27_28_노선설계_발표_v2_2026-11-05.pptx  [추적] 1.8MB
-          p2_군집27_28_총정리_보고서_v1_2026-11-10.pptx  [새 파일] 819.6KB
+          p2_군집27_28_총정리_보고서_v1_2026-11-10.pptx  [추적] 819.6KB
       scheme_team/
         데이터(공유용)/  [무시 폴더 : 파일 23개, 970.9MB]
         04_dbscan_all_clusters.png  [무시] 444.8KB
@@ -526,13 +578,15 @@ AI-X/
         10_top10_score_components.png  [무시] 175.9KB
         11_top10_priority_map.png  [무시] 387.5KB
         all_cluster_locations_202204.csv  [무시] 4.4KB
-        README.md  [추적] 3.0KB
+        README.md  [추적] 3.3KB
         weight.jpg  [무시] 256.3KB
+        군집 16 취약건물.csv  [무시] 8.8KB — 사용자가 넣은 팀 자료(받은 스크립트 없음), 군집 16(윤상혁) 취약 건물 71개, 9,060 bytes, 2026-11-11
+        군집 4 취약건물.csv  [무시] 18.5KB — 사용자가 넣은 팀 자료(받은 스크립트 없음), 군집 4(김시은) 취약 건물 151개, 18,972 bytes, 2026-11-11
         군집27 취약건물.csv  [무시] 1.2KB
         군집28 취약건물.csv  [무시] 8.7KB
       01_군집27_노선설계.ipynb  [추적] 1.4MB
       02_군집27_28_시간기준점수.ipynb  [추적] 52.2KB
-      03_군집27_28_점수식디벨롭.ipynb  [새 파일] 104.7KB
+      03_군집27_28_점수식디벨롭.ipynb  [추적] 104.7KB
     rawfiles/
       dem/
         (B080)공개DEM_37607_img_2025.zip  [무시] 284.5KB
@@ -645,12 +699,15 @@ AI-X/
         biz_flow/  [무시 폴더 : 파일 3개, 4.9KB]
         cluster2728_compare/  [무시 폴더 : 파일 8개, 197.3KB]
         cluster2728_score_cache/  [무시 폴더 : 파일 11개, 193.3MB]
+        cluster4_16/  [무시 폴더 : 파일 42개, 49.1MB]
         deck_png/  [무시 폴더 : 파일 15개, 2.2MB]
         edge_capture_profile/  [무시 폴더 : 파일 328개, 24.1MB]
         kernels/  [무시 폴더 : 파일 1개, 180B]
         mplconfig/  [무시 폴더 : 파일 1개, 151.4KB]
         nb_out/  [무시 폴더 : 파일 9개, 32.3MB]
         pdf_biz_flow_v1/  [무시 폴더 : 파일 268개, 11.6MB]
+        pdf_c4_16_v1_2026-11-11/  [무시 폴더 : 파일 272개, 22.2MB]
+        pdf_c4_16_v2_2026-11-11/  [무시 폴더 : 파일 250개, 11.2MB]
         pdf_check/  [무시 폴더 : 파일 246개, 22.3MB]
         pdf_hub_split_2026-11-10/  [무시 폴더 : 파일 274개, 23.2MB]
         pdf_hub_split_v2_2026-11-10/  [무시 폴더 : 파일 250개, 22.6MB]
@@ -684,7 +741,7 @@ AI-X/
         page_OA-14991.html  [무시] 120.5KB
         project_tree_2026-10-28.md  [무시] 11.8KB
         prot2_mv_cache.pkl  [무시] 101.6MB
-        README.md  [추적] 7.7KB
+        README.md  [추적] 8.5KB
         resident_share.log  [무시] 29.8KB
         road_paths.pkl  [무시] 28.2MB
         road_paths_seoulid.pkl  [무시] 27.9MB
@@ -722,19 +779,21 @@ AI-X/
         nb_patch8.py  [추적] 4.0KB
         nb_patch9.py  [추적] 4.9KB
         reorg_reports.py  [추적] 1.7KB
+      build_report_page.py  [추적] 8.6KB
       capture_html.py  [추적] 3.5KB
       compare_tree.py  [추적] 4.3KB
       compare_tree_full.py  [추적] 6.2KB
       fetch_data.py  [추적] 4.6KB
       fetch_road_ratio.py  [추적] 5.6KB
       handoff_archive.py  [추적] 3.3KB
-      md_to_pdf.py  [추적] 10.2KB
+      md_to_pdf.py  [추적] 14.8KB
       nb_number_cells.py  [추적] 3.9KB
       nb_runner.py  [추적] 5.1KB
       project_tree.py  [추적] 5.3KB
-      README.md  [추적] 20.5KB
-      render_pdf.ps1  [새 파일] 2.4KB
+      README.md  [추적] 23.4KB
+      render_pdf.ps1  [추적] 2.4KB
       render_pptx.ps1  [추적] 1.4KB
+      team_top10_figs.py  [추적] 17.0KB
       token_audit.py  [추적] 17.8KB
       xlsx_peek.py  [추적] 2.5KB
     .env  [무시] 60B
@@ -742,8 +801,8 @@ AI-X/
     pyproject.toml  [추적] 391B
     uv.lock  [추적] 294.8KB
   .gitignore  [추적] 792B
-  2026-10-26_p2_handoff_Omen16.md  [추적] 199.1KB
+  2026-10-26_p2_handoff_Omen16.md  [추적] 224.5KB
   CLAUDE.md  [추적] 8.6KB
-  project_tree.md  [추적] 40.6KB
+  project_tree.md  [추적] 41.4KB
   README.md  [추적] 6B
 ```
