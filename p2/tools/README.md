@@ -7,7 +7,9 @@
 ## 바로 아래 : 계속 쓸 도구
 | 파일 | 하는 일 | 사용법 |
 |---|---|---|
-| `md_to_pdf.py` | 보고서 md → HTML → PDF(Edge headless 인쇄). 표준 라이브러리만 사용 | `python md_to_pdf.py <md 파일> <출력 폴더>` (출력 폴더에 같은 이름의 .html, .pdf). 새 판은 기존 파일을 덮어쓰지 않고 `reports\pdf\이름_vN_날짜.pdf`로 저장하고, 같은 시점의 md를 `reports\md\이름_vN_날짜.md`로 복사해 둔다 |
+| `md_to_pdf.py` | 보고서 md → HTML → PDF(Edge headless 인쇄). 표준 라이브러리만 사용 | `python md_to_pdf.py <md 파일> <출력 폴더> [--theme report]` (출력 폴더에 같은 이름의 .html, .pdf. `--theme report`는 아래 설명). 새 판은 기존 파일을 덮어쓰지 않고 `reports\pdf\이름_vN_날짜.pdf`로 저장하고, 같은 시점의 md를 `reports\md\이름_vN_날짜.md`로 복사해 둔다 |
+| `build_report_page.py` | 보고서 md → 그림을 data URI로 넣은 HTML 한 장, 변환 전후 숫자 순서 대조. 클라우드 세션(휴대폰)에서 보겠다는 요청이 있을 때만 Artifact 게시용으로 쓴다(2026-11-10 OMEN) | `python build_report_page.py <md> <출력 html> [제목]` (출력은 scratchpad에 둔다) |
+| `team_top10_figs.py` | 팀 TOP 10 유형 분석 보고서 v4·v5의 그림 7개(검정 단위별 상관, 구간별 300 m 밖 비율, 주말 ÷ 평일, 300 m 인구, 유형 결정 흐름, 개선 전후, 운송원가 회수율)와 수익성 계산값 출력(2026-11-10 OMEN) | `python team_top10_figs.py <그림 폴더>` |
 | `nb_runner.py` | `01_정류장_유동량_지도.ipynb`를 처음부터 실행해 셀별 출력·오류를 로그로 남긴다. 노트북 파일에는 출력을 저장하지 않는다 | `python nb_runner.py --as-is` (로그 `_work/nb_run.log`, 지도 `_work/nb_out/`) |
 | `fetch_data.py` | 공공데이터 내려받기(서울 열린데이터광장 OA-12914 2022년 지하철, OA-14991 2022년 상반기 행정동 생활인구, 국토교통부 2022년말 도로현황조서, 공공데이터포털 표준데이터). HTTPS 인증서 검증, 최종 호스트 출력 | `python fetch_data.py subway2022 <저장 경로>`, `people2022h1 <저장 경로>` 등 (파일 맨 위 설명) |
 | `xlsx_peek.py` | zip 안의 xlsx 시트를 openpyxl 없이 읽어 앞부분을 보여 준다 | `python xlsx_peek.py <zip> <파일 이름 일부> [행 수]` |
@@ -57,6 +59,7 @@
 - `build_nb.py`·`build_nb02.py --build`는 실행한 파이썬(p2 `.venv`)으로 커널을 띄우고(`_work\kernels\aixp2`), 셀 오류가 나면 노트북을 저장하지 않고(기존 파일 유지) 종료 코드 1로 끝난다. `build_nb02.py --test`도 오류면 종료 코드 1이다(`build_nb02.py --build`는 2026-10-29에 바꿈).
 - 보고서 그림·수치 : `p2_bus_prot2\tools\report_figs.py <그림 폴더>` (01·02 셀을 실행해 그림 130dpi와 표 `facts.txt`를 뽑는다. 보고서 그림 폴더 `reports\images\<보고서 이름>\`에는 필요한 것만 골라 복사한다)
 - `md_to_pdf.py`는 2026-10-29부터 한 줄짜리 그림 `![캡션](md 기준 상대 경로)`을 넣고, PDF가 생길 때까지 최대 60초 기다리며, 상대 경로 입력도 받는다.
+- `md_to_pdf.py --theme report`(2026-11-10 OMEN) : 보고서용 템플릿. 남색 표지 띠, 번호를 강조한 절 제목, 남색 머리 표와 줄무늬 행, 쪽 번호, 인용 상자 종류(`**한눈에` 남색, `**핵심` 주황, `**결론`·`**공통 결론` 초록, `**주의` 노랑)를 쓴다. `==글자==`는 형광 표시다. 옵션이 없으면 예전 모양 그대로 만든다. 첫 사용 : `p2_팀TOP10_유형분석_보고서_v4_2026-11-10`.
 - 빌드 뒤 확인 : `p2_bus_prot2\tools\verify_nb.py` (두 노트북이 셀 정의와 같은지, 오류·그림·검정 셀 위치, `~` 문단), `p2_bus_prot2\tools\render_figs.py <01|02> <출력 폴더>` (셀을 실행하며 그림을 PNG로 저장해 눈으로 확인. 노트북 파일은 만들지 않음)
 - 통계 검정·그림 도구(`supply_test`, `group_test`, `plot_test`, `plot_test_summary`, Holm 보정)는 `cells_code.py`의 `'stat_helpers'` 셀 하나에 있다. `build_nb02.py`도 이 셀을 그대로 불러 02 노트북에 넣으므로, 고칠 때는 이곳만 고치고 두 노트북을 모두 다시 빌드한다(2026-10-29).
 - 주제 4 업무지구는 두 버전(A : 업무 지수 > 서울 전체, B : prototype Q5 출퇴근 지수 > 0)을 모두 계산한다. 종합에 넣는 버전은 셀 `t4`의 `WORK_VERSION`.

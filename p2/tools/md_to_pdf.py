@@ -1,8 +1,10 @@
 """보고서 md → HTML → PDF (Edge headless 인쇄). 표준 라이브러리만 쓴다.
 
-사용 : python md_to_pdf.py <입력 md> <출력 폴더>
-이 보고서에 쓰인 문법(제목, 문단, 중첩 목록, 표, 인용 상자, 굵게, 인라인 코드, 링크, 한 줄짜리 그림 `![캡션](경로)`)만 처리한다.
+사용 : python md_to_pdf.py <입력 md> <출력 폴더> [--theme report]
+이 보고서에 쓰인 문법(제목, 문단, 중첩 목록, 표, 인용 상자, 굵게, 형광 `==글자==`, 인라인 코드, 링크, 한 줄짜리 그림 `![캡션](경로)`)만 처리한다.
 그림 경로는 md 파일 위치 기준 상대 경로다(2026-10-29 gram에서 그림과 PDF 생성 대기를 더함).
+--theme report (2026-11-10 OMEN) : 표지 띠, 번호 강조 제목, 남색 머리 표, 쪽 번호, 인용 상자 종류(**한눈에 / **핵심 / **결론·**공통 결론 / **주의)를 쓴다.
+옵션이 없으면 예전 모양 그대로 만든다(이전 보고서를 같은 모양으로 다시 만들 수 있게).
 """
 import html
 import re
@@ -52,6 +54,53 @@ figure img { max-width: 100%; max-height: 225mm; }
 figcaption { font-size: 8pt; color: #6b7280; margin-top: 3px; }
 """
 
+THEME = None             # main에서 --theme 값을 넣는다
+
+# 보고서용 템플릿 : 남색 표지 띠, 왼쪽 막대 제목, 남색 머리 표와 줄무늬 행, 종류별 인용 상자, 쪽 번호
+REPORT_CSS = """
+@page { size: A4; margin: 15mm 15mm 17mm 15mm;
+  @bottom-center { content: counter(page) " / " counter(pages); font-family: 'Malgun Gothic', sans-serif; font-size: 7.6pt; color: #8a94a6; } }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
+body { font-family: 'Malgun Gothic', sans-serif; font-size: 9.5pt; line-height: 1.68; color: #1b2430; margin: 0; word-break: keep-all; }
+header.cover { background: #16324f; color: #fff; padding: 18px 22px 15px; border-radius: 6px; margin: 0 0 16px; }
+header.cover h1 { font-size: 21pt; line-height: 1.3; margin: 0 0 6px; color: #fff; letter-spacing: -0.4px; }
+header.cover .subtitle { font-size: 11pt; font-weight: 700; color: #cfe0f5; margin: 0 0 10px; }
+header.cover .meta { font-size: 8.3pt; color: #a9bfd8; margin: 0; padding: 0; border: 0; }
+h2 { font-size: 14.5pt; color: #16324f; margin: 22px 0 10px; padding: 6px 12px; border-left: 6px solid #2a78d6;
+     background: #eaf2fc; border-radius: 0 4px 4px 0; break-after: avoid; }
+h2 .num { color: #2a78d6; margin-right: 9px; }
+h3 { font-size: 11pt; line-height: 1.45; color: #16324f; margin: 16px 0 7px; padding-bottom: 4px; border-bottom: 1.5px solid #dfe4ec; break-after: avoid; }
+h3 .num { color: #d9541e; margin-right: 7px; }
+p { margin: 6px 0; }
+strong { color: #0f2a45; }
+mark { background: #ffe58a; color: inherit; padding: 0 2px; border-radius: 2px; }
+ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+li { margin: 3px 0; }
+li::marker { color: #2a78d6; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 8.6pt; line-height: 1.5; }
+thead th { background: #16324f; color: #fff; font-weight: 700; text-align: left; padding: 6px 8px; border: 0; }
+td { padding: 5px 8px; border-bottom: 1px solid #dfe4ec; vertical-align: top; overflow-wrap: anywhere; }
+tbody tr:nth-child(even) td { background: #f6f8fb; }
+td:first-child { font-weight: 700; color: #16324f; }
+td.r, th.r { text-align: right; }
+td.r { white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+code { font-family: Consolas, 'Malgun Gothic', monospace; background: #eef1f5; padding: 0 3px; border-radius: 3px; font-size: 0.88em; color: #374151; }
+blockquote { margin: 10px 0 12px; padding: 9px 14px; border-radius: 0 5px 5px 0; break-inside: avoid; }
+blockquote p:first-child { margin-top: 0; }
+blockquote p:last-child, blockquote ul:last-child { margin-bottom: 0; }
+blockquote.summary { background: #eef4fb; border-left: 6px solid #16324f; }
+blockquote.key { background: #fdf0e9; border-left: 6px solid #d9541e; }
+blockquote.concl { background: #ecf6f0; border-left: 6px solid #1b8a5a; }
+blockquote.warn { background: #fff7ed; border-left: 6px solid #f59e0b; }
+blockquote.note { background: #f3f5f8; border-left: 6px solid #9aa5b4; }
+.source { font-size: 7.8pt; color: #7a8699; margin-top: 6px; }
+.pb { break-after: page; height: 0; }
+figure { margin: 10px 0 14px; padding: 8px 8px 6px; border: 1px solid #dfe4ec; border-radius: 6px; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; max-height: 210mm; }
+figcaption { font-size: 7.9pt; color: #5b6576; margin-top: 5px; text-align: left; line-height: 1.5; }
+"""
+
 
 def inline(text):
     codes = []
@@ -63,6 +112,7 @@ def inline(text):
     s = re.sub(r'`([^`]*)`', keep, text)
     s = html.escape(s, quote=False)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+    s = re.sub(r'==(.+?)==', r'<mark>\1</mark>', s)          # 형광 표시(예전 보고서에는 쓰이지 않음)
     s = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', s)          # 링크는 글자만 남긴다(목차 앵커)
     return re.sub('\x00(\\d+)\x00', lambda m: codes[int(m.group(1))], s)
 
@@ -151,6 +201,8 @@ def convert(lines, top=True):
                 block.append(re.sub(r'^>\s?', '', lines[i])); i += 1
             first = next((b for b in block if b.strip()), '')
             cls = 'summary' if first.startswith('**한눈에') else 'warn' if first.startswith('**주의') else 'note'
+            if THEME == 'report' and cls == 'note':
+                cls = 'key' if first.startswith('**핵심') else 'concl' if first.startswith(('**결론', '**공통 결론')) else 'note'
             out.append(f'<blockquote class="{cls}">{convert(block, top=False)}</blockquote>')
             in_header = False
             continue
@@ -187,14 +239,26 @@ def convert(lines, top=True):
 
 
 def main():
-    global MD_DIR
-    md, out_dir = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()   # 상대 경로도 받는다(as_uri는 절대 경로만)
+    global MD_DIR, THEME
+    args = sys.argv[1:]
+    if '--theme' in args:
+        k = args.index('--theme')
+        THEME = args[k + 1]
+        del args[k:k + 2]
+    md, out_dir = Path(args[0]).resolve(), Path(args[1]).resolve()   # 상대 경로도 받는다(as_uri는 절대 경로만)
     MD_DIR = md.parent
     out_dir.mkdir(parents=True, exist_ok=True)
     lines = md.read_text(encoding='utf-8').splitlines()
     title = lines[0].lstrip('# ').strip()
+    body, css = convert(lines), CSS
+    if THEME == 'report':
+        css = REPORT_CSS
+        body = re.sub(r'(<h1>.*?</h1>\s*(?:<p class="subtitle">.*?</p>\s*)?<p class="meta">.*?</p>)',
+                      r'<header class="cover">\1</header>', body, count=1, flags=re.S)
+        body = re.sub(r'<h2>(\d+)\.\s*', r'<h2><span class="num">\1</span>', body)
+        body = re.sub(r'<h3>(\d+\.\d+)\s+', r'<h3><span class="num">\1</span>', body)
     page = (f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>{html.escape(title)}</title>'
-            f'<style>{CSS}</style></head><body>{convert(lines)}</body></html>')
+            f'<style>{css}</style></head><body>{body}</body></html>')
     html_path, pdf_path = out_dir / f'{md.stem}.html', out_dir / f'{md.stem}.pdf'
     html_path.write_text(page, encoding='utf-8')
     print('HTML :', html_path)
