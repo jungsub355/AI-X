@@ -1,14 +1,20 @@
 # 프로젝트 폴더·파일 구조 (마지막으로 쓴 PC : DESKTOP-5FIKM03, `p2\tools\project_tree.py`)
 
-- 작성 : 2026-11-11 02:46 (KST), PC DESKTOP-5FIKM03, 사용자 jsgold
+- 작성 : 2026-11-16 07:21 (KST), PC DESKTOP-5FIKM03, 사용자 jsgold
 - 프로젝트 경로 : `D:\1_workspace\0.python\AI-X`
-- git : ## main...origin/main, HEAD `98acde2 군집별 비교`
+- git : ## main...origin/main, HEAD `cfcae16 군집4, 16 비교`
 - p2 가상환경 : `p2\.venv` (Python 3.14.6)
-- 항목 수 : 추적 544, 새 파일 11, 삭제됨 0, 무시 154(무시 폴더는 1개로 셈)
+- 항목 수 : 추적 555, 새 파일 274, 삭제됨 0, 무시 167(무시 폴더는 1개로 셈)
 - 표시 : [추적] git이 추적 / [새 파일] git이 아직 모름(add하면 올라감) / [무시] .gitignore 대상 / [삭제됨] 추적 중인데 디스크에 없음
 
 ```text
 AI-X/
+  .claude/
+    skills/
+      daily-wrapup/
+        SKILL.md  [새 파일] 5.8KB
+      session-wrapup/
+        SKILL.md  [새 파일] 2.9KB
   claude_setup/
     context-watch_SKILL.md  [추적] 1.0KB
     context_watch.py  [추적] 2.4KB
@@ -381,13 +387,13 @@ AI-X/
       cluster4_16/
         tools/
           __pycache__/  [무시 : 캐시, 생략]
-          c015_benefit.py  [새 파일] 8.5KB
-          c015_hourly.py  [새 파일] 2.3KB
-          eval_cost.py  [새 파일] 14.2KB
-          geo.py  [새 파일] 2.7KB
-          prep_figs.py  [새 파일] 1.9KB
-          route16_from_fig.py  [새 파일] 8.0KB
-          score.py  [새 파일] 2.2KB
+          c015_benefit.py  [추적] 8.5KB
+          c015_hourly.py  [추적] 2.3KB
+          eval_cost.py  [추적] 14.2KB
+          geo.py  [추적] 2.7KB
+          prep_figs.py  [추적] 1.9KB
+          route16_from_fig.py  [추적] 8.0KB
+          score.py  [추적] 2.2KB
       reports/
         images/
           p2_군집27_28_점수식디벨롭_허브분리_보고서_v1_2026-11-10/
@@ -487,6 +493,27 @@ AI-X/
             fig5_type_flow.png  [추적] 84.9KB
             fig6_effect_by_type.png  [추적] 102.4KB
             fig7_revenue.png  [추적] 92.5KB
+          p2_팀군집8개_고도인구고령_비교검정_보고서_v1_2026-11-11/
+            fig1_평균고도_분포위치.png  [새 파일] 116.7KB
+            fig1_평균고도_순위.png  [새 파일] 87.5KB
+            fig2_인구_분포위치.png  [새 파일] 118.5KB
+            fig2_인구_순위.png  [새 파일] 85.7KB
+            fig3_65세이상인구_분포위치.png  [새 파일] 119.4KB
+            fig3_65세이상인구_순위.png  [새 파일] 85.8KB
+            fig4_65세이상비율_분포위치.png  [새 파일] 116.1KB
+            fig4_65세이상비율_순위.png  [새 파일] 87.7KB
+            fig5_Spearman상관.png  [새 파일] 59.6KB
+          p2_팀군집8개_고도인구고령_비교검정_보고서_v2_2026-11-11/
+            fig1_평균고도_분포위치.png  [새 파일] 116.7KB
+            fig1_평균고도_순위.png  [새 파일] 87.5KB
+            fig2_인구_분포위치.png  [새 파일] 118.5KB
+            fig2_인구_순위.png  [새 파일] 85.7KB
+            fig3_65세이상인구_분포위치.png  [새 파일] 119.4KB
+            fig3_65세이상인구_순위.png  [새 파일] 85.8KB
+            fig4_65세이상비율_분포위치.png  [새 파일] 116.1KB
+            fig4_65세이상비율_순위.png  [새 파일] 87.7KB
+            fig5_Spearman상관.png  [새 파일] 59.6KB
+            fig6_Spearman순위산점도.png  [새 파일] 228.7KB
         md/
           p2_군집27_28_노선건물변화조사_보고서_v1_2026-11-10.md  [추적] 11.1KB
           p2_군집27_28_서울비교_통계분석_보고서_v1_2026-11-10.md  [추적] 94.2KB
@@ -505,14 +532,341 @@ AI-X/
           p2_군집27_마을버스노선설계_보고서_v3_정류장상세_2026-11-05.md  [추적] 41.6KB
           p2_군집27_정류장재구성_보고서_v1_2026-11-05.md  [추적] 10.0KB
           p2_군집28_마을버스노선설계_보고서_v1_2026-11-05.md  [추적] 9.1KB
-          p2_군집4_16_5지표평가_보고서_v1_2026-11-11.md  [새 파일] 17.1KB
-          p2_군집4_16_5지표평가_보고서_v2_2026-11-11.md  [새 파일] 19.5KB
+          p2_군집4_16_5지표평가_보고서_v1_2026-11-11.md  [추적] 17.1KB
+          p2_군집4_16_5지표평가_보고서_v2_2026-11-11.md  [추적] 19.5KB
           p2_팀TOP10_유형분석_보고서_v1_2026-11-10.md  [추적] 27.7KB
           p2_팀TOP10_유형분석_보고서_v2_2026-11-10.md  [추적] 71.6KB
           p2_팀TOP10_유형분석_보고서_v3_2026-11-10.md  [추적] 61.1KB
           p2_팀TOP10_유형분석_보고서_v4_2026-11-10.md  [추적] 38.7KB
           p2_팀TOP10_유형분석_보고서_v5_2026-11-10.md  [추적] 31.6KB
+          p2_팀군집8개_고도인구고령_비교검정_보고서_v1_2026-11-11.md  [새 파일] 14.0KB
+          p2_팀군집8개_고도인구고령_비교검정_보고서_v2_2026-11-11.md  [새 파일] 15.7KB
         pdf/
+          edge_profile/
+            Crashpad/
+              metadata  [새 파일] 0B
+              settings.dat  [새 파일] 288B
+              throttle_store.dat  [새 파일] 20B
+            Default/
+              Cache/
+                Cache_Data/
+                  data_0  [새 파일] 44.0KB
+                  data_1  [새 파일] 264.0KB
+                  data_2  [새 파일] 8.0KB
+                  data_3  [새 파일] 4.0MB
+                  index  [새 파일] 512.4KB
+                No_Vary_Search/
+                  journal.baj  [새 파일] 4B
+                  snapshot.baf  [새 파일] 20B
+              ClientCertificates/
+                LOCK  [새 파일] 0B
+                LOG  [새 파일] 0B
+              Code Cache/
+                js/
+                  index-dir/
+                    the-real-index  [새 파일] 360B
+                  2a8a6f695a3ff316_0  [새 파일] 303B
+                  2cca9bc741a6516d_0  [새 파일] 306B
+                  5cce1706364839f1_0  [새 파일] 307B
+                  5fbb54f36261c413_0  [새 파일] 308B
+                  7de0dc67a2b3a69c_0  [새 파일] 307B
+                  8020acacb3d13763_0  [새 파일] 321B
+                  8bb1867be67136eb_0  [새 파일] 305B
+                  945cb8fb56d09a8e_0  [새 파일] 321B
+                  b21fb45197b9c728_0  [새 파일] 303B
+                  baded5730168391f_0  [새 파일] 313B
+                  e94999eac39dfd99_0  [새 파일] 317B
+                  e9a142a21b9ad9ef_0  [새 파일] 297B
+                  ebce9e52a869b921_0  [새 파일] 303B
+                  index  [새 파일] 24B
+                wasm/
+                  index-dir/
+                    the-real-index  [새 파일] 48B
+                  index  [새 파일] 24B
+              commerce_subscription_db/
+                LOCK  [새 파일] 0B
+                LOG  [새 파일] 0B
+              DawnGraphiteCache/
+                data_0  [새 파일] 8.0KB
+                data_1  [새 파일] 264.0KB
+                data_2  [새 파일] 8.0KB
+                data_3  [새 파일] 8.0KB
+                index  [새 파일] 256.4KB
+              DawnWebGPUCache/
+                data_0  [새 파일] 8.0KB
+                data_1  [새 파일] 264.0KB
+                data_2  [새 파일] 8.0KB
+                data_3  [새 파일] 8.0KB
+                index  [새 파일] 256.4KB
+              discount_infos_db/
+                LOCK  [새 파일] 0B
+                LOG  [새 파일] 0B
+              discounts_db/
+                LOCK  [새 파일] 0B
+                LOG  [새 파일] 0B
+              DualEngine/
+                SiteList-Consumer.json  [새 파일] 2B
+                SiteList-Enterprise.json  [새 파일] 2B
+              EdgeHubAppUsage/
+                EdgeHubAppUsageSQLite.db  [새 파일] 32.0KB
+                EdgeHubAppUsageSQLite.db-journal  [새 파일] 0B
+              EdgePushStorageWithConnectTokenAndKey/
+                LOCK  [새 파일] 0B
+                LOG  [새 파일] 0B
+              Extension Rules/
+                000003.log  [새 파일] 190B
+                CURRENT  [새 파일] 16B
+                LOCK  [새 파일] 0B
+                LOG  [새 파일] 311B
+                MANIFEST-000001  [새 파일] 41B
+              Extension Scripts/
+                000003.log  [새 파일] 190B
+                CURRENT  [새 파일] 16B
+                LOCK  [새 파일] 0B
+                LOG  [새 파일] 315B
+                MANIFEST-000001  [새 파일] 41B
+              Extension State/
+                000003.log  [새 파일] 570B
+                CURRENT  [새 파일] 16B
+                LOCK  [새 파일] 0B
+                LOG  [새 파일] 311B
+                MANIFEST-000001  [새 파일] 41B
+              GPUCache/
+                data_0  [새 파일] 8.0KB
+                data_1  [새 파일] 264.0KB
+                data_2  [새 파일] 8.0KB
+                data_3  [새 파일] 8.0KB
+                index  [새 파일] 256.4KB
+              Local Extension Settings/
+                jdiccldimpdaibmpdkjnbmckianbfold/
+                  000003.log  [새 파일] 0B
+                  CURRENT  [새 파일] 16B
+                  LOCK  [새 파일] 0B
+                  LOG  [새 파일] 395B
+                  MANIFEST-000001  [새 파일] 41B
+              Local Storage/
+                leveldb/
+                  000003.log  [새 파일] 30B
+                  CURRENT  [새 파일] 16B
+                  LOCK  [새 파일] 0B
+                  LOG  [새 파일] 323B
+                  MANIFEST-000001  [새 파일] 41B
+              Network/
+                Cookies  [새 파일] 20.0KB
+                Cookies-journal  [새 파일] 0B
+                Device Bound Sessions  [새 파일] 20.0KB
+                Device Bound Sessions-journal  [새 파일] 0B
+                Network Persistent State  [새 파일] 769B
+                NetworkDataMigrated  [새 파일] 0B
+                Reporting and NEL  [새 파일] 36.0KB
+                Reporting and NEL-journal  [새 파일] 0B
+                SCT Auditing Pending Reports  [새 파일] 2B
+                Sdch Dictionaries  [새 파일] 40B
+                Trust Tokens  [새 파일] 36.0KB
+                Trust Tokens-journal  [새 파일] 0B
+              Nurturing/
+                campaign_history  [새 파일] 20.0KB
+                campaign_history-journal  [새 파일] 0B
+              parcel_tracking_db/
+                LOCK  [새 파일] 0B
+                LOG  [새 파일] 0B
+              PersistentOriginTrials/
+                LOCK  [새 파일] 0B
+                LOG  [새 파일] 0B
+              Service Worker/
+                Database/
+                  000003.log  [새 파일] 2.8KB
+                  CURRENT  [새 파일] 16B
+                  LOCK  [새 파일] 0B
+                  LOG  [새 파일] 327B
+                  MANIFEST-000001  [새 파일] 41B
+                ScriptCache/
+                  index-dir/
+                    the-real-index  [새 파일] 120B
+                  2cc80dabc69f58b6_0  [새 파일] 6.8KB
+                  2cc80dabc69f58b6_1  [새 파일] 6.0KB
+                  4cb013792b196a35_0  [새 파일] 365.7KB
+                  f1cdccba37924bda_0  [새 파일] 2.7KB
+                  index  [새 파일] 24B
+              Session Storage/
+                000003.log  [새 파일] 144B
+                CURRENT  [새 파일] 16B
+                LOCK  [새 파일] 0B
+                LOG  [새 파일] 311B
+                MANIFEST-000001  [새 파일] 41B
+              Sessions/
+                Session_13438873516959915  [새 파일] 2.8KB
+                Tabs_13438873517026691  [새 파일] 2.4KB
+              Sessions_Encrypted/
+                Session_13438873516960662  [새 파일] 3.6KB
+                Tabs_13438873517027453  [새 파일] 2.6KB
+              Shared Dictionary/
+                cache/
+                  index-dir/
+                    the-real-index  [새 파일] 48B
+                  index  [새 파일] 24B
+                db  [새 파일] 44.0KB
+                db-journal  [새 파일] 0B
+              shared_proto_db/
+                metadata/
+                  000003.log  [새 파일] 474B
+                  CURRENT  [새 파일] 16B
+                  LOCK  [새 파일] 0B
+                  LOG  [새 파일] 329B
+                  MANIFEST-000001  [새 파일] 41B
+                000003.log  [새 파일] 19B
+                CURRENT  [새 파일] 16B
+                LOCK  [새 파일] 0B
+                LOG  [새 파일] 311B
+                MANIFEST-000001  [새 파일] 41B
+              Site Characteristics Database/
+                000003.log  [새 파일] 40B
+                CURRENT  [새 파일] 16B
+                LOCK  [새 파일] 0B
+                LOG  [새 파일] 339B
+                MANIFEST-000001  [새 파일] 41B
+              Storage/
+                ext/
+                  ihmafllikibpmigkcoadcmckbfhibefp/
+                    def/
+                      Code Cache/
+                        js/
+                          index-dir/
+                            the-real-index  [새 파일] 72B
+                          6f3a0dc5e6916f1e_0  [새 파일] 309B
+                          index  [새 파일] 24B
+                        wasm/
+                          index-dir/
+                            the-real-index  [새 파일] 48B
+                          index  [새 파일] 24B
+                      DawnGraphiteCache/
+                        data_0  [새 파일] 8.0KB
+                        data_1  [새 파일] 264.0KB
+                        data_2  [새 파일] 8.0KB
+                        data_3  [새 파일] 8.0KB
+                        index  [새 파일] 256.4KB
+                      DawnWebGPUCache/
+                        data_0  [새 파일] 8.0KB
+                        data_1  [새 파일] 264.0KB
+                        data_2  [새 파일] 8.0KB
+                        data_3  [새 파일] 8.0KB
+                        index  [새 파일] 256.4KB
+                      GPUCache/
+                        data_0  [새 파일] 8.0KB
+                        data_1  [새 파일] 264.0KB
+                        data_2  [새 파일] 8.0KB
+                        data_3  [새 파일] 8.0KB
+                        index  [새 파일] 256.4KB
+                      Local Storage/
+                        leveldb/
+                          000003.log  [새 파일] 30B
+                          CURRENT  [새 파일] 16B
+                          LOCK  [새 파일] 0B
+                          LOG  [새 파일] 421B
+                          MANIFEST-000001  [새 파일] 41B
+                      Network/
+                        Device Bound Sessions  [새 파일] 20.0KB
+                        Device Bound Sessions-journal  [새 파일] 0B
+                        Network Persistent State  [새 파일] 111B
+                        NetworkDataMigrated  [새 파일] 0B
+                        Reporting and NEL  [새 파일] 36.0KB
+                        Reporting and NEL-journal  [새 파일] 0B
+                        SCT Auditing Pending Reports  [새 파일] 2B
+                        Sdch Dictionaries  [새 파일] 40B
+                        Trust Tokens  [새 파일] 36.0KB
+                        Trust Tokens-journal  [새 파일] 0B
+                      Session Storage/
+                        000003.log  [새 파일] 49B
+                        CURRENT  [새 파일] 16B
+                        LOCK  [새 파일] 0B
+                        LOG  [새 파일] 409B
+                        MANIFEST-000001  [새 파일] 41B
+                      Shared Dictionary/
+                        cache/
+                          index-dir/
+                            the-real-index  [새 파일] 48B
+                          index  [새 파일] 24B
+                        db  [새 파일] 44.0KB
+                        db-journal  [새 파일] 0B
+                      declarative_performance_observer.db  [새 파일] 32.0KB
+                      declarative_performance_observer.db-journal  [새 파일] 0B
+              Sync Data/
+                LevelDB/
+                  000003.log  [새 파일] 137B
+                  CURRENT  [새 파일] 16B
+                  LOCK  [새 파일] 0B
+                  LOG  [새 파일] 315B
+                  MANIFEST-000001  [새 파일] 41B
+              WebStorage/
+                QuotaManager  [새 파일] 40.0KB
+                QuotaManager-journal  [새 파일] 0B
+              Affiliation Database  [새 파일] 52.0KB
+              Affiliation Database-journal  [새 파일] 0B
+              arbitration_service_config.json  [새 파일] 19.9KB
+              BookmarkMergedSurfaceOrdering  [새 파일] 6B
+              declarative_performance_observer.db  [새 파일] 32.0KB
+              declarative_performance_observer.db-journal  [새 파일] 0B
+              Favicons  [새 파일] 20.0KB
+              Favicons-journal  [새 파일] 0B
+              History  [새 파일] 252.0KB
+              History-journal  [새 파일] 0B
+              HubApps Icons  [새 파일] 28.0KB
+              HubApps Icons-journal  [새 파일] 0B
+              load_statistics.db  [새 파일] 44.0KB
+              LOCK  [새 파일] 0B
+              LOG  [새 파일] 0B
+              Login Data  [새 파일] 50.0KB
+              Login Data For Account  [새 파일] 50.0KB
+              Login Data For Account-journal  [새 파일] 0B
+              Login Data-journal  [새 파일] 0B
+              Preferences  [새 파일] 9.6KB
+              README  [새 파일] 182B
+              Secure Preferences  [새 파일] 113.2KB
+              ServerCertificate  [새 파일] 20.0KB
+              ServerCertificate-journal  [새 파일] 0B
+              Top Sites  [새 파일] 20.0KB
+              Top Sites-journal  [새 파일] 0B
+              Vpn Tokens  [새 파일] 28.0KB
+              Vpn Tokens-journal  [새 파일] 0B
+              Web Data  [새 파일] 228.0KB
+              Web Data-journal  [새 파일] 0B
+            extensions_crx_cache/
+              metadata.json  [새 파일] 13B
+            GPUPersistentCache/
+              DawnGraphiteCache/
+                OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM/
+                  cache.db  [새 파일] 0B
+                  cache.db-wal  [새 파일] 0B
+                  cache.journal  [새 파일] 0B
+            GrShaderCache/
+              data_0  [새 파일] 8.0KB
+              data_1  [새 파일] 264.0KB
+              data_2  [새 파일] 8.0KB
+              data_3  [새 파일] 8.0KB
+              index  [새 파일] 256.4KB
+            Nurturing/
+              campaign_history  [새 파일] 20.0KB
+              campaign_history-journal  [새 파일] 0B
+            ShaderCache/
+              data_0  [새 파일] 8.0KB
+              data_1  [새 파일] 264.0KB
+              data_2  [새 파일] 8.0KB
+              data_3  [새 파일] 8.0KB
+              index  [새 파일] 256.4KB
+            SmartScreen/
+              RemoteData/
+                customSettings  [새 파일] 47B
+                customSettings_F95BA787499AB4FA9EFFF472CE383A14  [새 파일] 35B
+                edgeSettings  [새 파일] 18B
+                edgeSettings_2.0-0  [새 파일] 3.5KB
+            FirstLaunchAfterInstallation  [새 파일] 0B
+            ko-3-0.bdic  [새 파일] 10.9MB
+            Last Version  [새 파일] 13B
+            Local State  [새 파일] 11.0KB
+            Variations  [새 파일] 85B
+            VariationsRuntimeSeedV2  [새 파일] 19B
+            VariationsSafeSeedV2  [새 파일] 11B
+            VariationsSeedV2  [새 파일] 949B
           p2_군집27_28_노선건물변화조사_보고서_v1_2026-11-10.pdf  [추적] 189.9KB
           p2_군집27_28_서울비교_통계분석_보고서_v1_2026-11-10.pdf  [추적] 2.3MB
           p2_군집27_28_서울비교_통계분석_보고서_v2_고지대지리_2026-11-10.pdf  [추적] 3.2MB
@@ -530,13 +884,16 @@ AI-X/
           p2_군집27_마을버스노선설계_보고서_v3_정류장상세_2026-11-05.pdf  [추적] 2.4MB
           p2_군집27_정류장재구성_보고서_v1_2026-11-05.pdf  [추적] 1.1MB
           p2_군집28_마을버스노선설계_보고서_v1_2026-11-05.pdf  [추적] 1.1MB
-          p2_군집4_16_5지표평가_보고서_v1_2026-11-11.pdf  [새 파일] 310.5KB
-          p2_군집4_16_5지표평가_보고서_v2_2026-11-11.pdf  [새 파일] 320.8KB
+          p2_군집4_16_5지표평가_보고서_v1_2026-11-11.pdf  [추적] 310.5KB
+          p2_군집4_16_5지표평가_보고서_v2_2026-11-11.pdf  [추적] 320.8KB
           p2_팀TOP10_유형분석_보고서_v1_2026-11-10.pdf  [추적] 609.2KB
           p2_팀TOP10_유형분석_보고서_v2_2026-11-10.pdf  [추적] 1013.2KB
           p2_팀TOP10_유형분석_보고서_v3_2026-11-10.pdf  [추적] 970.6KB
           p2_팀TOP10_유형분석_보고서_v4_2026-11-10.pdf  [추적] 1.0MB
           p2_팀TOP10_유형분석_보고서_v5_2026-11-10.pdf  [추적] 965.0KB
+          p2_팀군집8개_고도인구고령_비교검정_보고서_v1_2026-11-11.html  [무시] 25.7KB
+          p2_팀군집8개_고도인구고령_비교검정_보고서_v1_2026-11-11.pdf  [새 파일] 1.1MB
+          p2_팀군집8개_고도인구고령_비교검정_보고서_v2_2026-11-11.pdf  [새 파일] 1.3MB
         ppt/
           p2_군집27_28_노선설계_발표_v1_2026-11-05_images/
             baseline.png  [추적] 77.7KB
@@ -578,10 +935,34 @@ AI-X/
         10_top10_score_components.png  [무시] 175.9KB
         11_top10_priority_map.png  [무시] 387.5KB
         all_cluster_locations_202204.csv  [무시] 4.4KB
-        README.md  [추적] 3.3KB
+        README.md  [추적] 5.2KB
         weight.jpg  [무시] 256.3KB
-        군집 16 취약건물.csv  [무시] 8.8KB — 사용자가 넣은 팀 자료(받은 스크립트 없음), 군집 16(윤상혁) 취약 건물 71개, 9,060 bytes, 2026-11-11
-        군집 4 취약건물.csv  [무시] 18.5KB — 사용자가 넣은 팀 자료(받은 스크립트 없음), 군집 4(김시은) 취약 건물 151개, 18,972 bytes, 2026-11-11
+        군집_10_취약건물.csv  [무시] 2.2KB
+        군집_11_취약건물.csv  [무시] 1.2KB
+        군집_12_취약건물.csv  [무시] 892B
+        군집_13_취약건물.csv  [무시] 906B
+        군집_14_취약건물.csv  [무시] 1.5KB
+        군집_15_취약건물.csv  [무시] 6.7KB
+        군집_17_취약건물.csv  [무시] 768B
+        군집_18_취약건물.csv  [무시] 5.5KB
+        군집_19_취약건물.csv  [무시] 22.3KB
+        군집_1_취약건물.csv  [무시] 4.1KB
+        군집_20_취약건물.csv  [무시] 770B
+        군집_21_취약건물.csv  [무시] 7.6KB
+        군집_22_취약건물.csv  [무시] 2.6KB
+        군집_23_취약건물.csv  [무시] 1.7KB
+        군집_24_취약건물.csv  [무시] 764B
+        군집_25_취약건물.csv  [무시] 767B
+        군집_26_취약건물.csv  [무시] 1.8KB
+        군집_2_취약건물.csv  [무시] 2.3KB
+        군집_3_취약건물.csv  [무시] 1.2KB
+        군집_5_취약건물.csv  [무시] 5.1KB
+        군집_6_취약건물.csv  [무시] 3.4KB
+        군집_7_취약건물.csv  [무시] 792B
+        군집_8_취약건물.csv  [무시] 1.2KB
+        군집_9_취약건물.csv  [무시] 8.0KB
+        군집 16 취약건물.csv  [무시] 8.8KB
+        군집 4 취약건물.csv  [무시] 18.5KB
         군집27 취약건물.csv  [무시] 1.2KB
         군집28 취약건물.csv  [무시] 8.7KB
       01_군집27_노선설계.ipynb  [추적] 1.4MB
@@ -700,31 +1081,19 @@ AI-X/
         cluster2728_compare/  [무시 폴더 : 파일 8개, 197.3KB]
         cluster2728_score_cache/  [무시 폴더 : 파일 11개, 193.3MB]
         cluster4_16/  [무시 폴더 : 파일 42개, 49.1MB]
+        cluster8_vs_all_2026-11-11/  [무시 폴더 : 파일 14개, 1.4MB]
         deck_png/  [무시 폴더 : 파일 15개, 2.2MB]
         edge_capture_profile/  [무시 폴더 : 파일 328개, 24.1MB]
         kernels/  [무시 폴더 : 파일 1개, 180B]
         mplconfig/  [무시 폴더 : 파일 1개, 151.4KB]
         nb_out/  [무시 폴더 : 파일 9개, 32.3MB]
         pdf_biz_flow_v1/  [무시 폴더 : 파일 268개, 11.6MB]
-        pdf_c4_16_v1_2026-11-11/  [무시 폴더 : 파일 272개, 22.2MB]
-        pdf_c4_16_v2_2026-11-11/  [무시 폴더 : 파일 250개, 11.2MB]
         pdf_check/  [무시 폴더 : 파일 246개, 22.3MB]
-        pdf_hub_split_2026-11-10/  [무시 폴더 : 파일 274개, 23.2MB]
-        pdf_hub_split_v2_2026-11-10/  [무시 폴더 : 파일 250개, 22.6MB]
-        pdf_hub_split_v3_2026-11-10/  [무시 폴더 : 파일 251개, 22.6MB]
-        pdf_hub_split_v4_2026-11-10/  [무시 폴더 : 파일 255개, 23.1MB]
         pdf_prot2_v1/  [무시 폴더 : 파일 246개, 11.1MB]
         pdf_prot2_v2/  [무시 폴더 : 파일 246개, 7.2MB]
-        pdf_route_building_change_v1_2026-11-10/  [무시 폴더 : 파일 254개, 11.1MB]
-        pdf_scheme_corr_v1/  [무시 폴더 : 파일 247개, 22.7MB]
-        pdf_summary_v1_2026-11-10/  [무시 폴더 : 파일 251개, 23.0MB]
-        pdf_summary_v2_2026-11-10/  [무시 폴더 : 파일 278개, 23.5MB]
-        pdf_summary_v3_2026-11-10/  [무시 폴더 : 파일 252개, 24.1MB]
         pdf_v3/  [무시 폴더 : 파일 248개, 11.5MB]
         pdf_v4/  [무시 폴더 : 파일 246개, 11.4MB]
         pdf_v5/  [무시 폴더 : 파일 246개, 11.4MB]
-        pdf_week3_2026-11-05/  [무시 폴더 : 파일 282개, 27.4MB]
-        pdf_week3_2026-11-06/  [무시 폴더 : 파일 247개, 22.9MB]
         pylib/  [무시 폴더 : 파일 646개, 28.0MB]
         report_pdf/  [무시 폴더 : 파일 295개, 33.6MB]
         cache_10-3a.pkl  [무시] 34.7MB
@@ -741,7 +1110,7 @@ AI-X/
         page_OA-14991.html  [무시] 120.5KB
         project_tree_2026-10-28.md  [무시] 11.8KB
         prot2_mv_cache.pkl  [무시] 101.6MB
-        README.md  [추적] 8.5KB
+        README.md  [추적] 9.6KB
         resident_share.log  [무시] 29.8KB
         road_paths.pkl  [무시] 28.2MB
         road_paths_seoulid.pkl  [무시] 27.9MB
@@ -801,8 +1170,8 @@ AI-X/
     pyproject.toml  [추적] 391B
     uv.lock  [추적] 294.8KB
   .gitignore  [추적] 792B
-  2026-10-26_p2_handoff_Omen16.md  [추적] 224.5KB
-  CLAUDE.md  [추적] 8.6KB
-  project_tree.md  [추적] 41.4KB
+  2026-10-26_p2_handoff_Omen16.md  [추적] 244.5KB
+  CLAUDE.md  [추적] 8.8KB
+  project_tree.md  [추적] 44.7KB
   README.md  [추적] 6B
 ```
