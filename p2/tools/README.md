@@ -7,7 +7,7 @@
 ## 바로 아래 : 계속 쓸 도구
 | 파일 | 하는 일 | 사용법 |
 |---|---|---|
-| `md_to_pdf.py` | 보고서 md → HTML → PDF(Edge headless 인쇄). 표준 라이브러리만 사용 | `python md_to_pdf.py <md 파일> <출력 폴더> [--theme report]` (출력 폴더에 같은 이름의 .html, .pdf. `--theme report`는 아래 설명). 새 판은 기존 파일을 덮어쓰지 않고 `reports\pdf\이름_vN_날짜.pdf`로 저장하고, 같은 시점의 md를 `reports\md\이름_vN_날짜.md`로 복사해 둔다 |
+| `md_to_pdf.py` | 보고서 md → HTML → PDF(Edge headless 인쇄). 표준 라이브러리만 사용 | `python md_to_pdf.py <md 파일> <출력 폴더> [--theme report] [--keep-work <폴더>]` (출력 폴더에는 같은 이름의 .pdf만 생긴다. 2026-11-16부터 중간 html과 임시 Edge 프로필은 시스템 임시 폴더 `md_to_pdf_*`에 만들고 끝나면 지운다. 중간 html을 보려면 `--keep-work`로 리포 밖이나 `_work` 아래 폴더를 준다. `--theme report`는 아래 설명). 새 판은 기존 파일을 덮어쓰지 않고 `reports\pdf\이름_vN_날짜.pdf`로 저장하고, 같은 시점의 md를 `reports\md\이름_vN_날짜.md`로 복사해 둔다 |
 | `build_report_page.py` | 보고서 md → 그림을 data URI로 넣은 HTML 한 장, 변환 전후 숫자 순서 대조. 클라우드 세션(휴대폰)에서 보겠다는 요청이 있을 때만 Artifact 게시용으로 쓴다(2026-11-10 OMEN) | `python build_report_page.py <md> <출력 html> [제목]` (출력은 scratchpad에 둔다) |
 | `team_top10_figs.py` | 팀 TOP 10 유형 분석 보고서 v4·v5의 그림 7개(검정 단위별 상관, 구간별 300 m 밖 비율, 주말 ÷ 평일, 300 m 인구, 유형 결정 흐름, 개선 전후, 운송원가 회수율)와 수익성 계산값 출력(2026-11-10 OMEN) | `python team_top10_figs.py <그림 폴더>` |
 | `nb_runner.py` | `01_정류장_유동량_지도.ipynb`를 처음부터 실행해 셀별 출력·오류를 로그로 남긴다. 노트북 파일에는 출력을 저장하지 않는다 | `python nb_runner.py --as-is` (로그 `_work/nb_run.log`, 지도 `_work/nb_out/`) |

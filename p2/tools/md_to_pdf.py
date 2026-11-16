@@ -1,6 +1,8 @@
 """보고서 md → HTML → PDF (Edge headless 인쇄). 표준 라이브러리만 쓴다.
 
-사용 : python md_to_pdf.py <입력 md> <출력 폴더> [--theme report]
+사용 : python md_to_pdf.py <입력 md> <출력 폴더> [--theme report] [--keep-work <폴더>]
+출력 폴더에는 PDF만 생긴다(2026-11-16 OMEN). 중간 html과 Edge 임시 프로필은 시스템 임시 폴더에 만들고 끝나면 지운다.
+--keep-work <폴더>를 주면 중간 파일을 그 폴더에 남긴다(모양 확인용, 리포 밖이나 tools/_work 아래를 쓴다).
 이 보고서에 쓰인 문법(제목, 문단, 중첩 목록, 표, 인용 상자, 굵게, 형광 `==글자==`, 인라인 코드, 링크, 한 줄짜리 그림 `![캡션](경로)`)만 처리한다.
 그림 경로는 md 파일 위치 기준 상대 경로다(2026-10-29 gram에서 그림과 PDF 생성 대기를 더함).
 --theme report (2026-11-10 OMEN) : 표지 띠, 번호 강조 제목, 남색 머리 표, 쪽 번호, 인용 상자 종류(**한눈에 / **핵심 / **결론·**공통 결론 / **주의)를 쓴다.
@@ -8,8 +10,10 @@
 """
 import html
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -245,9 +249,35 @@ def main():
         k = args.index('--theme')
         THEME = args[k + 1]
         del args[k:k + 2]
+    keep_work = None
+    if '--keep-work' in args:
+        k = args.index('--keep-work')
+        keep_work = Path(args[k + 1]).resolve()
+        del args[k:k + 2]
     md, out_dir = Path(args[0]).resolve(), Path(args[1]).resolve()   # 상대 경로도 받는다(as_uri는 절대 경로만)
     MD_DIR = md.parent
     out_dir.mkdir(parents=True, exist_ok=True)
+    if keep_work:
+        keep_work.mkdir(parents=True, exist_ok=True)
+    work = keep_work or Path(tempfile.mkdtemp(prefix='md_to_pdf_'))   # 중간 html과 Edge 프로필 자리
+    try:
+        render(md, out_dir, work)
+    finally:
+        if keep_work is None:
+            remove_tree(work)
+
+
+def remove_tree(path):
+    # Edge가 끝난 직후에는 프로필 파일을 잠시 잡고 있을 수 있어 몇 번 다시 시도한다.
+    for _ in range(20):
+        shutil.rmtree(path, ignore_errors=True)
+        if not path.exists():
+            return
+        time.sleep(0.5)
+    print('임시 폴더를 다 지우지 못했다(지워도 된다) :', path, file=sys.stderr)
+
+
+def render(md, out_dir, work):
     lines = md.read_text(encoding='utf-8').splitlines()
     title = lines[0].lstrip('# ').strip()
     body, css = convert(lines), CSS
@@ -259,14 +289,14 @@ def main():
         body = re.sub(r'<h3>(\d+\.\d+)\s+', r'<h3><span class="num">\1</span>', body)
     page = (f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>{html.escape(title)}</title>'
             f'<style>{css}</style></head><body>{body}</body></html>')
-    html_path, pdf_path = out_dir / f'{md.stem}.html', out_dir / f'{md.stem}.pdf'
+    html_path, pdf_path = work / f'{md.stem}.html', out_dir / f'{md.stem}.pdf'
     html_path.write_text(page, encoding='utf-8')
     print('HTML :', html_path)
     pdf_path.unlink(missing_ok=True)          # 이전에 만든 PDF가 있으면 아래 대기 확인을 바로 통과하므로 지운다(출력 폴더 안의 사본)
 
-    # 사용자의 Edge 프로필과 섞이지 않도록 임시 프로필 폴더를 따로 쓴다.
+    # 사용자의 Edge 프로필과 섞이지 않도록 임시 프로필 폴더를 따로 쓴다(출력 폴더가 아니라 중간 폴더 안).
     subprocess.run([EDGE, '--headless=new', '--disable-gpu', '--no-first-run', '--no-pdf-header-footer',
-                    f'--user-data-dir={out_dir / "edge_profile"}', f'--print-to-pdf={pdf_path}',
+                    f'--user-data-dir={work / "edge_profile"}', f'--print-to-pdf={pdf_path}',
                     html_path.as_uri()], check=True, timeout=180)
     for _ in range(120):          # Edge가 끝난 뒤에 PDF를 쓰는 PC가 있다(gram) : 최대 60초 기다린다
         if pdf_path.exists() and pdf_path.stat().st_size > 0:
