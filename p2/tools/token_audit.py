@@ -14,7 +14,7 @@ CLAUDE = Path.home() / ".claude"
 PROJECTS = CLAUDE / "projects"
 MEMORY = PROJECTS / "d--1-workspace-0-python" / "memory"
 REPO = Path(__file__).resolve().parents[2]  # AI-X
-HANDOFF = REPO / "2026-10-26_p2_handoff_Omen16.md"
+HANDOFF = REPO / "2026-11-18_p3_handoff_Omen16.md"  # 2026-11-19 p3 handoff로 바꿈(p2 handoff는 11-17에 끝남)
 W = {"in": 1.0, "cw": 1.25, "cr": 0.1, "out": 5.0}
 KST = dt.timedelta(hours=9)
 CHARS_PER_TOKEN = 3.0  # 한글·코드 섞인 글의 대략값

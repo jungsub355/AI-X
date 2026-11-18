@@ -21,7 +21,7 @@ description: AI-X 하루 마무리. 사용자가 "하루 마무리", "오늘 마
 | | OMEN 16 (DESKTOP-5FIKM03, 사용자 jsgold) | gram (JSGOLD, 사용자 jsgol) |
 |---|---|---|
 | 리포 | `D:\1_workspace\0.python\AI-X` | `d:\1.workspace\0.python\AI-X` |
-| handoff | `<리포>\2026-10-26_p2_handoff_Omen16.md` | 같음 |
+| handoff | `<리포>\2026-11-18_p3_handoff_Omen16.md` (p2는 11-17에 끝난 `2026-10-26_p2_handoff_Omen16.md`, 더 쓰지 않음) | 같음 |
 | p2 파이썬 | `<리포>\p2\.venv\Scripts\python.exe` | 같음 |
 
 ## 2. 세션 절 확인

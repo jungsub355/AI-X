@@ -37,10 +37,10 @@ OMEN 16과 LG gram이 git으로 함께 쓰는 AI-X 작업 규칙이다. 규칙�
 - README 목록은 빼지 않고 최신으로 유지하고, 하루 마무리 때 폴더 내용과 맞춘다. 지금 대상 : `p1/rawfiles`, `p2/rawfiles`, `p2/rawfiles/dem`, `p2/tools/_work`, `p2/p2_bus_prototype/outputs`, `p2/p2_bus_prot3_week3/outputs`, `p2/p2_teamidea/scheme_team`, `p2/p2_teamidea/cluster27_28/outputs`.
 
 ## handoff
-- 파일은 `2026-10-26_p2_handoff_Omen16.md`이고 최신 기록이 위에 온다. 맨 위 `## 남은 일`(할 일, 결정 대기, 보류, 다른 PC가 할 일, 필요한 비추적 파일)은 하루 마무리 때 덮어쓰고, 끝난 항목은 지운다. 보류 항목은 사용자에게 다시 묻지 않는다.
+- 파일은 `2026-11-18_p3_handoff_Omen16.md`(p3)이고 최신 기록이 위에 온다. p2 기록은 `2026-10-26_p2_handoff_Omen16.md`와 `handoff_archive\YYYY-MM.md`에 있다. p2는 2026-11-17에 끝났고 그 파일에는 더 쓰지 않는다. 맨 위 `## 남은 일`(할 일, 결정 대기, 보류, 다른 PC가 할 일, 필요한 비추적 파일)은 하루 마무리 때 덮어쓰고, 끝난 항목은 지운다. 보류 항목은 사용자에게 다시 묻지 않는다.
 - 최신 상태는 언제나 `## 남은 일`과 그 아래 최신 절이다. 메모리는 PC마다 따로 있어 늦거나 다를 수 있다. 다르면 handoff를 따르고, 그 차이를 문제로 보고하거나 메모리를 고치자고 제안하지 않는다.
 - handoff에는 사용자가 지시한 세션 정리와 하루 마무리 때만 쓴다. 작업 중에 조각을 덧붙이지 않는다. 넣을 문구를 직접 지시하면 그 부분만 반영한다. 옛 절의 글자는 고치지 않는다.
-- 읽는 범위 : 전체를 한 번에 읽지 않는다. 다른 PC 작업을 이어받으면 `## 남은 일`을 읽고 자기 PC 절이 나오기 전까지 읽는다. 같은 PC의 새 세션은 `## 남은 일`과 맨 위 세션 절 1개를 읽는다. 더 필요하면 아래로 내려가고, 그다음 `handoff_archive\YYYY-MM.md`를 본다.
+- 읽는 범위 : 전체를 한 번에 읽지 않는다. 다른 PC 작업을 이어받으면 `## 남은 일`을 읽고 자기 PC 절이 나오기 전까지 읽는다. 같은 PC의 새 세션은 `## 남은 일`과 맨 위 세션 절 1개를 읽는다. 더 필요하면 아래로 내려가고, 그다음 `handoff_archive\p3_YYYY-MM.md`(p2는 `handoff_archive\YYYY-MM.md`)를 본다.
 
 ## 세션 정리
 - 사용자가 지시할 때 `## 남은 일` 바로 아래에 `## YYYY-MM-DD 세션 (PC, 세션 ID 앞 8자리, KST 시작–끝)` 절을 1개 쓴다. 절차는 리포 스킬 `.claude\skills\session-wrapup`을 따른다(스킬이 보이지 않는 세션에서는 이 파일대로 직접 한다). AI-X가 아닌 작업의 세션 정리는 OMEN 개인 스킬 `thread-wrapup`이 한다.
@@ -51,7 +51,7 @@ OMEN 16과 LG gram이 git으로 함께 쓰는 AI-X 작업 규칙이다. 규칙�
 ## 하루 마무리
 - 사용자가 지시할 때, 하루를 끝내거나 PC를 바꾸기 전에 한다. 절차는 리포 스킬 `.claude\skills\daily-wrapup`을 따른다(스킬이 보이지 않는 세션에서는 이 파일대로 직접 한다).
 - 순서 : (1) 아직 세션 절이 없는 작업을 먼저 쓴다 (2) README 목록과 다른 PC의 pull 문제를 점검한다 (3) `## YYYY-MM-DD 하루 요약 (PC)` 절에 요약, 분석 결과에서 바뀐 것, git 상태를 쓴다 (4) `## 남은 일`을 덮어쓴다 (5) `p2\tools\handoff_archive.py`를 실행한다 (6) 구조도를 갱신한다.
-- `handoff_archive.py`는 위에서부터 양쪽 PC의 절이 한 번씩 나올 때까지만 남기고, 그 아래 절을 글자 그대로 `handoff_archive\YYYY-MM.md`로 옮긴다.
+- `handoff_archive.py`는 위에서부터 양쪽 PC의 절이 한 번씩 나올 때까지만 남기고, 그 아래 절을 글자 그대로 `handoff_archive\p3_YYYY-MM.md`로 옮긴다(p3 handoff 대상, 2026-11-19부터. 그 전의 p2 보관은 `handoff_archive\YYYY-MM.md`).
 - AI-X의 `ai-x-log`, `ai-x-thread`는 새로 만들지 않는다. 지난 기록은 고치지 않고 그대로 둔다.
 
 ## 구조도

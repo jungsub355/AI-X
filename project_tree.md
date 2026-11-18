@@ -1,10 +1,10 @@
 # 프로젝트 폴더·파일 구조 (마지막으로 쓴 PC : DESKTOP-5FIKM03, `p2\tools\project_tree.py`)
 
-- 작성 : 2026-11-17 01:56 (KST), PC DESKTOP-5FIKM03, 사용자 jsgold
+- 작성 : 2026-11-19 02:10 (KST), PC DESKTOP-5FIKM03, 사용자 jsgold
 - 프로젝트 경로 : `D:\1_workspace\0.python\AI-X`
-- git : ## main...origin/main, HEAD `a58c720 세션·하루 마무리(11-16), 마무리 스킬 리포 이동, 팀 군집 8개 비교검정 보고서`
+- git : ## main...origin/main, HEAD `7bc04b0 p3 starting setup`
 - p2 가상환경 : `p2\.venv` (Python 3.14.6)
-- 항목 수 : 추적 580, 새 파일 0, 삭제됨 0, 무시 161(무시 폴더는 1개로 셈)
+- 항목 수 : 추적 586, 새 파일 5, 삭제됨 0, 무시 171(무시 폴더는 1개로 셈)
 - 표시 : [추적] git이 추적 / [새 파일] git이 아직 모름(add하면 올라감) / [무시] .gitignore 대상 / [삭제됨] 추적 중인데 디스크에 없음
 
 ```text
@@ -823,12 +823,12 @@ AI-X/
       compare_tree_full.py  [추적] 6.2KB
       fetch_data.py  [추적] 4.6KB
       fetch_road_ratio.py  [추적] 5.6KB
-      handoff_archive.py  [추적] 3.3KB
+      handoff_archive.py  [추적] 3.6KB
       md_to_pdf.py  [추적] 16.1KB
       nb_number_cells.py  [추적] 3.9KB
       nb_runner.py  [추적] 5.1KB
       project_tree.py  [추적] 5.3KB
-      README.md  [추적] 23.6KB
+      README.md  [추적] 23.7KB
       render_pdf.ps1  [추적] 2.4KB
       render_pptx.ps1  [추적] 1.4KB
       team_top10_figs.py  [추적] 17.0KB
@@ -838,9 +838,29 @@ AI-X/
     .gitignore  [추적] 1.1KB
     pyproject.toml  [추적] 391B
     uv.lock  [추적] 294.8KB
+  p3/
+    .venv/  [무시 : 가상환경, 내용 생략]
+    p3_prototype/
+      01_데이터_탐색.ipynb  [새 파일] 786B
+    reports/
+      md/
+        p3_데이터설명_보고서_v1_2026-11-19.md  [새 파일] 7.4KB
+      pdf/
+        p3_데이터설명_보고서_v1_2026-11-19.pdf  [새 파일] 236.8KB
+    scheme/
+      data01_train.csv  [무시] 36.8MB — 받은 스크립트 없음(사용자가 교재 자료에서 복사), p3 교재 데이터 5,881행 × 563열, 38,574,479 bytes
+      features.csv  [무시] 28.4KB — 받은 스크립트 없음(사용자가 교재 자료에서 복사), 변수 이름 표 561행 × 4열(fBodyGyro bandsEnergy 이름 중복 결함), 29,048 bytes
+      SMU_AIX_스마트폰센서데이터기반모션분류_2차프로젝트.pdf  [추적] 3.2MB
+      스마트폰센서데이터_탐색적데이터분석_학생용.ipynb  [추적] 30.4KB
+    .python-version  [추적] 5B
+    main.py  [추적] 80B
+    pyproject.toml  [추적] 311B
+    README.md  [추적] 0B
+    uv.lock  [새 파일] 199.1KB
   .gitignore  [추적] 792B
-  2026-10-26_p2_handoff_Omen16.md  [추적] 252.1KB
-  CLAUDE.md  [추적] 8.8KB
-  project_tree.md  [추적] 62.2KB
+  2026-10-26_p2_handoff_Omen16.md  [추적] 252.4KB
+  2026-11-18_p3_handoff_Omen16.md  [새 파일] 14.2KB
+  CLAUDE.md  [추적] 9.0KB
+  project_tree.md  [추적] 47.2KB
   README.md  [추적] 6B
 ```
