@@ -1,0 +1,32 @@
+# p3/tools : p3 분석 도구
+
+p3(스마트폰 센서 데이터, 행동 분류와 변수 중요도) 분석을 다시 만드는 도구다. 파이썬은 지금 p2 가상환경(`p2\.venv\Scripts\python.exe`)으로 실행한다(scipy, scikit-learn, seaborn 필요). 경로는 모두 `Path(__file__)` 기준이라 PC와 상관없이 같다.
+
+중간 산출물(pkl)은 `_work\group_seed\`(git 무시)에 쌓이고, 보고서 그림은 `p3\reports\images\` 아래 해당 보고서 폴더에 덮어쓴다. 랜덤포레스트 시드를 고정해서 다시 실행해도 같은 결과가 나온다.
+
+## 변수 묶음 중요도 (2026-11-19 OMEN, 세션 c1028ec5)
+
+`p3_변수묶음중요도_보고서_v1–v4_2026-11-19`의 숫자와 그림 7장을 만든다. 아래 순서대로 실행한다.
+
+| 순서 | 도구 | 하는 일 | 걸리는 시간 | 출력 |
+|---|---|---|---|---|
+| 1 | `group_seed100.py` | 센서 변수 561개를 상관으로 묶음(\|r\| 0.9 이상, complete 연결 → 245묶음), 6가지 행동의 묶음 중요도를 시드 0–99로 측정, 중요도와 분할 빈도 비교 | 약 1분 | `_work\group_seed\step1.pkl` |
+| 2 | `group_figs.py` | 6가지 행동 그림 4장, 1–4위 묶음 사이 상관 | 수 초 | 보고서 v1 이미지 폴더 `01–04_*.png` |
+| 3 | `binary_group_seed100.py` | 판단 변수 7개(`is_dynamic` 등) × 시드 100개 묶음 중요도, 정확도·재현율 | 약 4분 | `_work\group_seed\binary.pkl` |
+| 4 | `binary_group_summary.py` | 정답 8개의 묶음 순위표(확정 = 100번 모두 상위 5, 단독 = 50번 이상, 공동 = 1–49번)와 묶음 구성원 | 수 초 | 화면, `_work\group_seed\binary_summary.pkl` |
+| 5 | `binary_group_figs.py` | 판단 변수 그림 2장, 변수 561개 평면 지도(거리 1-\|r\|, MDS 고전 시작점, 19묶음 표시, MDS 적합도 출력) | 약 1분 | 보고서 v2 이미지 폴더 `05·06_*.png`, v4 이미지 폴더 `07_변수_평면지도_MDS.png` |
+
+## 묶음 검증과 기준 0.8 민감도 (2026-11-19 OMEN, 세션 c1028ec5)
+
+보고서에는 아직 넣지 않았다. 출력 그림은 `_work\` 아래(git 무시)에 둔다. 위 1·3단계 다음에 실행한다.
+
+| 순서 | 도구 | 하는 일 | 걸리는 시간 | 출력 |
+|---|---|---|---|---|
+| 6 | `cluster_check.py` | 0.9 묶음 확인 : 묶음 사이 \|r\| 0.9 이상 겹침, 실루엣, cophenetic 상관(complete·average), 방법·기준을 바꿨을 때 Jaccard, 그림 2장 | 수 초 | 화면, `_work\cluster_check\A·B_*.png` |
+| 7 | `var_imp_seed100.py` | 정답 8개 × 시드 0–99의 변수별 중요도·정확도·재현율을 모두 저장(기준을 바꿔도 재학습 없이 다시 더함), 0.9 묶음 재현 확인 | 약 5분 | `_work\group_seed\var_imp_seed100.pkl` |
+| 8 | `threshold08_summary.py` | 기준 \|r\| 0.8(complete, 197묶음) 순위표와 0.9 비교, 묶음 구성원 | 수 초 | 화면, `_work\group_seed\g08_summary.pkl` |
+| 9 | `threshold08_figs.py` | 0.8 묶음 평면 지도(그림 07과 같은 좌표, 14묶음 표시)와 정답별 순위 지도 | 약 1분 | `_work\threshold08_figs\08·09_*.png` |
+
+- 실행 예 : `p2\.venv\Scripts\python.exe p3\tools\group_seed100.py`
+- 화면 출력을 파일이나 `/dev/null`로 보내면 Windows 기본 인코딩 때문에 멈출 수 있다. 그때는 `PYTHONIOENCODING=utf-8`을 붙인다.
+- 그림 안의 묶음 이름(`NAME`)은 묶음 번호(fcluster 결과)에 붙인 설명이다. 데이터가 같으면 번호도 같다.
