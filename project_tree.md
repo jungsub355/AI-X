@@ -1,10 +1,10 @@
 # 프로젝트 폴더·파일 구조 (마지막으로 쓴 PC : DESKTOP-5FIKM03, `p2\tools\project_tree.py`)
 
-- 작성 : 2026-11-19 02:10 (KST), PC DESKTOP-5FIKM03, 사용자 jsgold
+- 작성 : 2026-11-20 06:12 (KST), PC DESKTOP-5FIKM03, 사용자 jsgold
 - 프로젝트 경로 : `D:\1_workspace\0.python\AI-X`
-- git : ## main...origin/main, HEAD `7bc04b0 p3 starting setup`
+- git : ## main...origin/main, HEAD `3d04495 p3 세팅 마무리, 간단한 데이터 분석`
 - p2 가상환경 : `p2\.venv` (Python 3.14.6)
-- 항목 수 : 추적 586, 새 파일 5, 삭제됨 0, 무시 171(무시 폴더는 1개로 셈)
+- 항목 수 : 추적 591, 새 파일 35, 삭제됨 0, 무시 175(무시 폴더는 1개로 셈)
 - 표시 : [추적] git이 추적 / [새 파일] git이 아직 모름(add하면 올라감) / [무시] .gitignore 대상 / [삭제됨] 추적 중인데 디스크에 없음
 
 ```text
@@ -841,26 +841,72 @@ AI-X/
   p3/
     .venv/  [무시 : 가상환경, 내용 생략]
     p3_prototype/
-      01_데이터_탐색.ipynb  [새 파일] 786B
+      outputs/
+        fi_analysis.pkl  [무시] 57.5KB
+        README.md  [새 파일] 1.1KB
+      01_데이터_탐색.ipynb  [추적] 786B
+      스마트폰센서데이터_탐색적데이터분석_학생용.ipynb  [새 파일] 65.5KB
     reports/
+      images/
+        p3_변수묶음중요도_보고서_v1_2026-11-19/
+          01_상관_전체_군집순서.png  [새 파일] 652.7KB
+          02_상위4묶음_구성원_상관.png  [새 파일] 147.8KB
+          03_묶음중요도_시드100.png  [새 파일] 70.8KB
+          04_순위분포_묶음과_개별변수.png  [새 파일] 178.1KB
+        p3_변수묶음중요도_보고서_v2_2026-11-19/
+          05_판단변수별_묶음_지도.png  [새 파일] 127.2KB
+          06_판단변수별_묶음중요도.png  [새 파일] 234.2KB
+        p3_변수묶음중요도_보고서_v4_2026-11-19/
+          07_변수_평면지도_MDS.png  [새 파일] 261.2KB
       md/
-        p3_데이터설명_보고서_v1_2026-11-19.md  [새 파일] 7.4KB
+        p3_데이터설명_보고서_v1_2026-11-19.md  [추적] 7.4KB
+        p3_변수묶음중요도_보고서_v1_2026-11-19.md  [새 파일] 15.1KB
+        p3_변수묶음중요도_보고서_v2_2026-11-19.md  [새 파일] 23.4KB
+        p3_변수묶음중요도_보고서_v3_2026-11-19.md  [새 파일] 28.2KB
+        p3_변수묶음중요도_보고서_v4_2026-11-19.md  [새 파일] 33.1KB
+        p3_변수설명_보고서_v1_2026-11-19.md  [새 파일] 13.1KB
+        p3_변수설명_보고서_v2_2026-11-19.md  [새 파일] 15.9KB
+        p3_탐색과정_보고서_v1_2026-11-19.md  [새 파일] 14.4KB
       pdf/
-        p3_데이터설명_보고서_v1_2026-11-19.pdf  [새 파일] 236.8KB
+        p3_데이터설명_보고서_v1_2026-11-19.pdf  [추적] 236.8KB
+        p3_변수묶음중요도_보고서_v1_2026-11-19.pdf  [새 파일] 1.3MB
+        p3_변수묶음중요도_보고서_v2_2026-11-19.pdf  [새 파일] 1.8MB
+        p3_변수묶음중요도_보고서_v3_2026-11-19.pdf  [새 파일] 1.8MB
+        p3_변수묶음중요도_보고서_v4_2026-11-19.pdf  [새 파일] 2.1MB
+        p3_변수설명_보고서_v1_2026-11-19.pdf  [새 파일] 370.4KB
+        p3_변수설명_보고서_v2_2026-11-19.pdf  [새 파일] 424.4KB
+        p3_탐색과정_보고서_v1_2026-11-19.pdf  [새 파일] 339.2KB
     scheme/
-      data01_train.csv  [무시] 36.8MB — 받은 스크립트 없음(사용자가 교재 자료에서 복사), p3 교재 데이터 5,881행 × 563열, 38,574,479 bytes
-      features.csv  [무시] 28.4KB — 받은 스크립트 없음(사용자가 교재 자료에서 복사), 변수 이름 표 561행 × 4열(fBodyGyro bandsEnergy 이름 중복 결함), 29,048 bytes
+      data01_train.csv  [무시] 36.8MB
+      features.csv  [무시] 28.4KB
+      README.md  [새 파일] 1.6KB
       SMU_AIX_스마트폰센서데이터기반모션분류_2차프로젝트.pdf  [추적] 3.2MB
       스마트폰센서데이터_탐색적데이터분석_학생용.ipynb  [추적] 30.4KB
+    tools/
+      _work/
+        cluster_check/  [무시 폴더 : 파일 2개, 266.4KB]
+        group_seed/  [무시 폴더 : 파일 5개, 14.8MB]
+        threshold08_figs/  [무시 폴더 : 파일 2개, 353.9KB]
+        README.md  [새 파일] 1.5KB
+      binary_group_figs.py  [새 파일] 10.4KB
+      binary_group_seed100.py  [새 파일] 2.3KB
+      binary_group_summary.py  [새 파일] 2.8KB
+      cluster_check.py  [새 파일] 7.7KB
+      group_figs.py  [새 파일] 6.2KB
+      group_seed100.py  [새 파일] 4.7KB
+      README.md  [새 파일] 3.4KB
+      threshold08_figs.py  [새 파일] 6.1KB
+      threshold08_summary.py  [새 파일] 3.8KB
+      var_imp_seed100.py  [새 파일] 2.9KB
     .python-version  [추적] 5B
     main.py  [추적] 80B
     pyproject.toml  [추적] 311B
     README.md  [추적] 0B
-    uv.lock  [새 파일] 199.1KB
-  .gitignore  [추적] 792B
+    uv.lock  [추적] 199.1KB
+  .gitignore  [추적] 1.2KB
   2026-10-26_p2_handoff_Omen16.md  [추적] 252.4KB
-  2026-11-18_p3_handoff_Omen16.md  [새 파일] 14.2KB
-  CLAUDE.md  [추적] 9.0KB
-  project_tree.md  [추적] 47.2KB
+  2026-11-18_p3_handoff_Omen16.md  [추적] 36.9KB
+  CLAUDE.md  [추적] 9.2KB
+  project_tree.md  [추적] 48.2KB
   README.md  [추적] 6B
 ```

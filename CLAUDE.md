@@ -27,14 +27,14 @@ OMEN 16과 LG gram이 git으로 함께 쓰는 AI-X 작업 규칙이다. 규칙�
 
 ## 도구 스크립트
 - 작업 중 만든 스크립트는 scratchpad에 둔다. 세션 정리 때 일회성인지 판단한다.
-- 계속 쓸 도구만 리포 도구 폴더(`p2\tools\`, `p2\tools\checks\`, `p2\p2_bus_prot2\tools\` 등)로 옮겨 `Path(__file__).resolve()` 기준 상대 경로로 고치고, `p2\tools\README.md` 목록에 넣고, 승인받아 `git add`한다. 일회성 스크립트는 세션 절에 이름과 용도만 적는다.
+- 계속 쓸 도구만 리포 도구 폴더(`p2\tools\`, `p2\tools\checks\`, `p2\p2_bus_prot2\tools\`, `p3\tools\` 등)로 옮겨 `Path(__file__).resolve()` 기준 상대 경로로 고치고, `p2\tools\README.md`(p3 도구는 `p3\tools\README.md`) 목록에 넣고, 승인받아 `git add`한다. 일회성 스크립트는 세션 절에 이름과 용도만 적는다.
 - 도구 실행 산출물은 `tools/_work/`(git 무시)에 둔다.
 - `p2\p2_bus_prot2\tools\build_nb.py`는 경로를 검사하지 않는다. 01 노트북은 `build_nb.py p2_bus_prot2/01_교재데이터_필요구_선별.ipynb`로만 빌드한다. 경로 경고 코드를 넣는 일이 남아 있다. 02는 `build_nb02.py --build`다.
 
 ## git이 추적하지 않는 파일
 - 새로 받거나 만든 파일이 git 비추적 타입이면(csv, zip, html, pkl, `tools/_work` 산출물, `p1/rawfiles` 등) 세션 정리 때 세션 절에 이름, 위치, 크기, 출처나 만든 도구, 다른 PC에 필요한지와 구하는 법을 빠짐없이 적는다. 다른 PC에 필요한 것은 하루 마무리 때 `## 남은 일`의 표에 누적한다.
 - 그런 파일을 모으는 하위 폴더에는 `README.md`(용도, git에 올라가지 않는다는 것, 파일 목록, handoff 안내)를 두어 폴더 흔적을 git에 남긴다. `.gitignore`가 폴더 규칙(`dir/`)이면 `dir/*`와 `!dir/README.md`로 바꾸고 바로 알린다. `git check-ignore -v`로 확인한다.
-- README 목록은 빼지 않고 최신으로 유지하고, 하루 마무리 때 폴더 내용과 맞춘다. 지금 대상 : `p1/rawfiles`, `p2/rawfiles`, `p2/rawfiles/dem`, `p2/tools/_work`, `p2/p2_bus_prototype/outputs`, `p2/p2_bus_prot3_week3/outputs`, `p2/p2_teamidea/scheme_team`, `p2/p2_teamidea/cluster27_28/outputs`.
+- README 목록은 빼지 않고 최신으로 유지하고, 하루 마무리 때 폴더 내용과 맞춘다. 지금 대상 : `p1/rawfiles`, `p2/rawfiles`, `p2/rawfiles/dem`, `p2/tools/_work`, `p2/p2_bus_prototype/outputs`, `p2/p2_bus_prot3_week3/outputs`, `p2/p2_teamidea/scheme_team`, `p2/p2_teamidea/cluster27_28/outputs`, `p3/scheme`, `p3/p3_prototype/outputs`, `p3/tools/_work`.
 
 ## handoff
 - 파일은 `2026-11-18_p3_handoff_Omen16.md`(p3)이고 최신 기록이 위에 온다. p2 기록은 `2026-10-26_p2_handoff_Omen16.md`와 `handoff_archive\YYYY-MM.md`에 있다. p2는 2026-11-17에 끝났고 그 파일에는 더 쓰지 않는다. 맨 위 `## 남은 일`(할 일, 결정 대기, 보류, 다른 PC가 할 일, 필요한 비추적 파일)은 하루 마무리 때 덮어쓰고, 끝난 항목은 지운다. 보류 항목은 사용자에게 다시 묻지 않는다.

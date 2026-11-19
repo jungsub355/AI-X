@@ -12,3 +12,12 @@ p1/**/*.png
 # 내용물 규칙(p1/rawfiles/*)으로 바꿨다. 무시되는 파일은 같다.
 p1/rawfiles/*
 !p1/rawfiles/README.md
+
+# (2026-11-19) p3 노트북이 outputs/에 저장하는 결과(fi_analysis.pkl 등). 노트북을 다시 실행하면 만들어진다.
+# 폴더 흔적은 README.md만 올린다.
+p3/p3_prototype/outputs/*
+!p3/p3_prototype/outputs/README.md
+
+# (2026-11-19) p3 도구(p3/tools)의 중간 산출물(pkl). 도구를 다시 실행하면 만들어진다. 폴더 흔적은 README.md만 올린다.
+p3/tools/_work/*
+!p3/tools/_work/README.md
