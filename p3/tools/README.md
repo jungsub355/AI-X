@@ -29,7 +29,7 @@ p3(스마트폰 센서 데이터, 행동 분류와 변수 중요도) 분석을 �
 
 ## 시간 순서 복원 (2026-11-26 OMEN, 세션 7094896d)
 
-교재 데이터는 행 순서가 섞여 있어 시간 흐름을 볼 수 없다. 이 도구가 교재 행마다 UCI 원본 학습 데이터의 행 번호와 시간 위치를 붙인다. `p3\p3_ideas`의 노트북(`p3_posturebyperson` 5절, `p3_sitposture`, `p3_phonemode`, `p3_sleepmotion`, `p3_usualpattern`)이 이 결과를 쓴다. 걸음걸이 시간 블록 분할(할 일)에도 쓴다. 원본(`p3\rawfiles\UCI HAR Dataset\train`)은 읽기만 한다.
+교재 데이터는 행 순서가 섞여 있어 시간 흐름을 볼 수 없다. 이 도구가 교재 행마다 UCI 원본 학습 데이터의 행 번호와 시간 위치를 붙인다. `p3\p3_ideas`의 노트북(`p3_posturebyperson` 01의 5절과 02, `p3_recogbywalk` 02, `p3_sitposture`, `p3_phonemode`, `p3_sleepmotion`, `p3_usualpattern`)이 이 결과를 쓴다. `p3_recogbywalk` 02는 7절에서 원본 `subject_train.txt`·`y_train.txt`도 읽는다. 원본(`p3\rawfiles\UCI HAR Dataset\train`)은 읽기만 한다.
 
 | 도구 | 하는 일 | 걸리는 시간 | 출력 |
 |---|---|---|---|
