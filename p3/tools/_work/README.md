@@ -14,3 +14,9 @@
 | `group_seed\g08_summary.pkl` | `threshold08_summary.py` | 기준 0.8 묶음(197개)과 정답 8개의 0.8·0.9 순위표 |
 | `threshold08_figs\08_평면지도_기준08.png`, `09_순위지도_기준08.png` | `threshold08_figs.py` | 0.8 묶음 평면 지도, 정답별 순위 지도 |
 | `cluster_check\A_움직임계열_확대_상관.png`, `B_실루엣.png` | `cluster_check.py` | 움직임 계열 확대 상관 지도, 실루엣 분포 |
+
+## 2026-11-26 OMEN 16 추가
+
+| 파일 | 만드는 도구 | 내용 |
+|---|---|---|
+| `order\order.pkl` (약 0.5 MB) | `restore_order.py` | 교재 5,881행의 원본 행 번호, 연속 구간, 행동 덩어리, 시간 위치. 다시 만들려면 `p3\rawfiles\UCI HAR Dataset`이 있어야 한다(약 5초) |

@@ -1,7 +1,7 @@
 """판단 변수 7개와 6가지 행동의 묶음 순위를 같은 규칙으로 정리해 표로 출력한다.
 
 순위 규칙 : 시드 100개 모두 상위 5 = 확정(평균 순위 순), 50번 이상 = 단독 순위(횟수 순), 1–49번 = 공동 마지막 순위
-사용 : <p2 파이썬> p3\\tools\\binary_group_summary.py   (binary_group_seed100.py 다음)
+사용 : <p3 파이썬> p3\\tools\\binary_group_summary.py   (binary_group_seed100.py 다음)
 입력 : p3\\tools\\_work\\group_seed\\step1.pkl, binary.pkl
 출력 : 화면 표, p3\\tools\\_work\\group_seed\\binary_summary.pkl (git 무시)
 (2026-11-19 OMEN 세션 c1028ec5에서 scratchpad p3_binary_summary.py로 만들어 옮김)

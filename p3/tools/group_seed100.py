@@ -1,7 +1,7 @@
 """1단계 : 센서 변수 561개를 상관으로 묶고(|r| >= 0.9, complete 연결), 6가지 행동 분류의 묶음 중요도를 시드 100개로 잰다.
 
 중요도 기준 확인(불순도 감소 vs 분할 빈도)도 함께 출력한다.
-사용 : <p2 파이썬> p3\\tools\\group_seed100.py   (약 1분)
+사용 : <p3 파이썬> p3\\tools\\group_seed100.py   (약 1분)
 입력 : p3\\scheme\\data01_train.csv
 출력 : p3\\tools\\_work\\group_seed\\step1.pkl (git 무시)
 보고서 : p3_변수묶음중요도_보고서_v1–v3_2026-11-19 (1–5절)

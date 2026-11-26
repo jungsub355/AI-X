@@ -8,7 +8,10 @@ OMEN 16과 LG gram이 git으로 함께 쓰는 AI-X 작업 규칙이다. 규칙�
 | | OMEN 16 (`DESKTOP-5FIKM03`, 사용자 `jsgold`) | gram (`JSGOLD`, 사용자 `jsgol`) |
 |---|---|---|
 | 리포 | `D:\1_workspace\0.python\AI-X` (밑줄) | `d:\1.workspace\0.python\AI-X` (점) |
+| p3 파이썬 | `<리포>\p3\.venv\Scripts\python.exe` (OMEN 3.14.6, `p3`에서 `uv sync`로 만듦) | 같음 |
 | p2 파이썬 | `<리포>\p2\.venv\Scripts\python.exe` | 같음 |
+
+- 2026-11-20부터 파이썬은 p3 파이썬을 쓴다. p3 분석, p3 도구, 공통 도구(`p2\tools`의 `md_to_pdf.py`, `project_tree.py`, `handoff_archive.py`, `compare_tree*.py`, `build_report_page.py` 등. 모두 파이썬 기본 모듈만 씀)가 모두 대상이다. p2 파이썬은 p3 환경에 없는 패키지가 꼭 필요한 p2 작업에만 쓰고, 쓰기 전에 알린다.
 
 - 사용자는 한 PC의 작업을 끝내고 커밋·push한 뒤 다른 PC에서 pull해 이어 간다. PC 사이 충돌 경고나 확인 질문을 하지 않는다.
 - 다른 PC의 기록이나 파일이 보이면 사용자가 커밋하고 pull한 것이다. 출처를 의심하거나 확인 명령을 제안하지 않는다.
@@ -34,7 +37,7 @@ OMEN 16과 LG gram이 git으로 함께 쓰는 AI-X 작업 규칙이다. 규칙�
 ## git이 추적하지 않는 파일
 - 새로 받거나 만든 파일이 git 비추적 타입이면(csv, zip, html, pkl, `tools/_work` 산출물, `p1/rawfiles` 등) 세션 정리 때 세션 절에 이름, 위치, 크기, 출처나 만든 도구, 다른 PC에 필요한지와 구하는 법을 빠짐없이 적는다. 다른 PC에 필요한 것은 하루 마무리 때 `## 남은 일`의 표에 누적한다.
 - 그런 파일을 모으는 하위 폴더에는 `README.md`(용도, git에 올라가지 않는다는 것, 파일 목록, handoff 안내)를 두어 폴더 흔적을 git에 남긴다. `.gitignore`가 폴더 규칙(`dir/`)이면 `dir/*`와 `!dir/README.md`로 바꾸고 바로 알린다. `git check-ignore -v`로 확인한다.
-- README 목록은 빼지 않고 최신으로 유지하고, 하루 마무리 때 폴더 내용과 맞춘다. 지금 대상 : `p1/rawfiles`, `p2/rawfiles`, `p2/rawfiles/dem`, `p2/tools/_work`, `p2/p2_bus_prototype/outputs`, `p2/p2_bus_prot3_week3/outputs`, `p2/p2_teamidea/scheme_team`, `p2/p2_teamidea/cluster27_28/outputs`, `p3/scheme`, `p3/p3_prototype/outputs`, `p3/tools/_work`.
+- README 목록은 빼지 않고 최신으로 유지하고, 하루 마무리 때 폴더 내용과 맞춘다. 지금 대상 : `p1/rawfiles`, `p2/rawfiles`, `p2/rawfiles/dem`, `p2/tools/_work`, `p2/p2_bus_prototype/outputs`, `p2/p2_bus_prot3_week3/outputs`, `p2/p2_teamidea/scheme_team`, `p2/p2_teamidea/cluster27_28/outputs`, `p3/scheme`, `p3/rawfiles`, `p3/p3_prototype/outputs`, `p3/tools/_work`.
 
 ## handoff
 - 파일은 `2026-11-18_p3_handoff_Omen16.md`(p3)이고 최신 기록이 위에 온다. p2 기록은 `2026-10-26_p2_handoff_Omen16.md`와 `handoff_archive\YYYY-MM.md`에 있다. p2는 2026-11-17에 끝났고 그 파일에는 더 쓰지 않는다. 맨 위 `## 남은 일`(할 일, 결정 대기, 보류, 다른 PC가 할 일, 필요한 비추적 파일)은 하루 마무리 때 덮어쓰고, 끝난 항목은 지운다. 보류 항목은 사용자에게 다시 묻지 않는다.
@@ -56,6 +59,6 @@ OMEN 16과 LG gram이 git으로 함께 쓰는 AI-X 작업 규칙이다. 규칙�
 
 ## 구조도
 - 구조도는 리포 루트의 `project_tree.md` 1개만 둔다. handoff에 붙이지 않는다.
-- 하루 마무리 때 다른 파일을 모두 고친 뒤 맨 마지막에 `<p2 파이썬> p2\tools\project_tree.py --write project_tree.md`로 덮어쓴다. 머리말(PC, 경로, git 브랜치·HEAD, 파이썬 버전)과 파일마다 git 상태·크기가 들어간다. 도구가 없는 세션은 같은 내용을 직접 적는다.
+- 하루 마무리 때 다른 파일을 모두 고친 뒤 맨 마지막에 `<p3 파이썬> p2\tools\project_tree.py --write project_tree.md`로 덮어쓴다. 머리말(PC, 경로, git 브랜치·HEAD, 파이썬 버전)과 파일마다 git 상태·크기가 들어간다. 도구가 없는 세션은 같은 내용을 직접 적는다.
 - 그 작업 단계에 새로 받은 데이터 줄 끝에는 ` — 받은 스크립트 안내(예 : tools\fetch_data.py people2022h1), 출처·범위·크기`를 덧붙인다. 스크립트 내용은 넣지 않는다.
-- 다른 PC 작업을 이어받으면 먼저 `<p2 파이썬> p2\tools\compare_tree.py project_tree.md`로 [무시] 파일 차이를 확인한다. 필요한 비추적 파일이 빠졌거나 설명되지 않는 차이가 있으면 `<p2 파이썬> p2\tools\compare_tree_full.py project_tree.md`로 추적 파일까지 모두 대조한다.
+- 다른 PC 작업을 이어받으면 먼저 `<p3 파이썬> p2\tools\compare_tree.py project_tree.md`로 [무시] 파일 차이를 확인한다. 필요한 비추적 파일이 빠졌거나 설명되지 않는 차이가 있으면 `<p3 파이썬> p2\tools\compare_tree_full.py project_tree.md`로 추적 파일까지 모두 대조한다.

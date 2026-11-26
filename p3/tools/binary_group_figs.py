@@ -1,6 +1,6 @@
 """판단 변수 묶음 결과 그림 2장(묶음 중요도 보고서 그림 5·6)을 만든다.
 
-사용 : <p2 파이썬> p3\\tools\\binary_group_figs.py   (binary_group_summary.py 다음)
+사용 : <p3 파이썬> p3\\tools\\binary_group_figs.py   (binary_group_summary.py 다음)
 입력 : p3\\tools\\_work\\group_seed\\step1.pkl, binary.pkl, binary_summary.pkl
 출력 : p3\\reports\\images\\p3_변수묶음중요도_보고서_v2_2026-11-19\\05·06_*.png (git 추적, 덮어씀)
 (2026-11-19 OMEN 세션 c1028ec5에서 scratchpad p3_binary_figs.py로 만들어 옮김)

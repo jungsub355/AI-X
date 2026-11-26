@@ -1,6 +1,6 @@
 """0.9 묶음(계층 군집) 결과를 확인한다 : 묶음 사이 |r| 0.9 이상 겹침, 실루엣, cophenetic 상관, 방법·기준을 바꿨을 때의 Jaccard, 그림 2장.
 
-사용 : <p2 파이썬> p3\\tools\\cluster_check.py   (group_seed100.py 다음, 수 초)
+사용 : <p3 파이썬> p3\\tools\\cluster_check.py   (group_seed100.py 다음, 수 초)
 입력 : p3\\tools\\_work\\group_seed\\step1.pkl
 출력 : 화면, p3\\tools\\_work\\cluster_check\\A_움직임계열_확대_상관.png, B_실루엣.png (git 무시)
 (2026-11-19 OMEN 세션 c1028ec5에서 scratchpad p3_cluster_check.py로 만들어 옮김)

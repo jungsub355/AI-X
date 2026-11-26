@@ -1,6 +1,6 @@
 """기준 0.8 묶음의 평면 지도(MDS, 보고서 v4 그림 3과 같은 좌표)와 정답별 순위 지도를 그린다.
 
-사용 : <p2 파이썬> p3\\tools\\threshold08_figs.py   (threshold08_summary.py 다음, 약 1분)
+사용 : <p3 파이썬> p3\\tools\\threshold08_figs.py   (threshold08_summary.py 다음, 약 1분)
 입력 : p3\\tools\\_work\\group_seed\\step1.pkl, g08_summary.pkl
 출력 : p3\\tools\\_work\\threshold08_figs\\08_평면지도_기준08.png, 09_순위지도_기준08.png (git 무시, 보고서에 넣지 않음)
 (2026-11-19 OMEN 세션 c1028ec5에서 scratchpad p3_g08_figs.py로 만들어 옮김)

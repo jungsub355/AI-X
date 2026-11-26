@@ -1,7 +1,7 @@
 """정답 8개(6가지 행동 + 판단 변수 7개) × 시드 0–99의 변수별 중요도를 모두 저장한다.
 묶는 기준을 바꿔도 다시 학습하지 않고 묶음 중요도를 다시 더할 수 있다. 0.9 묶음으로 더해 앞 결과와 같은지도 확인한다.
 
-사용 : <p2 파이썬> p3\\tools\\var_imp_seed100.py   (group_seed100.py, binary_group_seed100.py 다음, 약 5분)
+사용 : <p3 파이썬> p3\\tools\\var_imp_seed100.py   (group_seed100.py, binary_group_seed100.py 다음, 약 5분)
 입력 : p3\\scheme\\data01_train.csv, p3\\tools\\_work\\group_seed\\step1.pkl, binary.pkl
 출력 : p3\\tools\\_work\\group_seed\\var_imp_seed100.pkl (git 무시)
 (2026-11-19 OMEN 세션 c1028ec5에서 scratchpad p3_g08_seed.py로 만들어 옮김)

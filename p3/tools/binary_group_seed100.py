@@ -1,6 +1,6 @@
 """판단 변수 7개(is_dynamic 등)마다 같은 묶음(group_seed100.py의 245개)으로 묶음 중요도를 시드 100개로 잰다.
 
-사용 : <p2 파이썬> p3\\tools\\binary_group_seed100.py   (group_seed100.py 다음, 약 4분)
+사용 : <p3 파이썬> p3\\tools\\binary_group_seed100.py   (group_seed100.py 다음, 약 4분)
 입력 : p3\\scheme\\data01_train.csv, p3\\tools\\_work\\group_seed\\step1.pkl
 출력 : p3\\tools\\_work\\group_seed\\binary.pkl (git 무시)
 판단 변수 정의는 학생용 노트북 세부 요구사항과 교재 PDF 21–24쪽을 따른다.

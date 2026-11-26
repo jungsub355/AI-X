@@ -21,3 +21,8 @@ p3/p3_prototype/outputs/*
 # (2026-11-19) p3 도구(p3/tools)의 중간 산출물(pkl). 도구를 다시 실행하면 만들어진다. 폴더 흔적은 README.md만 올린다.
 p3/tools/_work/*
 !p3/tools/_work/README.md
+
+# (2026-11-20) p3 UCI HAR 원본 데이터와 설명(zip, txt, json, 약 405 MB). 원문 확인·대조용, 읽기 전용.
+# UCI에서 다시 받는다(받는 법은 README). 폴더 흔적은 README.md만 올린다.
+p3/rawfiles/*
+!p3/rawfiles/README.md

@@ -1,6 +1,6 @@
 """묶는 기준 |r| 0.8(complete, 197묶음)로 다시 묶어 정답 8개의 묶음 순위표를 만들고 0.9 기준과 비교한다.
 
-사용 : <p2 파이썬> p3\\tools\\threshold08_summary.py   (var_imp_seed100.py 다음, 수 초)
+사용 : <p3 파이썬> p3\\tools\\threshold08_summary.py   (var_imp_seed100.py 다음, 수 초)
 입력 : p3\\tools\\_work\\group_seed\\step1.pkl, var_imp_seed100.pkl
 출력 : 화면(순위표, 구성원), p3\\tools\\_work\\group_seed\\g08_summary.pkl (git 무시)
 (2026-11-19 OMEN 세션 c1028ec5에서 scratchpad p3_g08_summary.py로 만들어 옮김)

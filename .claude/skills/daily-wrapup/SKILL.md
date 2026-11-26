@@ -22,7 +22,7 @@ description: AI-X 하루 마무리. 사용자가 "하루 마무리", "오늘 마
 |---|---|---|
 | 리포 | `D:\1_workspace\0.python\AI-X` | `d:\1.workspace\0.python\AI-X` |
 | handoff | `<리포>\2026-11-18_p3_handoff_Omen16.md` (p2는 11-17에 끝난 `2026-10-26_p2_handoff_Omen16.md`, 더 쓰지 않음) | 같음 |
-| p2 파이썬 | `<리포>\p2\.venv\Scripts\python.exe` | 같음 |
+| p3 파이썬 | `<리포>\p3\.venv\Scripts\python.exe` (2026-11-20부터 기본, p2 파이썬은 쓰지 않음) | 같음 |
 
 ## 2. 세션 절 확인
 - handoff를 전체로 읽지 않는다. `^## ` 제목을 Grep으로 뽑아 위치를 찾고, `## 남은 일`과 오늘 세션 절만 읽는다.
@@ -72,8 +72,8 @@ description: AI-X 하루 마무리. 사용자가 "하루 마무리", "오늘 마
 ## 6. 보관과 구조도 (맨 마지막, 승인 후)
 다른 파일을 모두 고친 뒤 실행해야 실제 상태와 맞는다.
 ```powershell
-<리포>\p2\.venv\Scripts\python.exe <리포>\p2\tools\handoff_archive.py
-<리포>\p2\.venv\Scripts\python.exe <리포>\p2\tools\project_tree.py --write <리포>\project_tree.md
+<리포>\p3\.venv\Scripts\python.exe <리포>\p2\tools\handoff_archive.py
+<리포>\p3\.venv\Scripts\python.exe <리포>\p2\tools\project_tree.py --write <리포>\project_tree.md
 ```
 - 구조도를 쓴 뒤 오늘 **새로 받은 데이터** 줄 끝에 ` — <받은 스크립트 안내(예: tools\fetch_data.py people2022h1)>, <출처·범위·크기 등 간략 정보>`를 덧붙인다. 스크립트 내용은 넣지 않는다.
 - 도구가 없는 PC나 세션이면 구조도를 손으로 적는다: 머리말(PC, 경로, 브랜치·HEAD, 파이썬 버전)과 파일마다 [추적]/[새 파일]/[무시]/[삭제됨] 상태와 크기.

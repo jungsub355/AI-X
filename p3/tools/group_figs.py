@@ -1,6 +1,6 @@
 """2단계 : 6가지 행동 묶음 분석 그림 4장(묶음 중요도 보고서 그림 1–4)과 1–4위 묶음 사이 상관을 만든다.
 
-사용 : <p2 파이썬> p3\\tools\\group_figs.py   (group_seed100.py 다음)
+사용 : <p3 파이썬> p3\\tools\\group_figs.py   (group_seed100.py 다음)
 입력 : p3\\tools\\_work\\group_seed\\step1.pkl
 출력 : p3\\reports\\images\\p3_변수묶음중요도_보고서_v1_2026-11-19\\01–04_*.png (git 추적, 덮어씀)
 (2026-11-19 OMEN 세션 c1028ec5에서 scratchpad p3_group_step2.py로 만들어 옮김)

@@ -1,6 +1,6 @@
 # p3/tools : p3 분석 도구
 
-p3(스마트폰 센서 데이터, 행동 분류와 변수 중요도) 분석을 다시 만드는 도구다. 파이썬은 지금 p2 가상환경(`p2\.venv\Scripts\python.exe`)으로 실행한다(scipy, scikit-learn, seaborn 필요). 경로는 모두 `Path(__file__)` 기준이라 PC와 상관없이 같다.
+p3(스마트폰 센서 데이터, 행동 분류와 변수 중요도) 분석을 다시 만드는 도구다. 파이썬은 p3 가상환경(`p3\.venv\Scripts\python.exe`, `p3`에서 `uv sync`로 만듦)으로 실행한다(scipy, scikit-learn, seaborn 필요). 2026-11-19 결과는 p2 가상환경에서 만들었고, p3 환경으로 다시 실행했을 때 같은지는 아직 확인하지 않았다(라이브러리 판이 다름). 경로는 모두 `Path(__file__)` 기준이라 PC와 상관없이 같다.
 
 중간 산출물(pkl)은 `_work\group_seed\`(git 무시)에 쌓이고, 보고서 그림은 `p3\reports\images\` 아래 해당 보고서 폴더에 덮어쓴다. 랜덤포레스트 시드를 고정해서 다시 실행해도 같은 결과가 나온다.
 
@@ -27,6 +27,17 @@ p3(스마트폰 센서 데이터, 행동 분류와 변수 중요도) 분석을 �
 | 8 | `threshold08_summary.py` | 기준 \|r\| 0.8(complete, 197묶음) 순위표와 0.9 비교, 묶음 구성원 | 수 초 | 화면, `_work\group_seed\g08_summary.pkl` |
 | 9 | `threshold08_figs.py` | 0.8 묶음 평면 지도(그림 07과 같은 좌표, 14묶음 표시)와 정답별 순위 지도 | 약 1분 | `_work\threshold08_figs\08·09_*.png` |
 
-- 실행 예 : `p2\.venv\Scripts\python.exe p3\tools\group_seed100.py`
+## 시간 순서 복원 (2026-11-26 OMEN, 세션 7094896d)
+
+교재 데이터는 행 순서가 섞여 있어 시간 흐름을 볼 수 없다. 이 도구가 교재 행마다 UCI 원본 학습 데이터의 행 번호와 시간 위치를 붙인다. `p3\p3_ideas`의 노트북(`p3_posturebyperson` 5절, `p3_sitposture`, `p3_phonemode`, `p3_sleepmotion`, `p3_usualpattern`)이 이 결과를 쓴다. 걸음걸이 시간 블록 분할(할 일)에도 쓴다. 원본(`p3\rawfiles\UCI HAR Dataset\train`)은 읽기만 한다.
+
+| 도구 | 하는 일 | 걸리는 시간 | 출력 |
+|---|---|---|---|
+| `restore_order.py` | 교재 5,881행을 원본 `X_train.txt`와 값으로 1:1 대응(앞 8개 변수 반올림 값으로 찾고 561개로 확인). 원 신호 `body_acc_x`의 50% 겹침으로 원본 이웃 행이 끊김 없이 이어졌는지 판정해 연속 구간(run)을 만듦. 원본 순서에서 사람·행동이 바뀌기 전까지를 행동 덩어리(block)로 묶음 | 약 5초 | `_work\order\order.pkl`(교재 행 순서 그대로, 열 : `tut_row`, `orig_row`, `subject`, `Activity`, `run`, `pos`, `t_s`, `gap_prev`, `block`, `block_no`, `block_pos`, `block_t_s`) |
+
+- 11-26 결과 : 5,881행 모두 대응(값 차이 0, 사람·행동 일치 100%). 원본 연속 구간 600개(중앙값 12행, 최대 29행 ≈ 38초), 구간 안에서 행동이 바뀌는 곳은 0개. 행동 덩어리 280개(사람마다 행동별 약 2개, 덩어리 하나에 연속 구간 2–3개, 길이 약 27–45초). 덩어리 안 연속 구간 사이의 끊긴 시간 길이는 원본에 없어서, `block_t_s`는 끊긴 시간을 0으로 본 어림 시각이다.
+- `rawfiles\UCI HAR Dataset`이 없으면 실행되지 않는다. 받는 법은 `p3\rawfiles\README.md`에 있다.
+
+- 실행 예 : `p3\.venv\Scripts\python.exe p3\tools\group_seed100.py`
 - 화면 출력을 파일이나 `/dev/null`로 보내면 Windows 기본 인코딩 때문에 멈출 수 있다. 그때는 `PYTHONIOENCODING=utf-8`을 붙인다.
 - 그림 안의 묶음 이름(`NAME`)은 묶음 번호(fcluster 결과)에 붙인 설명이다. 데이터가 같으면 번호도 같다.
