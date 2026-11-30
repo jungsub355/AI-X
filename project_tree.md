@@ -1,10 +1,10 @@
 # 프로젝트 폴더·파일 구조 (마지막으로 쓴 PC : DESKTOP-5FIKM03, `p2\tools\project_tree.py`)
 
-- 작성 : 2026-11-20 06:12 (KST), PC DESKTOP-5FIKM03, 사용자 jsgold
+- 작성 : 2026-12-01 06:38 (KST), PC DESKTOP-5FIKM03, 사용자 jsgold
 - 프로젝트 경로 : `D:\1_workspace\0.python\AI-X`
-- git : ## main...origin/main, HEAD `3d04495 p3 세팅 마무리, 간단한 데이터 분석`
+- git : ## main...origin/main, HEAD `48fb659 p3 걸음걸이 본인 확인 엄격 평가와 자세 뒷받침`
 - p2 가상환경 : `p2\.venv` (Python 3.14.6)
-- 항목 수 : 추적 591, 새 파일 35, 삭제됨 0, 무시 175(무시 폴더는 1개로 셈)
+- 항목 수 : 추적 656, 새 파일 17, 삭제됨 10, 무시 182(무시 폴더는 1개로 셈)
 - 표시 : [추적] git이 추적 / [새 파일] git이 아직 모름(add하면 올라감) / [무시] .gitignore 대상 / [삭제됨] 추적 중인데 디스크에 없음
 
 ```text
@@ -12,7 +12,7 @@ AI-X/
   .claude/
     skills/
       daily-wrapup/
-        SKILL.md  [추적] 5.8KB
+        SKILL.md  [추적] 5.9KB
       session-wrapup/
         SKILL.md  [추적] 2.9KB
   claude_setup/
@@ -840,73 +840,159 @@ AI-X/
     uv.lock  [추적] 294.8KB
   p3/
     .venv/  [무시 : 가상환경, 내용 생략]
+    p3_combattempo/
+      01_격투기_템포_구상.ipynb  [새 파일] 6.5KB
+      README.md  [새 파일] 971B
+    p3_feasible/
+      p3_phonemode/
+        01_행동별_폰모드.ipynb  [새 파일] 53.9KB
+      p3_posturebyperson/
+        01_사람별_행동별_자세.ipynb  [새 파일] 321.1KB
+        02_자세로_사람구분.ipynb  [새 파일] 193.4KB
+      p3_sitposture/
+        01_앉은자세_지속과_기준비교.ipynb  [새 파일] 153.3KB
+      p3_sleepmotion/
+        01_누운자세_뒤척임.ipynb  [새 파일] 117.8KB
+      p3_usualpattern/
+        01_평소패턴과_다른행동.ipynb  [새 파일] 74.0KB
+      README.md  [새 파일] 3.2KB
+    p3_ideas/
+      p3_phonemode/
+        01_행동별_폰모드.ipynb  [삭제됨] -
+      p3_posturebyperson/
+        01_사람별_행동별_자세.ipynb  [삭제됨] -
+        02_자세로_사람구분.ipynb  [삭제됨] -
+      p3_recogbywalk/
+        01_걸음걸이_사람구분.ipynb  [삭제됨] -
+        02_걸음걸이_엄격평가.ipynb  [삭제됨] -
+        README.md  [삭제됨] -
+      p3_sitposture/
+        01_앉은자세_지속과_기준비교.ipynb  [삭제됨] -
+      p3_sleepmotion/
+        01_누운자세_뒤척임.ipynb  [삭제됨] -
+      p3_usualpattern/
+        01_평소패턴과_다른행동.ipynb  [삭제됨] -
+      README.md  [삭제됨] -
+    p3_needdata/
+      01_추가데이터_필요_아이디어.ipynb  [추적] 16.8KB
     p3_prototype/
       outputs/
         fi_analysis.pkl  [무시] 57.5KB
-        README.md  [새 파일] 1.1KB
-      01_데이터_탐색.ipynb  [추적] 786B
-      스마트폰센서데이터_탐색적데이터분석_학생용.ipynb  [새 파일] 65.5KB
+        README.md  [추적] 1.1KB
+      스마트폰센서데이터_탐색적데이터분석_학생용.ipynb  [추적] 86.3KB
+    p3_recogbywalk/
+      01_걸음걸이_사람구분.ipynb  [새 파일] 17.9KB
+      02_걸음걸이_엄격평가.ipynb  [새 파일] 337.4KB
+      README.md  [새 파일] 15.4KB
+    rawfiles/
+      UCI HAR Dataset/  [무시 폴더 : 파일 28개, 269.5MB]
+      es2013-84.pdf  [무시] 145.6KB
+      human+activity+recognition+using+smartphones.zip  [무시] 58.2MB
+      README.md  [추적] 4.7KB
+      UCI HAR Dataset.names  [무시] 6.2KB
+      UCI HAR Dataset.zip  [무시] 58.2MB
+      uci_har_dataset_240.json  [무시] 62.4KB
     reports/
       images/
+        p3_걸음걸이본인확인_보고서_v1_2026-11-26/
+          01_무작위대블록분할.png  [추적] 28.8KB
+          02_신호묶음별기여.png  [추적] 48.0KB
+          03_모르는사람_기준값.png  [추적] 65.5KB
+          04_여러구간평균.png  [추적] 43.8KB
+          05_멈춘자세_사람구분.png  [추적] 31.6KB
+          06_자세서명_덩어리거리.png  [추적] 22.9KB
+          07_걷기서기_자세.png  [추적] 67.7KB
+        p3_메인아이디어_보고서_v1_2026-11-26/
+          01_무작위대블록분할.png  [새 파일] 28.8KB
         p3_변수묶음중요도_보고서_v1_2026-11-19/
-          01_상관_전체_군집순서.png  [새 파일] 652.7KB
-          02_상위4묶음_구성원_상관.png  [새 파일] 147.8KB
-          03_묶음중요도_시드100.png  [새 파일] 70.8KB
-          04_순위분포_묶음과_개별변수.png  [새 파일] 178.1KB
+          01_상관_전체_군집순서.png  [추적] 652.7KB
+          02_상위4묶음_구성원_상관.png  [추적] 147.8KB
+          03_묶음중요도_시드100.png  [추적] 70.8KB
+          04_순위분포_묶음과_개별변수.png  [추적] 178.1KB
         p3_변수묶음중요도_보고서_v2_2026-11-19/
-          05_판단변수별_묶음_지도.png  [새 파일] 127.2KB
-          06_판단변수별_묶음중요도.png  [새 파일] 234.2KB
+          05_판단변수별_묶음_지도.png  [추적] 127.2KB
+          06_판단변수별_묶음중요도.png  [추적] 234.2KB
         p3_변수묶음중요도_보고서_v4_2026-11-19/
-          07_변수_평면지도_MDS.png  [새 파일] 261.2KB
+          07_변수_평면지도_MDS.png  [추적] 261.2KB
+        p3_변수묶음중요도_보고서_v5_2026-11-26/
+          08_단독판별력_대_지니.png  [추적] 174.6KB
+          09_지니_대_섞기_순위.png  [추적] 130.2KB
+        p3_아이디어진행_보고서_v1_2026-11-26/
+          02_앉음서있음_섞음대사람별.png  [추적] 59.1KB
+          03_처음보는사람_기준빼기.png  [추적] 19.2KB
+          04_앉은자세_처음자세비교.png  [추적] 84.5KB
+          05_폰모드_시간흐름.png  [추적] 26.2KB
+          06_뒤척임_안정점수.png  [추적] 72.5KB
+          07_평소패턴_가르는힘.png  [추적] 41.9KB
+        p3_진행상황_보고서_v1_2026-11-26/
+          01_걸음걸이_위양성_기준값_수용률.png  [추적] 90.4KB
       md/
+        p3_걸음걸이기업활용_보고서_v1_2026-11-27.md  [새 파일] 8.6KB
+        p3_걸음걸이본인확인_보고서_v1_2026-11-26.md  [추적] 26.3KB
         p3_데이터설명_보고서_v1_2026-11-19.md  [추적] 7.4KB
-        p3_변수묶음중요도_보고서_v1_2026-11-19.md  [새 파일] 15.1KB
-        p3_변수묶음중요도_보고서_v2_2026-11-19.md  [새 파일] 23.4KB
-        p3_변수묶음중요도_보고서_v3_2026-11-19.md  [새 파일] 28.2KB
-        p3_변수묶음중요도_보고서_v4_2026-11-19.md  [새 파일] 33.1KB
-        p3_변수설명_보고서_v1_2026-11-19.md  [새 파일] 13.1KB
-        p3_변수설명_보고서_v2_2026-11-19.md  [새 파일] 15.9KB
-        p3_탐색과정_보고서_v1_2026-11-19.md  [새 파일] 14.4KB
+        p3_메인아이디어_보고서_v1_2026-11-26.md  [새 파일] 6.5KB
+        p3_변수묶음중요도_보고서_v1_2026-11-19.md  [추적] 15.1KB
+        p3_변수묶음중요도_보고서_v2_2026-11-19.md  [추적] 23.4KB
+        p3_변수묶음중요도_보고서_v3_2026-11-19.md  [추적] 28.2KB
+        p3_변수묶음중요도_보고서_v4_2026-11-19.md  [추적] 33.1KB
+        p3_변수묶음중요도_보고서_v5_2026-11-26.md  [추적] 46.5KB
+        p3_변수설명_보고서_v1_2026-11-19.md  [추적] 13.1KB
+        p3_변수설명_보고서_v2_2026-11-19.md  [추적] 15.9KB
+        p3_변수설명_보고서_v3_2026-11-20.md  [추적] 24.3KB
+        p3_서비스아이디어_보고서_v1_2026-11-20.md  [추적] 24.2KB
+        p3_아이디어진행_보고서_v1_2026-11-26.md  [추적] 17.8KB
+        p3_진행상황_보고서_v1_2026-11-26.md  [추적] 20.8KB
+        p3_탐색과정_보고서_v1_2026-11-19.md  [추적] 14.4KB
       pdf/
+        p3_걸음걸이기업활용_보고서_v1_2026-11-27.pdf  [새 파일] 192.8KB
+        p3_걸음걸이본인확인_보고서_v1_2026-11-26.pdf  [추적] 769.2KB
         p3_데이터설명_보고서_v1_2026-11-19.pdf  [추적] 236.8KB
-        p3_변수묶음중요도_보고서_v1_2026-11-19.pdf  [새 파일] 1.3MB
-        p3_변수묶음중요도_보고서_v2_2026-11-19.pdf  [새 파일] 1.8MB
-        p3_변수묶음중요도_보고서_v3_2026-11-19.pdf  [새 파일] 1.8MB
-        p3_변수묶음중요도_보고서_v4_2026-11-19.pdf  [새 파일] 2.1MB
-        p3_변수설명_보고서_v1_2026-11-19.pdf  [새 파일] 370.4KB
-        p3_변수설명_보고서_v2_2026-11-19.pdf  [새 파일] 424.4KB
-        p3_탐색과정_보고서_v1_2026-11-19.pdf  [새 파일] 339.2KB
+        p3_메인아이디어_보고서_v1_2026-11-26.pdf  [새 파일] 209.9KB
+        p3_변수묶음중요도_보고서_v1_2026-11-19.pdf  [추적] 1.3MB
+        p3_변수묶음중요도_보고서_v2_2026-11-19.pdf  [추적] 1.8MB
+        p3_변수묶음중요도_보고서_v3_2026-11-19.pdf  [추적] 1.8MB
+        p3_변수묶음중요도_보고서_v4_2026-11-19.pdf  [추적] 2.1MB
+        p3_변수묶음중요도_보고서_v5_2026-11-26.pdf  [추적] 2.5MB
+        p3_변수설명_보고서_v1_2026-11-19.pdf  [추적] 370.4KB
+        p3_변수설명_보고서_v2_2026-11-19.pdf  [추적] 424.4KB
+        p3_변수설명_보고서_v3_2026-11-20.pdf  [추적] 521.3KB
+        p3_서비스아이디어_보고서_v1_2026-11-20.pdf  [추적] 323.9KB
+        p3_아이디어진행_보고서_v1_2026-11-26.pdf  [추적] 599.7KB
+        p3_진행상황_보고서_v1_2026-11-26.pdf  [추적] 542.6KB
+        p3_탐색과정_보고서_v1_2026-11-19.pdf  [추적] 339.2KB
     scheme/
       data01_train.csv  [무시] 36.8MB
       features.csv  [무시] 28.4KB
-      README.md  [새 파일] 1.6KB
+      README.md  [추적] 1.6KB
       SMU_AIX_스마트폰센서데이터기반모션분류_2차프로젝트.pdf  [추적] 3.2MB
       스마트폰센서데이터_탐색적데이터분석_학생용.ipynb  [추적] 30.4KB
     tools/
       _work/
         cluster_check/  [무시 폴더 : 파일 2개, 266.4KB]
         group_seed/  [무시 폴더 : 파일 5개, 14.8MB]
+        order/  [무시 폴더 : 파일 1개, 518.4KB]
         threshold08_figs/  [무시 폴더 : 파일 2개, 353.9KB]
-        README.md  [새 파일] 1.5KB
-      binary_group_figs.py  [새 파일] 10.4KB
-      binary_group_seed100.py  [새 파일] 2.3KB
-      binary_group_summary.py  [새 파일] 2.8KB
-      cluster_check.py  [새 파일] 7.7KB
-      group_figs.py  [새 파일] 6.2KB
-      group_seed100.py  [새 파일] 4.7KB
-      README.md  [새 파일] 3.4KB
-      threshold08_figs.py  [새 파일] 6.1KB
-      threshold08_summary.py  [새 파일] 3.8KB
-      var_imp_seed100.py  [새 파일] 2.9KB
+        README.md  [추적] 1.8KB
+      binary_group_figs.py  [추적] 10.4KB
+      binary_group_seed100.py  [추적] 2.3KB
+      binary_group_summary.py  [추적] 2.8KB
+      cluster_check.py  [추적] 7.6KB
+      group_figs.py  [추적] 6.2KB
+      group_seed100.py  [추적] 4.7KB
+      README.md  [추적] 5.4KB
+      restore_order.py  [추적] 6.7KB
+      threshold08_figs.py  [추적] 6.0KB
+      threshold08_summary.py  [추적] 3.7KB
+      var_imp_seed100.py  [추적] 2.8KB
     .python-version  [추적] 5B
     main.py  [추적] 80B
-    pyproject.toml  [추적] 311B
+    pyproject.toml  [추적] 332B
     README.md  [추적] 0B
-    uv.lock  [추적] 199.1KB
-  .gitignore  [추적] 1.2KB
+    uv.lock  [추적] 252.3KB
+  .gitignore  [추적] 1.5KB
   2026-10-26_p2_handoff_Omen16.md  [추적] 252.4KB
-  2026-11-18_p3_handoff_Omen16.md  [추적] 36.9KB
-  CLAUDE.md  [추적] 9.2KB
-  project_tree.md  [추적] 48.2KB
+  2026-11-18_p3_handoff_Omen16.md  [추적] 75.3KB
+  CLAUDE.md  [추적] 9.7KB
+  project_tree.md  [추적] 55.2KB
   README.md  [추적] 6B
 ```
