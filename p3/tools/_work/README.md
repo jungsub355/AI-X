@@ -20,3 +20,12 @@
 | 파일 | 만드는 도구 | 내용 |
 |---|---|---|
 | `order\order.pkl` (약 0.5 MB) | `restore_order.py` | 교재 5,881행의 원본 행 번호, 연속 구간, 행동 덩어리, 시간 위치. 다시 만들려면 `p3\rawfiles\UCI HAR Dataset`이 있어야 한다(약 5초) |
+
+## 2026-12-03 OMEN 16 추가
+
+| 파일 | 만드는 도구 | 내용 |
+|---|---|---|
+| `feature_sub\<행동>_<시드>.pkl` 18개 | `p3\p3_EDA\p3_특징중요도.ipynb` | 행동 6가지 × 시드 0·1·2의 대입 계산 결과(모델 18개). 이름의 행동은 `LAYING`, `SITTING`, `STANDING`, `WALKING`, `WALKING_DOWNSTAIRS`, `WALKING_UPSTAIRS` |
+| `feature_sub\holdout_<행동>_<조>.pkl` 18개 | 같음 | 행동 6가지 × 사람 조 0·1·2의 시험 결과. 파일 하나에 시드 3개가 들어 있다(모델 54개) |
+
+- `feature_sub`는 모두 36개, 17,829,583 bytes다. 없으면 노트북이 다시 계산한다(약 30분, 있으면 약 80초). 다른 위치를 쓰려면 환경 변수 `FEATURE_SUB_CACHE`를 준다.
