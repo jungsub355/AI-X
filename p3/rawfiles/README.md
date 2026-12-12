@@ -16,6 +16,7 @@
 | 만든 사람 | Jorge Reyes-Ortiz, Davide Anguita, Alessandro Ghio, Luca Oneto, Xavier Parra (2013) |
 | 인용 | Reyes-Ortiz, J., Anguita, D., Ghio, A., Oneto, L., & Parra, X. (2013). Human Activity Recognition Using Smartphones [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C54S4K |
 | 소개 논문 | D. Anguita, A. Ghio, L. Oneto, X. Parra, J. L. Reyes-Ortiz, "A Public Domain Dataset for Human Activity Recognition Using Smartphones", ESANN 2013, Bruges. PDF : https://www.esann.org/sites/default/files/proceedings/legacy/es2013-84.pdf |
+| 저자들의 모델 | 다중 클래스 SVM(일대다, 가우시안 커널, 초매개변수는 10겹 교차 검증). 시험 데이터 2,947개에서 정확도 96%, 재현율이 가장 낮은 행동은 앉기 88%(소개 논문 3절, 표 4) |
 | 받은 날 | 2026-11-20, OMEN 16 |
 
 ## 2026-11-20 OMEN 16 기준 파일
