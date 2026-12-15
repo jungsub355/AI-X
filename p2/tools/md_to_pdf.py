@@ -3,7 +3,7 @@
 사용 : python md_to_pdf.py <입력 md> <출력 폴더> [--theme report] [--keep-work <폴더>]
 출력 폴더에는 PDF만 생긴다(2026-11-16 OMEN). 중간 html과 Edge 임시 프로필은 시스템 임시 폴더에 만들고 끝나면 지운다.
 --keep-work <폴더>를 주면 중간 파일을 그 폴더에 남긴다(모양 확인용, 리포 밖이나 tools/_work 아래를 쓴다).
-이 보고서에 쓰인 문법(제목, 문단, 중첩 목록, 표, 인용 상자, 굵게, 형광 `==글자==`, 인라인 코드, 링크, 한 줄짜리 그림 `![캡션](경로)`)만 처리한다.
+이 보고서에 쓰인 문법(제목, 문단, 중첩 목록, 표, 인용 상자, 굵게, 형광 `==글자==`, 인라인 코드, 링크, 한 줄짜리 그림 `![캡션](경로)`, 작은 글씨 `<sub>`, 줄바꿈 `<br>`)만 처리한다.
 그림 경로는 md 파일 위치 기준 상대 경로다(2026-10-29 gram에서 그림과 PDF 생성 대기를 더함).
 --theme report (2026-11-10 OMEN) : 표지 띠, 번호 강조 제목, 남색 머리 표, 쪽 번호, 인용 상자 종류(**한눈에 / **핵심 / **결론·**공통 결론 / **주의)를 쓴다.
 옵션이 없으면 예전 모양 그대로 만든다(이전 보고서를 같은 모양으로 다시 만들 수 있게).
@@ -56,6 +56,7 @@ ol.toc { columns: 2; column-gap: 28px; }
 figure { margin: 8px 0 12px; text-align: center; break-inside: avoid; }
 figure img { max-width: 100%; max-height: 225mm; }
 figcaption { font-size: 8pt; color: #6b7280; margin-top: 3px; }
+.sub { font-size: 8pt; color: #6b7280; }
 """
 
 THEME = None             # main에서 --theme 값을 넣는다
@@ -103,6 +104,7 @@ blockquote.note { background: #f3f5f8; border-left: 6px solid #9aa5b4; }
 figure { margin: 10px 0 14px; padding: 8px 8px 6px; border: 1px solid #dfe4ec; border-radius: 6px; text-align: center; break-inside: avoid; }
 figure img { max-width: 100%; max-height: 210mm; }
 figcaption { font-size: 7.9pt; color: #5b6576; margin-top: 5px; text-align: left; line-height: 1.5; }
+.sub { font-size: 7.9pt; color: #5b6576; line-height: 1.5; }
 """
 
 
@@ -118,6 +120,9 @@ def inline(text):
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     s = re.sub(r'==(.+?)==', r'<mark>\1</mark>', s)          # 형광 표시(예전 보고서에는 쓰이지 않음)
     s = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', s)          # 링크는 글자만 남긴다(목차 앵커)
+    # 작은 글씨 <sub>…</sub>와 줄바꿈 <br>만 태그로 살린다(2026-12-15 OMEN, 그 전에는 글자 그대로 찍혔다)
+    s = s.replace('&lt;sub&gt;', '<span class="sub">').replace('&lt;/sub&gt;', '</span>')
+    s = re.sub(r'&lt;br\s*/?&gt;', '<br>', s)
     return re.sub('\x00(\\d+)\x00', lambda m: codes[int(m.group(1))], s)
 
 
